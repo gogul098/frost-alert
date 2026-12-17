@@ -5,9 +5,12 @@
   "frostProb": 0.71,
   "actionCode": "WATER_TONIGHT",
   "text": {
-    "hi": "आज रात पाला पड़ने की संभावना 70% है। अपनी अगली सिंचाई आज शाम ही कर दें, हल्का पानी दें।",
-    "en": "Frost chance tonight is 70%. Do your next watering this evening; keep it light."
+    "en": "Frost chance tonight is 70%. Do your next watering this evening; keep it light.",
+    "hi": "<the same message in Hindi, spoken by Polly>"
   },
   "audioUrl": "https://example-signed-link/potato/early/red/hi/70.mp3",
-  "source": {"name": "PAU advisory", "url": "https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost"}
+  "source": {
+    "name": "PAU advisory",
+    "url": "https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost"
+  }
 }

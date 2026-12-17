@@ -90,7 +90,7 @@ Each person owns one service end to end (code, SAM stack, tests, README) plus on
 
 **Saturday**
 - [ ] Damage log: camera upload with signed S3 links, time and place, one-page PDF record
-- [ ] KVK map: villages by band tonight, farmers reached
+- [ ] Extension worker map: villages by band tonight, farmers reached
 - [ ] Accuracy page from Person 2's JSON
 - [ ] Mic button: Web Speech API (`hi-IN`) → `POST /v1/ask` → answer text + audio
 - [ ] First full video cut (Saturday night)

@@ -37,7 +37,7 @@ Services talk only through these endpoints. All are Lambda function URLs, JSON o
 | POST | `/v1/ask` | Farmers `POST /v1/ask` |
 | POST | `/v1/replay` | Forecast `POST /v1/replay` |
 | POST | `/v1/damage` | own table; returns signed S3 upload links |
-| GET | `/v1/kvk?date=` | Forecast risk by cell + Advisory counts |
+| GET | `/v1/extension-map?date=` | Forecast risk by cell + Advisory counts |
 | POST | `/v1/push/alerts-ready` | internal: called by Advisory, sends Web Push |
 
 ## Shared values

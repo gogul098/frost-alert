@@ -8,7 +8,7 @@ The judges score five things, and **only the demo video, repo and writeup count*
 
 | Criterion | What the judges look for | How we score high |
 | --- | --- | --- |
-| Idea and impact | Who it's for and why they'd use it this season | One farmer, one decision tonight. Official loss figures (2–40% of crops on 2.5 lakh ha, Rajasthan, Jan 2023). Water-saving design for Punjab's groundwater crisis |
+| Idea and impact | Who it's for and why they'd use it this season | One farmer, one decision tonight. Official loss figures (2–40% of crops on 250,000 ha, Rajasthan, Jan 2023). Water-saving design for Punjab's groundwater crisis |
 | Built on AWS (must show in video) | Meaningful use of AWS | 12+ AWS services, each with a real job: Lambda, Step Functions, EventBridge Scheduler, DynamoDB, S3, Bedrock, Bedrock Guardrails, Strands Agents, Polly, Location Service, Amplify, CloudWatch/X-Ray |
 | Design and usability | Can someone outside the team use it? | One card, one voice note, one action. Hindi voice, big buttons, works on a basic Android browser |
 | Execution | "Does it work? One feature that runs beats five that almost do" | Tier 1 works end to end by Saturday noon; tested model with measured accuracy; replay of a real frost night |
@@ -40,7 +40,7 @@ Never start a lower tier while the one above is broken.
 
 - [ ] Step Functions runs the nightly pipeline (Map over cells, then over farmers)
 - [ ] Web Push notification at 6 PM
-- [ ] KVK map: villages at risk tonight, farmers reached
+- [ ] Extension worker map: villages at risk tonight, farmers reached
 - [ ] Damage log: photos with time and place, one-page PDF record
 - [ ] Accuracy page: reliability chart and per-station error from the test
 - [ ] Bedrock Guardrails on all AI text
@@ -90,14 +90,14 @@ Daily syncs: 10:00 and 21:00, 15 minutes, in the team call.
 
 | Time | On screen | Voice-over |
 | --- | --- | --- |
-| 0:00–0:15 | Frost on a potato field at dawn; "2–40% of crops lost on 2.5 lakh hectares, Rajasthan, Jan 2023" | "One cold, clear night can wipe out a season." |
-| 0:15–0:35 | Gurpreet (persona) signs up: village pin, potato, sown 5 Dec, Hindi | "Two minutes to sign up." |
+| 0:00–0:15 | Frost on a potato field at dawn; "2–40% of crops lost on 250,000 hectares, Rajasthan, Jan 2023" | "One cold, clear night can wipe out a season." |
+| 0:15–0:35 | A potato farmer signs up: village pin, potato, sown 5 Dec, Hindi | "Two minutes to sign up." |
 | 0:35–1:10 | Replay 16 Jan 2023: Step Functions graph runs live; map turns red; phone gets the 6 PM push; Hindi voice note plays | "Frost chance tonight 70%. Move your next watering to this evening." |
 | 1:10–1:30 | Farmer asks Farm Assistant by voice, "Should I cover the nursery?"; answer in Hindi | "Ask anything. Answers come only from PAU advice." |
-| 1:30–1:45 | Next morning: damage photos, one-page record | "Proof for the patwari survey." |
+| 1:30–1:45 | Next morning: damage photos, one-page record | "Proof for the official damage survey." |
 | 1:45–2:15 | Architecture diagram; console: 4 stacks, Step Functions, X-Ray map, Guardrails | "Four services on AWS, each owned and scaled on its own." |
 | 2:15–2:40 | Accuracy page: reliability chart; scale test result | "Tested on 20 stations and 4 winters it never saw." |
-| 2:40–2:55 | KVK map of villages at risk tonight; team and repo link | "Frost Alert. Built on AWS by Token Maxxers." |
+| 2:40–2:55 | Extension worker map of villages at risk tonight; team and repo link | "Frost Alert. Built on AWS by Token Maxxers." |
 
 Record screen at 1080p. Voice-over recorded separately, captions in English, and the Hindi voice note subtitled.
 
@@ -109,7 +109,7 @@ Record screen at 1080p. Voice-over recorded separately, captions in English, and
 4. Where AWS fits (table: service → its job)
 5. The model and its measured accuracy (model card)
 6. Responsible AI and water-saving design
-7. What we'd do next (KVK pilots, more crops, Punjabi voice when available)
+7. What we'd do next (pilots with farm extension offices, more crops, Punjabi voice when available)
 8. AI coding tools used (required by the rules)
 
 ## 8. Risks
@@ -127,9 +127,9 @@ Record screen at 1080p. Voice-over recorded separately, captions in English, and
 
 ## 9. Sources
 
-Problem: [Down To Earth: Rajasthan mustard](https://www.downtoearth.org.in/agriculture/rain-frost-damage-acres-of-mustard-crop-sown-this-rabi-season-87375) · [Down To Earth: potato frost](https://www.downtoearth.org.in/climate-change/frost-causes-heavy-damage-to-potato-vegetable-crops-in-north-india-87256) · [Lok Sabha](https://eparlib.sansad.in/bitstream/123456789/522480/1/22894.pdf) · [PIB: groundwater](https://pib.gov.in/PressReleasePage.aspx?PRID=2206073)
+Problem: [Down To Earth: Rajasthan mustard](https://www.downtoearth.org.in/agriculture/rain-frost-damage-acres-of-mustard-crop-sown-this-rabi-season-87375) · [Down To Earth: potato frost](https://www.downtoearth.org.in/climate-change/frost-causes-heavy-damage-to-potato-vegetable-crops-in-north-india-87256) · [Indian Parliament answer](https://eparlib.sansad.in/bitstream/123456789/522480/1/22894.pdf) · [PIB: groundwater](https://pib.gov.in/PressReleasePage.aspx?PRID=2206073)
 
-Advice: [Tribune: PAU frost advice](https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost) · [IMD Punjab agromet](https://mausam.imd.gov.in/chandigarh/mcdata/agromet_pun.pdf) · [PAU Rabi Package of Practices](https://www.pau.edu/content/ccil/pf/pp_rabi.pdf)
+Advice: [Tribune: PAU frost advice](https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost) · [IMD Punjab agromet](https://mausam.imd.gov.in/chandigarh/mcdata/agromet_pun.pdf) · [PAU winter crops Package of Practices](https://www.pau.edu/content/ccil/pf/pp_rabi.pdf)
 
 Model: [Gneiting et al. 2005 (EMOS)](https://sites.stat.washington.edu/raftery/Research/PDF/gneiting2005.pdf) · [Rasp & Lerch 2018](https://arxiv.org/abs/1805.09091)
 

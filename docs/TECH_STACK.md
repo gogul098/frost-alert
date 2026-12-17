@@ -21,7 +21,7 @@ Pick the simplest thing that works by Sunday. Everything here runs on the AWS Fr
 | Orchestration | **AWS Step Functions** (Map state) | Runs the nightly pipeline per cell and per farmer with retries; its live graph is a strong visual for the video |
 | Push alerts | **Web Push** from Lambda (VAPID keys in SSM Parameter Store) | The 6 PM alert arrives as a phone notification even when the app is closed, with no SMS registration |
 | Observability | **Amazon CloudWatch** dashboard + **AWS X-Ray** tracing | One screen showing the nightly run across all four services |
-| Maps | **Amazon Location Service** + MapLibre GL | Village picker and the KVK risk map |
+| Maps | **Amazon Location Service** + MapLibre GL | Village picker and the extension worker risk map |
 | Frontend | **React + Vite + TypeScript**, installable PWA | Fast to build; works on basic Android browsers |
 | Hosting | **AWS Amplify Hosting** | Deploys the web app from GitHub with a public link |
 | Weather data | **Open-Meteo** ensemble API (82 members: 51 ECMWF + 31 GFS); previous-runs API for replay | Free, no key; non-commercial use only |

@@ -6,7 +6,7 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 
 ## The problem
 
-One frost night can wipe out a small farmer's potato, mustard or vegetable crop. In January 2023, frost and cold destroyed 2–40% of crops on about 2.5 lakh hectares in Rajasthan alone. Today's warnings come twice a week, cover a whole district, and say nothing about the farmer's own crop.
+One frost night can wipe out a small farmer's potato, mustard or vegetable crop. In January 2023, frost and cold destroyed 2–40% of crops on about 250,000 hectares in Rajasthan alone. Today's warnings come twice a week, cover a whole district, and say nothing about the farmer's own crop.
 
 ## The solution
 
