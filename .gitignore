@@ -1,0 +1,30 @@
+# Personal / local files
+.context
+CLAUDE.md
+.env
+.env.*
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# SAM
+.aws-sam/
+samconfig.toml
+
+# Node / web
+node_modules/
+dist/
+.vite/
+
+# Data downloads (keep raw data out of git)
+data/raw/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

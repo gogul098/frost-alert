@@ -1,0 +1,16 @@
+{
+  "cellId": "31.00_75.50",
+  "farmers": [
+    {
+      "farmerId": "f_01JFROST0001",
+      "name": "Gurpreet",
+      "village": "Nurmahal, Jalandhar",
+      "lat": 31.096,
+      "lon": 75.590,
+      "crop": "potato",
+      "sowingDate": "2026-12-05",
+      "stage": "early",
+      "language": "hi"
+    }
+  ]
+}
