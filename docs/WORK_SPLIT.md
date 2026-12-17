@@ -5,12 +5,12 @@ Each person owns one service end to end (code, SAM stack, tests, README) plus on
 | | Person 1 | Person 2 | Person 3 | Person 4 |
 | --- | --- | --- | --- | --- |
 | **Service** | `services/farmers` | `services/forecast` | `services/advisory` | `web/` |
-| **Owns** | Farmers, Kisan Saathi agent | Weather data, EMOS model, nightly orchestration | Advice table, Bedrock, Guardrails, Polly, alert fan-out | React PWA, BFF, maps, damage log, push |
+| **Owns** | Farmers, Farm Assistant agent | Weather data, EMOS model, nightly orchestration | Advice table, Bedrock, Guardrails, Polly, alert fan-out | React PWA, BFF, maps, damage log, push |
 | **AWS** | Lambda, DynamoDB, Strands Agents, Bedrock | EventBridge Scheduler, Step Functions, Lambda, S3, DynamoDB | Step Functions, Lambda, Bedrock, Guardrails, Polly, S3, DynamoDB | Amplify, Lambda, Location Service, S3, DynamoDB |
 | **Team job** | CI, end-to-end test, CloudWatch/X-Ray dashboard, Builder Center blog | Accuracy page data, model card, scale test | Writeup, advice sources, safety test questions | Demo video lead, architecture slide, submission |
 | **Skills that fit** | Backend + AI agents | Data / ML | Backend + AI | Frontend + design |
 
-## Person 1: Farmers service + Kisan Saathi agent
+## Person 1: Farmers service + Farm Assistant agent
 
 **Thursday**
 - [ ] Create the repo structure, `services/farmers/template.yaml`, `/v1/ping`
@@ -25,7 +25,7 @@ Each person owns one service end to end (code, SAM stack, tests, README) plus on
 - [ ] Seed 200 demo farmers around Jalandhar, Ludhiana, Bathinda and Sri Ganganagar (`scripts/seed_farmers.py`)
 
 **Saturday**
-- [ ] Kisan Saathi: Strands agent with 3 tools (`get_tonight_risk`, `get_crop_advice`, `get_farmer`), behind `POST /v1/ask`, using the same Guardrail as Advisory
+- [ ] Farm Assistant: Strands agent with 3 tools (`get_tonight_risk`, `get_crop_advice`, `get_farmer`), behind `POST /v1/ask`, using the same Guardrail as Advisory
 - [ ] 20 test questions (in `services/farmers/agent/test_questions.md`): answers must cite tool results; unsafe questions get the refusal line
 - [ ] `scripts/e2e.sh`: replay → alerts → card, run after every merge
 - [ ] CloudWatch dashboard + X-Ray tracing on all functions

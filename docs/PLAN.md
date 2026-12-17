@@ -47,7 +47,7 @@ Never start a lower tier while the one above is broken.
 
 ### Tier 3: wow (by **Saturday 22:00 feature freeze**)
 
-- [ ] Kisan Saathi: ask a question by voice in Hindi, Strands agent answers from our data
+- [ ] Farm Assistant: ask a question by voice in Hindi, Strands agent answers from our data
 - [ ] 3-night outlook on the card
 - [ ] Scale test: 50,000 synthetic farmers over about 300 cells, timed, shown in the video
 - [ ] CloudWatch dashboard and X-Ray service map across all four services
@@ -93,7 +93,7 @@ Daily syncs: 10:00 and 21:00, 15 minutes, in the team call.
 | 0:00–0:15 | Frost on a potato field at dawn; "2–40% of crops lost on 2.5 lakh hectares, Rajasthan, Jan 2023" | "One cold, clear night can wipe out a season." |
 | 0:15–0:35 | Gurpreet (persona) signs up: village pin, potato, sown 5 Dec, Hindi | "Two minutes to sign up." |
 | 0:35–1:10 | Replay 16 Jan 2023: Step Functions graph runs live; map turns red; phone gets the 6 PM push; Hindi voice note plays | "Frost chance tonight 70%. Move your next watering to this evening." |
-| 1:10–1:30 | Farmer asks Kisan Saathi by voice, "Should I cover the nursery?"; answer in Hindi | "Ask anything. Answers come only from PAU advice." |
+| 1:10–1:30 | Farmer asks Farm Assistant by voice, "Should I cover the nursery?"; answer in Hindi | "Ask anything. Answers come only from PAU advice." |
 | 1:30–1:45 | Next morning: damage photos, one-page record | "Proof for the patwari survey." |
 | 1:45–2:15 | Architecture diagram; console: 4 stacks, Step Functions, X-Ray map, Guardrails | "Four services on AWS, each owned and scaled on its own." |
 | 2:15–2:40 | Accuracy page: reliability chart; scale test result | "Tested on 20 stations and 4 winters it never saw." |

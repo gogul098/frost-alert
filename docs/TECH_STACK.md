@@ -16,7 +16,7 @@ Pick the simplest thing that works by Sunday. Everything here runs on the AWS Fr
 | AI wording | **Amazon Bedrock**, a small Claude model enabled in the Region | Rewords and translates the fixed advice into simple Hindi; never invents advice |
 | Voice | **Amazon Polly**, Hindi voice (Aditi or Kajal) | Polly has Hindi and Indian English; **no Punjabi voice**, so Punjabi is on-screen text only |
 | AI safety | **Amazon Bedrock Guardrails** | Blocks pesticide names, doses and off-topic answers in every AI reply; a visible "responsible AI" point for judges |
-| Voice assistant | **Strands Agents** (AWS open-source agent SDK) on Bedrock, tools that call our own services | "Kisan Saathi": the farmer asks in Hindi "Should I water tonight?" and gets an answer grounded in tonight's risk and the PAU table |
+| Voice assistant | **Strands Agents** (AWS open-source agent SDK) on Bedrock, tools that call our own services | "Farm Assistant": the farmer asks in Hindi "Should I water tonight?" and gets an answer grounded in tonight's risk and the PAU table |
 | Speech to text | Browser **Web Speech API** (`hi-IN`) by default; **Amazon Transcribe** (`hi-IN`) only if the project is on the paid plan | Lets the farmer speak instead of type. Transcribe is **not** on the free plan's allowed-service list; check with `aws freetier get-account-plan-state` |
 | Orchestration | **AWS Step Functions** (Map state) | Runs the nightly pipeline per cell and per farmer with retries; its live graph is a strong visual for the video |
 | Push alerts | **Web Push** from Lambda (VAPID keys in SSM Parameter Store) | The 6 PM alert arrives as a phone notification even when the app is closed, with no SMS registration |

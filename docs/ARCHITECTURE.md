@@ -23,7 +23,7 @@ flowchart TB
     subgraph P1["services/farmers · Person 1"]
         far["Farmers Lambda<br/>function URL"]
         fdb[("DynamoDB: farmers")]
-        agent["Kisan Saathi agent<br/>Strands Agents on Bedrock"]
+        agent["Farm Assistant agent<br/>Strands Agents on Bedrock"]
     end
 
     subgraph P2["services/forecast · Person 2"]
@@ -75,7 +75,7 @@ flowchart TB
     P4 -.-> obs
 ```
 
-## 1b. Kisan Saathi voice assistant
+## 1b. Farm Assistant voice assistant
 
 The farmer taps the mic and asks in Hindi, for example "क्या आज रात पानी देना चाहिए?" ("Should I water tonight?"). The agent answers only from our own data, and Guardrails block pesticide names, doses and off-topic replies.
 
