@@ -1,0 +1,8 @@
+{
+  "date": "2023-01-16",
+  "mode": "replay",
+  "cells": [
+    {"cellId": "31.00_75.50", "band": "red", "frostProb": 0.71},
+    {"cellId": "30.75_75.75", "band": "amber", "frostProb": 0.34}
+  ]
+}
