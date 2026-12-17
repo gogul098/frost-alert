@@ -9,7 +9,7 @@ Four independent services, each its own AWS SAM stack with its own owner, all de
 ```mermaid
 flowchart TB
     phone["Farmer's phone<br/>web app (PWA)"]
-    kvk["KVK / extension worker<br/>map view"]
+    ext["Farm extension worker<br/>map view"]
     om["Open-Meteo<br/>ensemble forecast API"]
 
     subgraph P4["web/ · Person 4"]
@@ -17,7 +17,7 @@ flowchart TB
         bff["BFF Lambda<br/>public function URL"]
         push["Web Push sender<br/>6 PM notification"]
         dmg[("DynamoDB: damage<br/>S3: photos")]
-        loc["Amazon Location<br/>village map, KVK map"]
+        loc["Amazon Location<br/>village map, risk map"]
     end
 
     subgraph P1["services/farmers · Person 1"]
@@ -44,7 +44,7 @@ flowchart TB
     obs["CloudWatch dashboard<br/>X-Ray traces, all services"]
 
     phone --> amp
-    kvk --> amp
+    ext --> amp
     amp --> bff
     bff -->|"save farmer"| far
     bff -->|"tonight's alert"| adv
@@ -77,7 +77,7 @@ flowchart TB
 
 ## 1b. Farm Assistant voice assistant
 
-The farmer taps the mic and asks in Hindi, for example "क्या आज रात पानी देना चाहिए?" ("Should I water tonight?"). The agent answers only from our own data, and Guardrails block pesticide names, doses and off-topic replies.
+The farmer taps the mic and asks a question out loud, for example "Should I water tonight?". The agent answers only from our own data, and Guardrails block pesticide names, doses and off-topic replies.
 
 ```mermaid
 sequenceDiagram
@@ -173,7 +173,7 @@ flowchart LR
     bff -->|"signed upload links"| phone
     phone -->|"photos"| s3[("S3: photos")]
     bff --> ddb[("DynamoDB: record<br/>farmer, crop, time, place, frost chance that night")]
-    ddb --> pdf["One-page record<br/>for patwari survey or insurance"]
+    ddb --> pdf["One-page record<br/>for the official damage survey or insurance"]
 ```
 
 ## 5. Demo replay (works in any weather)

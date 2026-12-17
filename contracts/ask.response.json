@@ -1,7 +1,15 @@
 {
-  "answer": "हाँ। आज रात पाला पड़ने की संभावना 70% है। आलू के खेत में आज शाम हल्की सिंचाई करें।",
-  "toolsUsed": ["get_tonight_risk", "get_crop_advice"],
-  "sources": [{"name": "PAU advisory", "url": "https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost"}],
+  "answer": "Yes. The frost chance tonight is 70%. Give your potato field a light watering this evening.",
+  "toolsUsed": [
+    "get_tonight_risk",
+    "get_crop_advice"
+  ],
+  "sources": [
+    {
+      "name": "PAU advisory",
+      "url": "https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost"
+    }
+  ],
   "audioUrl": "https://example-signed-link/ask/abc123.mp3",
   "guardrail": "passed"
 }
