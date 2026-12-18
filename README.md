@@ -4,17 +4,17 @@
 
 At dusk, a potato or mustard farmer in Punjab, Haryana or north Rajasthan gets tonight's frost risk as a chance, and one action, in a short Hindi voice note (Amazon Polly). The next morning, code fetches the weather station's official 08:30 minimum and writes it beside the call, in public. The wall shows every call the model would have made on 6,780 evenings at 20 weather stations over four winters, misses included. <!-- M1 -->
 
-**Demo video:** TODO(team) add the YouTube link · **Live app, no login:** https://main.d1j9b72xpufer3.amplifyapp.com · **The wall:** [every call it would have made](https://main.d1j9b72xpufer3.amplifyapp.com/#/wall)
+**Demo video:** TODO(team) add the YouTube link · **Live app, no login:** https://main.dub4s7atuds5q.amplifyapp.com · **The wall:** [every call it would have made](https://main.dub4s7atuds5q.amplifyapp.com/#/wall)
 
-[![The wall: 6,780 evenings at 20 stations over four winters. Each mark is one evening's call: solid when a cold night was caught, a dark tick when it was missed, hollow for a false alarm.](docs/img/wall.png)](https://main.d1j9b72xpufer3.amplifyapp.com/#/wall)
+[![The wall: 6,780 evenings at 20 stations over four winters. Each mark is one evening's call: solid when a cold night was caught, a dark tick when it was missed, hollow for a false alarm.](docs/img/wall.png)](https://main.dub4s7atuds5q.amplifyapp.com/#/wall)
 
 ### Try it in 60 seconds
 
-1. **One night, call and check.** [Amritsar, evening of 10 Jan 2026](https://main.d1j9b72xpufer3.amplifyapp.com/#/night/2026-01-10?town=amritsar&winter=2025-26&crop=potato&view=morning): the call was 87%, red; the station read 3.2 °C the next morning. <!-- M11 --> Scroll down for the Hindi card and its voice note. "Run this evening" runs the real AWS pipeline again for that date.
-2. **Every call.** [The wall](https://main.d1j9b72xpufer3.amplifyapp.com/#/wall): all 80 town-winters, one mark per evening. <!-- P12 --> Press "Show the worst winter".
-3. **The score.** [Winter test](https://main.d1j9b72xpufer3.amplifyapp.com/#/score): the same record on a phone, what each colour meant, this December, and the live nights.
-4. **How it works.** [How it works](https://main.d1j9b72xpufer3.amplifyapp.com/#/about), with the AWS pipeline and the limits, and a [wide architecture view](https://main.d1j9b72xpufer3.amplifyapp.com/#/diagram).
-5. **Tonight.** [Tonight](https://main.d1j9b72xpufer3.amplifyapp.com/#/): a demo farmer's card from the latest evening run. No sign-up needed.
+1. **One night, call and check.** [Amritsar, evening of 10 Jan 2026](https://main.dub4s7atuds5q.amplifyapp.com/#/night/2026-01-10?town=amritsar&winter=2025-26&crop=potato&view=morning): the call was 87%, red; the station read 3.2 °C the next morning. <!-- M11 --> Scroll down for the Hindi card and its voice note. "Run this evening" runs the real AWS pipeline again for that date.
+2. **Every call.** [The wall](https://main.dub4s7atuds5q.amplifyapp.com/#/wall): all 80 town-winters, one mark per evening. <!-- P12 --> Press "Show the worst winter".
+3. **The score.** [Winter test](https://main.dub4s7atuds5q.amplifyapp.com/#/score): the same record on a phone, what each colour meant, this December, and the live nights.
+4. **How it works.** [How it works](https://main.dub4s7atuds5q.amplifyapp.com/#/about), with the AWS pipeline and the limits, and a [wide architecture view](https://main.dub4s7atuds5q.amplifyapp.com/#/diagram).
+5. **Tonight.** [Tonight](https://main.dub4s7atuds5q.amplifyapp.com/#/): a demo farmer's card from the latest evening run. No sign-up needed.
 
 ## Three things you can check
 
@@ -94,7 +94,7 @@ flowchart LR
   API -->|"Run this evening"| SFN
 ```
 
-`plan`, `closeNight`, `scoreCell` and `fetchTruth` run in Lambda `frost-forecast-steps`; `pickAction` and `voiceNote` in `frost-advisory-steps`. One failed area never fails the run. The first live run, on 18 Dec, scored 63 areas in 44 seconds with none failed. <!-- P13 --> The morning step reads each station's 08:30 report from OGIMET; in a test from Lambda it read all 20 stations, and every minimum matched the official reading in our training data for that morning. <!-- P14 --> The AWS project allows ten Lambda executions at once: a run never holds more than three, and the public API is throttled to 5 requests a second (burst 5). <!-- P2, P3, P6 -->
+`plan`, `closeNight`, `scoreCell` and `fetchTruth` run in Lambda `frost-forecast-steps`; `pickAction` and `voiceNote` in `frost-advisory-steps`. One failed area never fails the run. A live run on 18 Dec scored 63 areas with none failed. <!-- P13 --> The morning step reads each station's 08:30 report from OGIMET; in a test from Lambda it read all 20 stations, and every minimum matched the official reading in our training data for that morning. <!-- P14 --> The AWS project allows ten Lambda executions at once: a run never holds more than three, and the public API is throttled to 5 requests a second (burst 5). <!-- P2, P3, P6 -->
 
 | AWS service | Its job | Where |
 | --- | --- | --- |
@@ -175,14 +175,14 @@ uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python numpy scipy pa
 
 ## How it was built: timeline and AI tools
 
-- **Timeline.** The event opened on Thu 17 Dec 2026 at 08:00 IST. Our first commit is Thu 17 Dec, 14:10 IST. Live calls began on 18 Dec.
+- **Timeline.** The event opened on Thu 17 Dec 2026 at 08:00 IST. Our first commit is Thu 17 Dec, 14:10 IST. Live calls began on 18 Dec. On the evening of 18 Dec we moved the stack from one team member's AWS project to another's (the same template, redeployed). That evening's scheduled 16:30 run had already succeeded in the first project; the call shown for 18 Dec was made again by hand at 17:25 IST in the new one and is labelled so. Scheduled runs in the new project start on 19 Dec.
 - **Before the event.** We researched ideas and ran feasibility tests: throwaway scripts on public weather data (Open-Meteo forecasts, Meteostat station readings) that measured how accurate overnight temperature forecasts are in North India and tried a standard statistical correction (EMOS). None of that code is in this repository, and none of it was copied or adapted. Everything here (the model-fitting code, the fitted model, the app and the AWS stack) was written after the event opened; the model was fitted again from public data by the new code. The plan in our first commit records this rule ([docs/PLAN.md](docs/PLAN.md#5-scope-rules)).
 - **Organisers' answer.** TODO(team): the date and time we asked the organisers in writing whether this counts as planning and practice, and their answer in their words (or "no answer by the deadline").
 - **AI tools.** Claude Code, with Claude models, wrote most of the code, tests and documentation, under the team's direction. TODO(team): list any other AI tool actually used, or delete this sentence.
 
 ## Tried by real people
 
-Volunteers are unpaid people who agreed to hear the evening note and answer one question the next morning. Counts come from the live record, [`/v1/live`](https://5d4nyijj2m.execute-api.ap-southeast-2.amazonaws.com/v1/live); answers a teammate typed in from a chat are marked as relayed.
+Volunteers are unpaid people who agreed to hear the evening note and answer one question the next morning. Counts come from the live record, [`/v1/live`](https://kt1xfpxpd5.execute-api.ap-southeast-2.amazonaws.com/v1/live); answers a teammate typed in from a chat are marked as relayed.
 
 | Read on | Volunteers | Districts | Live calls | Checked against the station | Answers tapped by volunteers | Answers typed in by us |
 | --- | --- | --- | --- | --- | --- | --- |
