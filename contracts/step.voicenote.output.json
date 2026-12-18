@@ -1,0 +1,16 @@
+{
+  "cellId": "31.00_75.50",
+  "band": "red",
+  "frostProb": 0.66,
+  "farmers": 6,
+  "alerts": {
+    "green": 0,
+    "amber": 0,
+    "red": 6
+  },
+  "voice": {
+    "cached": 0,
+    "created": 1,
+    "failed": 0
+  }
+}

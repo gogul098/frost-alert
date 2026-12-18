@@ -1,16 +1,72 @@
 {
+  "_note": "Sample values only, not results. Never quote these numbers.",
   "farmerId": "f_01JFROST0001",
   "date": "2023-01-16",
+  "runId": "r_20230116_181502_9f3a",
+  "mode": "replay",
+  "cellId": "31.00_75.50",
+  "crop": "potato",
+  "stage": "mid",
+  "lowLying": true,
   "band": "red",
   "frostProb": 0.71,
+  "chancePct": 71,
   "actionCode": "WATER_TONIGHT",
+  "doBy": "20:00",
   "text": {
-    "en": "Frost chance tonight is 70%. Do your next watering this evening; keep it light.",
-    "hi": "<the same message in Hindi, spoken by Polly>"
+    "en": "Frost chance tonight is 71%. Move your next potato watering to this evening, before 8. Keep it light.",
+    "hi": "<the same message in Hindi, spoken by Polly>",
+    "share": null
   },
-  "audioUrl": "https://example-signed-link/potato/early/red/hi/70.mp3",
+  "audioUrl": "https://example-signed-link/audio/v1/hi/potato/mid/WATER_TONIGHT/n71.mp3",
+  "wording": "template",
+  "numbersChecked": true,
   "source": {
     "name": "PAU advisory",
     "url": "https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost"
-  }
+  },
+  "why": {
+    "tminC": 3.4,
+    "sdC": 1.4,
+    "thresholdC": 5.0,
+    "lowLyingApplied": true,
+    "frostProbModel": 0.71,
+    "areaCorrectionC": 0.0,
+    "reportsUsed": 0,
+    "rainOrCloudyNight": false,
+    "inputs": {
+      "tmin_fc": 3.4,
+      "dew20": 1.2,
+      "rh20": 86.0,
+      "cloud_night": 8.0,
+      "wind_night": 4.1,
+      "tmax_day": 14.2
+    },
+    "modelVersion": "emos-v1",
+    "source": "replay",
+    "correctionFrom": null,
+    "truthNightsUsed": 0
+  },
+  "next3Nights": [
+    {
+      "date": "2023-01-16",
+      "frostProb": 0.71,
+      "chancePct": 71,
+      "band": "red"
+    },
+    {
+      "date": "2023-01-17",
+      "frostProb": 0.48,
+      "chancePct": 48,
+      "band": "amber"
+    },
+    {
+      "date": "2023-01-18",
+      "frostProb": 0.12,
+      "chancePct": 12,
+      "band": "green"
+    }
+  ],
+  "audioKey": "audio/v1/hi/potato/mid/WATER_TONIGHT/n71.mp3",
+  "shareAudioName": null
 }

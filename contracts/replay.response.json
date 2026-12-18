@@ -1,0 +1,14 @@
+{
+  "runId": "r_20230116_181502_9f3a",
+  "date": "2023-01-16",
+  "mode": "replay",
+  "trigger": "button",
+  "status": "RUNNING",
+  "cellsTotal": 48,
+  "cellsScored": 0,
+  "cellsDone": 0,
+  "alertsWritten": 0,
+  "startedAt": "2026-12-18T18:15:02+05:30",
+  "finishedAt": null,
+  "executionArn": "arn:aws:states:ap-southeast-2:000000000000:execution:frost-nightly:r_20230116_181502_9f3a"
+}

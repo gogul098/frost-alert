@@ -1,0 +1,24 @@
+{
+  "runId": "r_20230116_181502_9f3a",
+  "date": "2023-01-16",
+  "mode": "replay",
+  "cellId": "31.00_75.50",
+  "band": "red",
+  "frostProb": 0.66,
+  "farmers": 6,
+  "alerts": {
+    "green": 0,
+    "amber": 0,
+    "red": 6
+  },
+  "messagesToSpeak": [
+    {
+      "audioKey": "audio/v1/hi/potato/mid/WATER_TONIGHT/n71.mp3",
+      "textHi": "<Hindi text to speak>"
+    }
+  ],
+  "voice": {
+    "cached": 0,
+    "toCreate": 1
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "_note": "Sample of the static file /data/config.json, written at deploy by scripts/export_static.py.",
+  "brand": {
+    "name": "Frost Alert",
+    "promise": "One call at dusk. Scored every morning."
+  },
+  "demo": {
+    "farmerId": "f_demo_0001",
+    "heroDate": "2026-01-10",
+    "replayDates": [
+      "2026-01-09",
+      "2026-01-10",
+      "2026-01-11"
+    ]
+  },
+  "season": {
+    "town": "amritsar",
+    "name": "Amritsar",
+    "winter": "2025-26",
+    "farmerIds": {
+      "potato": "f_demo_0001",
+      "mustard": "f_demo_0002"
+    }
+  },
+  "towns": [
+    {
+      "name": "Amritsar",
+      "lat": 31.63,
+      "lon": 74.87
+    },
+    {
+      "name": "Jalandhar",
+      "lat": 31.33,
+      "lon": 75.58
+    },
+    {
+      "name": "Hisar",
+      "lat": 29.15,
+      "lon": 75.72
+    }
+  ],
+  "crops": [
+    "potato",
+    "mustard"
+  ],
+  "features": {
+    "areaAdjust": false,
+    "push": false,
+    "bedrockWording": false,
+    "map": false,
+    "share": true,
+    "ask": false,
+    "wall": true,
+    "learn": false,
+    "hindiFirst": true,
+    "assistant": false,
+    "ruleComparison": false
+  },
+  "vapidPublicKey": null,
+  "map": null,
+  "modelVersion": "emos-v1",
+  "apiUrl": "https://example.execute-api.ap-southeast-2.amazonaws.com",
+  "liveSince": "2026-12-18",
+  "assistantUrl": null,
+  "amberLine": 0.2,
+  "redLine": 0.5,
+  "truthSourceLabel": "Weather station 08:30 report (SYNOP)",
+  "retroSince": "2026-12-01"
+}

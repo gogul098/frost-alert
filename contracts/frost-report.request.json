@@ -1,0 +1,13 @@
+{
+  "farmerId": "f_01JFROST0001",
+  "cellId": "31.00_75.50",
+  "date": "2023-01-16",
+  "frostSeen": "yes",
+  "reportedAt": "2023-01-17T07:12:00+05:30",
+  "simulated": false,
+  "lat": 31.1,
+  "lon": 75.59,
+  "lowLying": true,
+  "mode": "replay",
+  "source": "volunteer"
+}

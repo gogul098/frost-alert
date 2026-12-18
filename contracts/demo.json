@@ -1,0 +1,39 @@
+{
+  "_note": "Set by the lead at the Fri 10:00 evidence gate. Placeholders until then.",
+  "heroDate": "2026-01-10",
+  "replayDates": [
+    "2026-01-09",
+    "2026-01-10",
+    "2026-01-11"
+  ],
+  "seasonTown": "amritsar",
+  "demoFarmers": {
+    "potato": "f_demo_0001",
+    "mustard": "f_demo_0002"
+  },
+  "scoreTowns": [
+    "Amritsar",
+    "Ludhiana",
+    "Patiala",
+    "Ambala",
+    "Chandigarh",
+    "Dehradun",
+    "Sri Ganganagar",
+    "Hisar",
+    "Bikaner",
+    "Churu",
+    "New Delhi Palam",
+    "New Delhi Safdarjung",
+    "Bareilly",
+    "Jodhpur",
+    "Ajmer",
+    "Jaipur",
+    "Gwalior",
+    "Lucknow",
+    "Jhansi",
+    "Satna"
+  ],
+  "liveSince": "2026-12-18",
+  "seasonWinter": "2025-26",
+  "retroSince": "2026-12-01"
+}

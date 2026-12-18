@@ -1,5 +1,5 @@
 {
-  "answer": "Yes. The frost chance tonight is 70%. Give your potato field a light watering this evening.",
+  "answer": "Yes. The frost chance tonight is 71%. Move your next potato watering to this evening and keep it light.",
   "toolsUsed": [
     "get_tonight_risk",
     "get_crop_advice"
@@ -10,6 +10,7 @@
       "url": "https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost"
     }
   ],
-  "audioUrl": "https://example-signed-link/ask/abc123.mp3",
-  "guardrail": "passed"
+  "audioUrl": null,
+  "numbersChecked": true,
+  "engine": "rules"
 }

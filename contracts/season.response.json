@@ -1,0 +1,178 @@
+{
+  "_note": "Shape sample of the static file /data/season/<town>_<winter>.json: a few real rows copied from services/forecast/model/season/hisar.json on 17 Dec, nights cut to a few rows. Not for quoting.",
+  "town": "hisar",
+  "station": "42131",
+  "name": "Hisar",
+  "state": "HR",
+  "lat": 29.1667,
+  "lon": 75.7333,
+  "cellId": "29.00_75.50",
+  "winter": "2022-23",
+  "method": "each winter predicted by a model fitted WITHOUT this station and WITHOUT that winter; corrected probabilities use only earlier nights' observed minimum (alpha=0.1, reset each winter) as stand-in morning reports",
+  "thresholdC": 4.0,
+  "ruleC": 5.0,
+  "summary": {
+    "nights": 90,
+    "coldNights": 11,
+    "amberOrRed": {
+      "alerts": 12,
+      "hits": 8,
+      "events": 11,
+      "misses": 3,
+      "falseAlarms": 4,
+      "hitRate": 0.7273,
+      "falseAlarmRatio": 0.3333,
+      "falseAlarmRate": 0.0506
+    },
+    "red": {
+      "alerts": 4,
+      "hits": 4,
+      "events": 11,
+      "misses": 7,
+      "falseAlarms": 0,
+      "hitRate": 0.3636,
+      "falseAlarmRatio": 0.0,
+      "falseAlarmRate": 0.0
+    },
+    "rule": {
+      "alerts": 1,
+      "hits": 1,
+      "events": 11,
+      "misses": 10,
+      "falseAlarms": 0,
+      "hitRate": 0.0909,
+      "falseAlarmRatio": 0.0,
+      "falseAlarmRate": 0.0,
+      "brier": 0.1111
+    },
+    "byBand": {
+      "green": {
+        "nights": 78,
+        "coldNights": 3,
+        "observedFrequency": 0.0385,
+        "meanPredicted": 0.0133
+      },
+      "amber": {
+        "nights": 8,
+        "coldNights": 4,
+        "observedFrequency": 0.5,
+        "meanPredicted": 0.283
+      },
+      "red": {
+        "nights": 4,
+        "coldNights": 4,
+        "observedFrequency": 1.0,
+        "meanPredicted": 0.7817
+      }
+    },
+    "withYesNoReports": {
+      "maeEmosC": 1.2494,
+      "brier": 0.0548,
+      "amberOrRed": {
+        "alerts": 12,
+        "hits": 8,
+        "events": 11,
+        "misses": 3,
+        "falseAlarms": 4,
+        "hitRate": 0.7273,
+        "falseAlarmRatio": 0.3333,
+        "falseAlarmRate": 0.0506
+      }
+    }
+  },
+  "availableTowns": [
+    "amritsar",
+    "churu",
+    "hisar",
+    "ludhiana",
+    "patiala",
+    "sri-ganganagar"
+  ],
+  "availableWinters": [
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "demoFarmerIds": {
+    "potato": "f_demo_0001",
+    "mustard": "f_demo_0002"
+  },
+  "nights": [
+    {
+      "date": "2022-12-01",
+      "forecastTminC": 16.0,
+      "predictedTminC": 12.17,
+      "sdC": 1.7,
+      "frostProb": 0.0,
+      "band": "green",
+      "observedTminC": 9.6,
+      "frostObserved": false,
+      "simpleRuleAlert": false,
+      "frostProbCorrectedYesNoReports": 0.0,
+      "bandCorrectedYesNoReports": "green",
+      "chancePct": 0,
+      "outcome": "quiet"
+    },
+    {
+      "date": "2022-12-02",
+      "forecastTminC": 15.0,
+      "predictedTminC": 11.44,
+      "sdC": 1.59,
+      "frostProb": 0.0,
+      "band": "green",
+      "observedTminC": 9.2,
+      "frostObserved": false,
+      "simpleRuleAlert": false,
+      "frostProbCorrectedYesNoReports": 0.0,
+      "bandCorrectedYesNoReports": "green",
+      "chancePct": 0,
+      "outcome": "quiet"
+    },
+    {
+      "date": "2022-12-25",
+      "forecastTminC": 9.4,
+      "predictedTminC": 6.11,
+      "sdC": 1.43,
+      "frostProb": 0.07,
+      "band": "green",
+      "observedTminC": 3.8,
+      "frostObserved": true,
+      "simpleRuleAlert": false,
+      "frostProbCorrectedYesNoReports": 0.065,
+      "bandCorrectedYesNoReports": "green",
+      "chancePct": 7,
+      "outcome": "miss"
+    },
+    {
+      "date": "2023-01-02",
+      "forecastTminC": 8.2,
+      "predictedTminC": 5.23,
+      "sdC": 1.55,
+      "frostProb": 0.213,
+      "band": "amber",
+      "observedTminC": 4.3,
+      "frostObserved": false,
+      "simpleRuleAlert": false,
+      "frostProbCorrectedYesNoReports": 0.222,
+      "bandCorrectedYesNoReports": "amber",
+      "chancePct": 21,
+      "outcome": "falseAlarm"
+    },
+    {
+      "date": "2023-01-04",
+      "forecastTminC": 7.5,
+      "predictedTminC": 4.66,
+      "sdC": 1.55,
+      "frostProb": 0.336,
+      "band": "amber",
+      "observedTminC": 4.0,
+      "frostObserved": true,
+      "simpleRuleAlert": false,
+      "frostProbCorrectedYesNoReports": 0.311,
+      "bandCorrectedYesNoReports": "amber",
+      "chancePct": 34,
+      "outcome": "hit"
+    }
+  ]
+}

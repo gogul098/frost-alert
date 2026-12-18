@@ -1,0 +1,18 @@
+{
+  "runId": "r_20230116_181502_9f3a",
+  "date": "2023-01-16",
+  "mode": "replay",
+  "trigger": "button",
+  "cells": [
+    {
+      "cellId": "31.00_75.50",
+      "lat": 31.125,
+      "lon": 75.625,
+      "towns": [
+        "Nurmahal"
+      ],
+      "farmers": 6
+    }
+  ],
+  "cellsTotal": 1
+}

@@ -1,0 +1,59 @@
+{
+  "runId": "r_20230116_181502_9f3a",
+  "date": "2023-01-16",
+  "mode": "replay",
+  "risk": {
+    "cellId": "31.00_75.50",
+    "date": "2023-01-16",
+    "runId": "r_20230116_181502_9f3a",
+    "lat": 31.125,
+    "lon": 75.625,
+    "towns": [
+      "Nurmahal"
+    ],
+    "tminC": 3.4,
+    "sdC": 1.4,
+    "frostProb": 0.66,
+    "band": "red",
+    "frostProbLowLying": 0.71,
+    "bandLowLying": "red",
+    "frostProbModel": 0.66,
+    "frostProbModelLowLying": 0.71,
+    "areaCorrectionC": 0.0,
+    "reportsUsed": 0,
+    "rainOrCloudyNight": false,
+    "inputs": {
+      "tmin_fc": 3.4,
+      "dew20": 1.2,
+      "rh20": 86.0,
+      "cloud_night": 8.0,
+      "wind_night": 4.1,
+      "tmax_day": 14.2
+    },
+    "next3Nights": [
+      {
+        "date": "2023-01-16",
+        "frostProb": 0.71,
+        "band": "red"
+      },
+      {
+        "date": "2023-01-17",
+        "frostProb": 0.48,
+        "band": "amber"
+      },
+      {
+        "date": "2023-01-18",
+        "frostProb": 0.12,
+        "band": "green"
+      }
+    ],
+    "modelVersion": "emos-v1",
+    "source": "replay",
+    "computedAt": "2026-12-18T18:15:09+05:30",
+    "observedTminC": 1.4,
+    "observedSource": "archive",
+    "observedStation": "42071",
+    "observedAt": null,
+    "metarMinC": null
+  }
+}
