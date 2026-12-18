@@ -1,0 +1,127 @@
+import type { ReactNode } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { isMock } from '../api'
+import { CROP_LABEL } from '../lib/bands'
+import { useConfig } from '../lib/config'
+import { getFarmerSummary } from '../lib/storage'
+import { BrandMark, FlowIcon, GridIcon, MoonIcon, UserIcon } from './Icons'
+
+const TABS = [
+  { to: '/', label: 'Tonight', icon: MoonIcon, end: true },
+  { to: '/score', label: 'Winter test', icon: GridIcon, end: false },
+  { to: '/about', label: 'How it works', icon: FlowIcon, end: false },
+]
+
+/** The app's brand link. `narrow` forces the phone's small promise line (a real phone below 380 px shows it at 10 px). */
+export function BrandLink({ narrow = false }: { narrow?: boolean }) {
+  const cfg = useConfig()
+  return (
+    <Link to="/" className="flex min-h-12 items-center gap-2.5" aria-label={`${cfg.brand.name}, home`}>
+      <BrandMark size={32} />
+      <span className="leading-tight">
+        <span className="block text-lg font-bold tracking-[-0.01em]">{cfg.brand.name}</span>
+        <span className={`block text-muted ${narrow ? 'text-[10px]' : 'text-xs max-[379px]:text-[10px]'}`}>{cfg.brand.promise}</span>
+      </span>
+    </Link>
+  )
+}
+
+export function SetupLink() {
+  const loc = useLocation()
+  const mine = getFarmerSummary()
+  return (
+    <Link
+      to="/setup"
+      className={`ml-auto inline-flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold ${
+        loc.pathname === '/setup' ? 'bg-accent text-white' : 'text-accent hover:bg-accent-tint'
+      }`}
+    >
+      <UserIcon size={18} strokeWidth={2.1} />
+      {mine ? CROP_LABEL[mine.crop] ?? 'My field' : 'Set up'}
+    </Link>
+  )
+}
+
+/** The phone's bottom tabs. `activeTo` pins the lit tab (the framed phone on a night page shows the farmer's Tonight). */
+export function TabList({ activeTo }: { activeTo?: string }) {
+  const loc = useLocation()
+  return (
+    <ul className="grid grid-cols-3">
+      {TABS.map(({ to, label, icon: Icon, end }) => (
+        <li key={to}>
+          <NavLink
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              `flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors ${
+                (activeTo ? activeTo === to : isActive || (to === '/score' && loc.pathname.startsWith('/night'))) ? 'text-accent' : 'text-muted hover:text-ink'
+              }`
+            }
+          >
+            <Icon size={22} strokeWidth={2} />
+            {label}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function Layout({ children }: { children: ReactNode }) {
+  const loc = useLocation()
+  // At 1024 px and up these routes use the width (capture modes with ?view= stay phone-shaped for the film).
+  const capture = new URLSearchParams(loc.search).has('view')
+  const desk =
+    !capture && (loc.pathname === '/' || loc.pathname.startsWith('/score') || loc.pathname.startsWith('/about') || loc.pathname.startsWith('/night'))
+  return (
+    <div className={`min-h-dvh ${desk ? 'lg:bg-page' : ''}`}>
+      <div className={`relative mx-auto flex min-h-dvh max-w-[420px] flex-col bg-page min-[440px]:shadow-phone ${desk ? 'lg:max-w-none lg:shadow-none' : ''}`}>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-btn focus:bg-surface focus:p-3">
+          Skip to content
+        </a>
+        <header className="sticky top-0 z-30 border-b border-line/70 bg-page/90 backdrop-blur-md">
+          <div className={`flex items-center gap-3 px-5 py-3 ${desk ? 'lg:mx-auto lg:w-full lg:max-w-[1240px] lg:px-8' : ''}`}>
+            <BrandLink />
+            {desk ? (
+              <nav aria-label="Main" className="ml-10 hidden items-center gap-1 lg:flex">
+                {TABS.map(({ to, label, icon: Icon, end }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${
+                        isActive || (to === '/score' && loc.pathname.startsWith('/night')) ? 'bg-accent-tint text-accent' : 'text-ink-2 hover:text-ink'
+                      }`
+                    }
+                  >
+                    <Icon size={18} strokeWidth={2} />
+                    {label}
+                  </NavLink>
+                ))}
+              </nav>
+            ) : null}
+            <SetupLink />
+          </div>
+          {isMock() ? (
+            <p className="bg-band-amber-tint px-5 py-1.5 text-xs font-semibold text-band-amber-ink" role="note">
+              Mock mode: API answers are sample numbers from /contracts, not results.
+            </p>
+          ) : null}
+        </header>
+
+        <main id="main" className={`flex-1 px-5 pb-32 pt-5 ${desk ? 'lg:mx-auto lg:w-full lg:max-w-[1240px] lg:px-8 lg:pb-16 lg:pt-8' : ''}`}>
+          {children}
+        </main>
+
+        <nav
+          aria-label="Main"
+          className={`fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[420px] border-t border-line bg-surface/95 backdrop-blur-md ${desk ? 'lg:hidden' : ''}`}
+          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        >
+          <TabList />
+        </nav>
+      </div>
+    </div>
+  )
+}

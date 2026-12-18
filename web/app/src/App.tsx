@@ -1,0 +1,114 @@
+import { Component, Suspense, lazy, useEffect, type ReactNode } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { clearCache, getConfig } from './api'
+import { BrandMark } from './components/Icons'
+import { Layout } from './components/Layout'
+import { RetryLine } from './components/ui'
+import { ConfigProvider } from './lib/config'
+import { useAsync } from './lib/useAsync'
+import { NightPage } from './pages/NightPage'
+import { ScorePage } from './pages/ScorePage'
+import { TonightPage } from './pages/TonightPage'
+
+// Capture-only routes and About load on demand, so the phone's first screen stays small.
+const SetupPage = lazy(() => import('./pages/SetupPage').then((m) => ({ default: m.SetupPage })))
+const GoPage = lazy(() => import('./pages/GoPage').then((m) => ({ default: m.GoPage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
+const DiagramPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.DiagramPage })))
+const WallPage = lazy(() => import('./pages/WallPages').then((m) => ({ default: m.WallPage })))
+const PullbackPage = lazy(() => import('./pages/WallPages').then((m) => ({ default: m.PullbackPage })))
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+function Splash({ children }: { children?: ReactNode }) {
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 bg-page px-6 text-center">
+      <BrandMark size={56} />
+      <p className="text-h2 font-bold">Frost Alert</p>
+      <p className="text-sm text-muted">One call at dusk. Scored every morning.</p>
+      {children}
+    </div>
+  )
+}
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <Splash>
+          <div className="w-full">
+            <RetryLine message="Something went wrong on this screen." onRetry={() => window.location.reload()} />
+          </div>
+        </Splash>
+      )
+    }
+    return this.props.children
+  }
+}
+
+export default function App() {
+  const cfg = useAsync(getConfig, 'config')
+  if (!cfg.data) {
+    return (
+      <Splash>
+        {cfg.error ? (
+          <div className="w-full">
+            <RetryLine
+              message="Could not load the app’s settings. Check your connection."
+              onRetry={() => {
+                clearCache('config')
+                cfg.reload()
+              }}
+            />
+          </div>
+        ) : (
+          <p className="text-sm text-muted" role="status">
+            Loading…
+          </p>
+        )}
+      </Splash>
+    )
+  }
+  return (
+    <ErrorBoundary>
+      <ConfigProvider value={cfg.data}>
+        <HashRouter>
+          <ScrollToTop />
+          <Suspense fallback={<div className="min-h-dvh bg-page" aria-busy="true" />}>
+          <Routes>
+            <Route path="/diagram" element={<DiagramPage />} />
+            <Route path="/go" element={<GoPage />} />
+            <Route path="/wall" element={<WallPage />} />
+            <Route path="/pullback" element={<PullbackPage />} />
+            <Route
+              path="*"
+              element={
+                <Layout>
+                  <Routes>
+                    <Route path="/" element={<TonightPage />} />
+                    <Route path="/night/:date" element={<NightPage />} />
+                    <Route path="/score" element={<ScorePage />} />
+                    <Route path="/setup" element={<SetupPage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Routes>
+                </Layout>
+              }
+            />
+          </Routes>
+          </Suspense>
+        </HashRouter>
+      </ConfigProvider>
+    </ErrorBoundary>
+  )
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Frost Alert · One call at dusk. Scored every morning.</title>
+    <meta name="description" content="Frost Alert tells a potato or mustard farmer at dusk whether to protect the crop tonight, in a short Hindi voice note. Every morning it checks itself, and the score is public." />
+    <meta name="theme-color" content="#F3F5F8" />
+    <meta property="og:title" content="Frost Alert" />
+    <meta property="og:description" content="One call at dusk. Scored every morning." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <style>
+      /* First paint before the bundle: same background and brand line as the app. */
+      html, body { margin: 0; background: #e4e8ee; }
+      .boot { max-width: 420px; min-height: 100dvh; margin: 0 auto; background: #f3f5f8; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px; font: 600 20px/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0e1726; }
+      .boot small { font-weight: 400; font-size: 13px; color: #5b6676; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot"><img src="./icon.svg" width="56" height="56" alt="" />Frost Alert<small>One call at dusk. Scored every morning.</small></div>
+    </div>
+    <noscript><p style="text-align:center;font-family:system-ui">Frost Alert needs JavaScript to run.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
