@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-patiala-2025-26",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  11.556309448319594,
+  8.840393151553581,
+  67.31959416613823,
+  28.46097371943916,
+  6.323634185866273,
+  23.331811456351723,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.28158421052631,
+  76.6342105263158,
+  291.57894736842104,
+  0.4738955823293173
+ ],
+ "featureSds": [
+  3.340432068006394,
+  3.8441497073981203,
+  18.490274475628052,
+  31.40916643158261,
+  3.0188150839835757,
+  3.765441606453693,
+  0.42462512971465055,
+  0.13608430131639784,
+  1.9733786400787643,
+  2.2485984830075676,
+  138.6135543571535,
+  0.4993180943828037
+ ],
+ "meanCoefs": {
+  "intercept": 9.722813373867254,
+  "tmin_fc": 1.3305834107600862,
+  "dew20": 0.9121812488239105,
+  "rh20": -0.35065950422565917,
+  "cloud_night": 0.44256357431171167,
+  "wind_night": 0.5935485361337142,
+  "tmax_day": 0.6870823702007416,
+  "doy_sin": 0.059105129569083745,
+  "doy_cos": -0.4955194045690477,
+  "lat": -0.4481315667061306,
+  "lon": -0.08387087796855759,
+  "elev": 0.5397014905491808,
+  "src_gfs": -0.8939206469407998
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.5093912211211616,
+  "cloud_night": 0.06914148096361426,
+  "wind_night": 0.032849565282472015,
+  "src_gfs": 0.0882152217094389
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42101",
+ "excludedStationName": "Patiala",
+ "excludedWinter": "2025-26",
+ "trainingRows": 4731,
+ "trainingColdNights": 180,
+ "purpose": "season strip for Patiala 2025-26: fitted without this station and without this winter"
+}

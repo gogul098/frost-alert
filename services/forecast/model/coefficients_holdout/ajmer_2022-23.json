@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-ajmer-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.575459733671527,
+  9.359036144578315,
+  69.5009511731135,
+  31.573691256253078,
+  5.392995138448532,
+  22.421834707250056,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.485968421052632,
+  76.73157894736842,
+  271.5263157894737,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.106869842588609,
+  3.513654892684648,
+  17.928783856608515,
+  32.82806962437856,
+  2.4929426714821004,
+  3.676384227486084,
+  0.42462512971465055,
+  0.13608430131639787,
+  1.974193954651294,
+  2.1986274078397536,
+  112.4213729544027,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.662523529857891,
+  "tmin_fc": 1.7788492529629338,
+  "dew20": 0.3971869958600179,
+  "rh20": 0.04171858644590448,
+  "cloud_night": 0.25276042825814193,
+  "wind_night": 0.35966915838630237,
+  "tmax_day": 0.6149038908010596,
+  "doy_sin": 0.10066588457382555,
+  "doy_cos": -0.45895511185388493,
+  "lat": -0.42618093266378887,
+  "lon": -0.17543224290368975,
+  "elev": 0.3272588004674347,
+  "src_gfs": -0.7331570605146679
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.4097111029010939,
+  "cloud_night": 0.051434176005907876,
+  "wind_night": -0.005451794066474722,
+  "src_gfs": 0.06983960144754188
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42343",
+ "excludedStationName": "Ajmer",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 126,
+ "purpose": "season strip for Ajmer 2022-23: fitted without this station and without this winter"
+}

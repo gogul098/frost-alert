@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-new-delhi-palam-2023-24",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.79877192982456,
+  8.68578947368421,
+  67.70506822612086,
+  26.65157894736842,
+  6.4691098115659535,
+  23.083352826510723,
+  0.22340773833282382,
+  0.8752517239388273,
+  28.374563157894734,
+  76.6,
+  292.89473684210526,
+  0.3333333333333333
+ ],
+ "featureSds": [
+  3.304737643067065,
+  3.8392838140975383,
+  19.061461933394042,
+  30.990289287192038,
+  3.086315759750033,
+  3.982464446363155,
+  0.4078513666772612,
+  0.13296866132519114,
+  2.025550372825417,
+  2.2459406007517795,
+  138.14062047396035,
+  0.47140452079103173
+ ],
+ "meanCoefs": {
+  "intercept": 9.552632478549224,
+  "tmin_fc": 1.3549063161904475,
+  "dew20": 0.824671691242557,
+  "rh20": -0.2618569930460958,
+  "cloud_night": 0.37925735219095724,
+  "wind_night": 0.44049022082692607,
+  "tmax_day": 0.6288116044683548,
+  "doy_sin": 0.21074852929614749,
+  "doy_cos": -0.5209147570243209,
+  "lat": -0.45915926997239437,
+  "lon": -0.14965639570768252,
+  "elev": 0.4169115633613279,
+  "src_gfs": -0.8049327399382324
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.47503997080596355,
+  "cloud_night": 0.04114305744857404,
+  "wind_night": 0.0373010136106171,
+  "src_gfs": 0.07469658244462224
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42181",
+ "excludedStationName": "New Delhi Palam",
+ "excludedWinter": "2023-24",
+ "trainingRows": 5130,
+ "trainingColdNights": 217,
+ "purpose": "season strip for New Delhi Palam 2023-24: fitted without this station and without this winter"
+}

@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-jaipur-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.554449376453183,
+  9.225935320228281,
+  69.03973789896428,
+  31.479151694497283,
+  5.421617698865638,
+  22.39655463961108,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.466668421052628,
+  76.66929999999999,
+  284.8421052631579,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.0942243002768786,
+  3.6110913167678174,
+  18.274594296959144,
+  32.886265880261774,
+  2.5554110297032087,
+  3.667073261231552,
+  0.42462512971465055,
+  0.13608430131639787,
+  1.9921296021178814,
+  2.240494142394767,
+  137.1089705529663,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.626620251912948,
+  "tmin_fc": 1.7175942932283796,
+  "dew20": 0.4560317421703415,
+  "rh20": -0.01712059957535059,
+  "cloud_night": 0.27833186522086256,
+  "wind_night": 0.3575937313182462,
+  "tmax_day": 0.5786830013614377,
+  "doy_sin": 0.10554529279395022,
+  "doy_cos": -0.4871346247017212,
+  "lat": -0.37803123425787344,
+  "lon": -0.12987670587474956,
+  "elev": 0.3126407633755497,
+  "src_gfs": -0.6657065810992551
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.41608971895689756,
+  "cloud_night": 0.05764554541700015,
+  "wind_night": 0.003608595424867068,
+  "src_gfs": 0.07746574799288837
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42348",
+ "excludedStationName": "Jaipur",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 126,
+ "purpose": "season strip for Jaipur 2022-23: fitted without this station and without this winter"
+}

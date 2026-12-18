@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-hisar-2025-26",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  11.50560135277954,
+  8.833185373071233,
+  67.49524413443247,
+  28.679292609032622,
+  6.383287536109349,
+  23.283386176284086,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.342984210526318,
+  76.6728105263158,
+  293.94736842105266,
+  0.4738955823293173
+ ],
+ "featureSds": [
+  3.3303242039402905,
+  3.8313740564608967,
+  18.54877910530516,
+  31.551843196415337,
+  3.053232255520502,
+  3.7790418205791116,
+  0.42462512971465055,
+  0.13608430131639784,
+  2.0176161072083265,
+  2.239076623332117,
+  137.58001449270031,
+  0.4993180943828037
+ ],
+ "meanCoefs": {
+  "intercept": 9.772338047940288,
+  "tmin_fc": 1.3117867319466192,
+  "dew20": 0.8948946810847923,
+  "rh20": -0.29243551021757563,
+  "cloud_night": 0.4445512671135682,
+  "wind_night": 0.5681209983017751,
+  "tmax_day": 0.7196388100584737,
+  "doy_sin": 0.024372711137216806,
+  "doy_cos": -0.5261116166801554,
+  "lat": -0.4566963486453271,
+  "lon": -0.14357536149453562,
+  "elev": 0.489501810580499,
+  "src_gfs": -0.874772097677647
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.46799500580512704,
+  "cloud_night": 0.0749821566447322,
+  "wind_night": 0.03372712121202458,
+  "src_gfs": 0.07745671878253867
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42131",
+ "excludedStationName": "Hisar",
+ "excludedWinter": "2025-26",
+ "trainingRows": 4731,
+ "trainingColdNights": 150,
+ "purpose": "season strip for Hisar 2025-26: fitted without this station and without this winter"
+}

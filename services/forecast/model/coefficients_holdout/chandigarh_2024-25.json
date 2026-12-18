@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-chandigarh-2024-25",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  11.349143944197845,
+  8.760029592052419,
+  68.01881209046714,
+  27.18573944902417,
+  6.924147114774889,
+  23.406552525893044,
+  0.23090335974035825,
+  0.8637071000372838,
+  28.26053157894737,
+  76.61228421052631,
+  283.3157894736842,
+  0.4738955823293173
+ ],
+ "featureSds": [
+  3.404253498158436,
+  3.7943775667947,
+  19.205687952813545,
+  31.36698070196942,
+  3.0583201957219344,
+  3.8901307269626932,
+  0.42690621092860825,
+  0.13581152703794566,
+  1.9490949073737118,
+  2.2480937811172517,
+  135.84048409481457,
+  0.4993180943828037
+ ],
+ "meanCoefs": {
+  "intercept": 9.633550362713857,
+  "tmin_fc": 1.3418620761505677,
+  "dew20": 0.8378828639295269,
+  "rh20": -0.2307958662967924,
+  "cloud_night": 0.3579015997435574,
+  "wind_night": 0.510568049327706,
+  "tmax_day": 0.6918845695268752,
+  "doy_sin": 0.16011567350934025,
+  "doy_cos": -0.5905753982607341,
+  "lat": -0.5671639911288131,
+  "lon": -0.21842768991856706,
+  "elev": 0.5081671868422143,
+  "src_gfs": -0.7506976560445985
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.5208013038189917,
+  "cloud_night": 0.06262624219316443,
+  "wind_night": 0.0071581223675623385,
+  "src_gfs": 0.08104691120629222
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42105",
+ "excludedStationName": "Chandigarh",
+ "excludedWinter": "2024-25",
+ "trainingRows": 4731,
+ "trainingColdNights": 204,
+ "purpose": "season strip for Chandigarh 2024-25: fitted without this station and without this winter"
+}

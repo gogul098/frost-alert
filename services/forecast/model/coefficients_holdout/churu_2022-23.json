@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-churu-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.632086239695624,
+  9.291566265060242,
+  69.18220249418728,
+  31.32516029028394,
+  5.437405763404495,
+  22.420376241809343,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.39123157894737,
+  76.71578947368421,
+  289.5263157894737,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.0831850887422316,
+  3.5601315674312373,
+  18.09570216931734,
+  32.789628180157564,
+  2.533011531960295,
+  3.648546405781414,
+  0.42462512971465055,
+  0.13608430131639787,
+  2.0257598138015513,
+  2.2126368838761588,
+  138.85106311631847,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.801756074896076,
+  "tmin_fc": 1.6976007288228296,
+  "dew20": 0.5105824267530362,
+  "rh20": -0.09463275905526622,
+  "cloud_night": 0.2682088600223653,
+  "wind_night": 0.32369967752916173,
+  "tmax_day": 0.5392781530790184,
+  "doy_sin": 0.07147714534252632,
+  "doy_cos": -0.5081699216117321,
+  "lat": -0.4364945358578563,
+  "lon": -0.2023583818129227,
+  "elev": 0.340722834274786,
+  "src_gfs": -0.6093117018370147
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.39622936242940154,
+  "cloud_night": 0.056081018805085994,
+  "wind_night": 0.005801322970412865,
+  "src_gfs": 0.05820464551560623
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42170",
+ "excludedStationName": "Churu",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 102,
+ "purpose": "season strip for Churu 2022-23: fitted without this station and without this winter"
+}

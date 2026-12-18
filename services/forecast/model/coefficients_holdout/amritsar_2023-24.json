@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-amritsar-2023-24",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.96458089668616,
+  8.737076023391813,
+  67.37563352826511,
+  25.73938921377518,
+  6.5080363872644575,
+  23.176764132553604,
+  0.22340773833282382,
+  0.8752517239388273,
+  28.213163157894737,
+  76.71842105263158,
+  292.6842105263158,
+  0.3333333333333333
+ ],
+ "featureSds": [
+  3.2969350273913105,
+  3.8414936823544785,
+  18.95194062486859,
+  30.39596389867155,
+  3.0890720820866666,
+  3.9345297586813843,
+  0.4078513666772612,
+  0.13296866132519114,
+  1.8761218884234592,
+  2.210464789081091,
+  138.2332325918691,
+  0.47140452079103173
+ ],
+ "meanCoefs": {
+  "intercept": 9.689706402935292,
+  "tmin_fc": 1.3612697347067995,
+  "dew20": 0.8461856730622486,
+  "rh20": -0.28565626925235915,
+  "cloud_night": 0.3455286634526014,
+  "wind_night": 0.4271012783957313,
+  "tmax_day": 0.5997227677443666,
+  "doy_sin": 0.2091703710634775,
+  "doy_cos": -0.5533889304240236,
+  "lat": -0.39645109408299084,
+  "lon": -0.15428489437859774,
+  "elev": 0.4065431394066111,
+  "src_gfs": -0.7961483440801222
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.4562283438262509,
+  "cloud_night": 0.042250876781547805,
+  "wind_night": 0.037077226076109644,
+  "src_gfs": 0.08737808789253415
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42071",
+ "excludedStationName": "Amritsar",
+ "excludedWinter": "2023-24",
+ "trainingRows": 5130,
+ "trainingColdNights": 188,
+ "purpose": "season strip for Amritsar 2023-24: fitted without this station and without this winter"
+}

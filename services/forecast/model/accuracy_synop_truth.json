@@ -1,0 +1,152 @@
+{
+ "truthSource": "synop",
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "stationNights": 6780,
+ "coldNights": 248,
+ "coldNightsByWinter": {
+  "2022-23": 122,
+  "2023-24": 27,
+  "2024-25": 37,
+  "2025-26": 62
+ },
+ "leaveOneStationOut": {
+  "brierSkill": 0.219,
+  "brier": 0.0277,
+  "auc": 0.9124,
+  "byBand": {
+   "green": {
+    "nights": 6354,
+    "coldNights": 108,
+    "observedFrequency": 0.017,
+    "meanPredicted": 0.0114
+   },
+   "amber": {
+    "nights": 345,
+    "coldNights": 96,
+    "observedFrequency": 0.2783,
+    "meanPredicted": 0.2728
+   },
+   "red": {
+    "nights": 81,
+    "coldNights": 44,
+    "observedFrequency": 0.5432,
+    "meanPredicted": 0.6707
+   }
+  },
+  "amberOrRed": {
+   "alerts": 426,
+   "hits": 140,
+   "events": 248,
+   "misses": 108,
+   "falseAlarms": 286,
+   "hitRate": 0.5645,
+   "falseAlarmRatio": 0.6714,
+   "falseAlarmRate": 0.0438
+  },
+  "rule": {
+   "alerts": 152,
+   "hits": 68,
+   "events": 248,
+   "misses": 180,
+   "falseAlarms": 84,
+   "hitRate": 0.2742,
+   "falseAlarmRatio": 0.5526,
+   "falseAlarmRate": 0.0129,
+   "brier": 0.0389
+  }
+ },
+ "leaveOneWinterOut": {
+  "brierSkill": 0.2346,
+  "brier": 0.0272,
+  "auc": 0.9201,
+  "byBand": {
+   "green": {
+    "nights": 6298,
+    "coldNights": 96,
+    "observedFrequency": 0.0152,
+    "meanPredicted": 0.0114
+   },
+   "amber": {
+    "nights": 386,
+    "coldNights": 100,
+    "observedFrequency": 0.2591,
+    "meanPredicted": 0.2722
+   },
+   "red": {
+    "nights": 96,
+    "coldNights": 52,
+    "observedFrequency": 0.5417,
+    "meanPredicted": 0.6832
+   }
+  },
+  "amberOrRed": {
+   "alerts": 482,
+   "hits": 152,
+   "events": 248,
+   "misses": 96,
+   "falseAlarms": 330,
+   "hitRate": 0.6129,
+   "falseAlarmRatio": 0.6846,
+   "falseAlarmRate": 0.0505
+  },
+  "rule": {
+   "alerts": 152,
+   "hits": 68,
+   "events": 248,
+   "misses": 180,
+   "falseAlarms": 84,
+   "hitRate": 0.2742,
+   "falseAlarmRatio": 0.5526,
+   "falseAlarmRate": 0.0129,
+   "brier": 0.0389
+  }
+ },
+ "currentSourceLeaveOneStationOut": {
+  "brierSkill": 0.241,
+  "brier": 0.0201,
+  "auc": 0.9309,
+  "byBand": {
+   "green": {
+    "nights": 4214,
+    "coldNights": 50,
+    "observedFrequency": 0.0119,
+    "meanPredicted": 0.0102
+   },
+   "amber": {
+    "nights": 180,
+    "coldNights": 53,
+    "observedFrequency": 0.2944,
+    "meanPredicted": 0.2646
+   },
+   "red": {
+    "nights": 26,
+    "coldNights": 16,
+    "observedFrequency": 0.6154,
+    "meanPredicted": 0.6757
+   }
+  },
+  "amberOrRed": {
+   "alerts": 206,
+   "hits": 69,
+   "events": 119,
+   "misses": 50,
+   "falseAlarms": 137,
+   "hitRate": 0.5798,
+   "falseAlarmRatio": 0.665,
+   "falseAlarmRate": 0.0319
+  },
+  "rule": {
+   "alerts": 117,
+   "hits": 49,
+   "events": 119,
+   "misses": 70,
+   "falseAlarms": 68,
+   "hitRate": 0.4118,
+   "falseAlarmRatio": 0.5812,
+   "falseAlarmRate": 0.0158,
+   "brier": 0.0312
+  }
+ },
+ "note": "each fit is scored against its own truth, so the two are not strictly comparable"
+}

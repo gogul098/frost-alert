@@ -1,0 +1,98 @@
+{
+ "modelVersion": "emos-v1-holdout-all-stations-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.627710843373494,
+  9.16281124497992,
+  68.47590361445783,
+  31.195528781793843,
+  5.431633199464525,
+  22.47285140562249,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.38417,
+  76.625835,
+  289.75,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.1016084667551254,
+  3.642528597946968,
+  18.368943738359018,
+  32.75093207266047,
+  2.53361057829881,
+  3.656180043714513,
+  0.42462512971465055,
+  0.13608430131639784,
+  1.9747063412315258,
+  2.1919667470732764,
+  135.33878786216462,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.739932518204839,
+  "tmin_fc": 1.7053687849200674,
+  "dew20": 0.47362615211467113,
+  "rh20": -0.014659647301376628,
+  "cloud_night": 0.27115048621262566,
+  "wind_night": 0.3565113868934049,
+  "tmax_day": 0.5942460252150195,
+  "doy_sin": 0.09974464375587008,
+  "doy_cos": -0.4982469722641242,
+  "lat": -0.412130211424554,
+  "lon": -0.15754788808409032,
+  "elev": 0.33724427073678637,
+  "src_gfs": -0.6468053496372582
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.42088446775677,
+  "cloud_night": 0.04866510862515304,
+  "wind_night": -0.0008447154892886363,
+  "src_gfs": 0.07319311063316558
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedWinter": "2022-23",
+ "purpose": "out-of-sample replay of the Jan 2023 frost nights: fitted on all stations WITHOUT winter 2022-23",
+ "trainingRows": 4980,
+ "trainingColdNights": 126
+}

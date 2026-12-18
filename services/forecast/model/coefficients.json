@@ -1,0 +1,204 @@
+{
+ "modelVersion": "emos-v1",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  11.058761061946901,
+  8.884277286135692,
+  68.12477876106195,
+  28.47731563421829,
+  6.306170108161258,
+  23.029705014749265,
+  0.2299165291570332,
+  0.8670321882891143,
+  28.384169999999997,
+  76.625835,
+  289.75,
+  0.3480825958702065
+ ],
+ "featureSds": [
+  3.3052101891159724,
+  3.7525618379836407,
+  18.68844246020041,
+  31.72302109704839,
+  2.9950976785631447,
+  3.8430709475969786,
+  0.4208216727086187,
+  0.13528744904717896,
+  1.9747063412315258,
+  2.191966747073276,
+  135.33878786216462,
+  0.47636236451095193
+ ],
+ "meanCoefs": {
+  "intercept": 9.639860105067575,
+  "tmin_fc": 1.4362309657112242,
+  "dew20": 0.7814849401828546,
+  "rh20": -0.24127680854046588,
+  "cloud_night": 0.3636720651542931,
+  "wind_night": 0.4586358265636544,
+  "tmax_day": 0.6397604028957768,
+  "doy_sin": 0.1442077928028051,
+  "doy_cos": -0.5149156961276553,
+  "lat": -0.4712431031802204,
+  "lon": -0.1553121178780042,
+  "elev": 0.4433026803722513,
+  "src_gfs": -0.7980451430990476
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.4777511418487277,
+  "cloud_night": 0.0586071098188977,
+  "wind_night": 0.02168098388805433,
+  "src_gfs": 0.08285671853992485
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "trainingPeriod": "nights 1 Dec - end Feb, winters 2022-23 to 2025-26",
+ "trainingRows": 6780,
+ "trainingColdNights": 248,
+ "stations": [
+  {
+   "station": "42071",
+   "name": "Amritsar",
+   "state": "PB"
+  },
+  {
+   "station": "42099",
+   "name": "Ludhiana",
+   "state": "PB"
+  },
+  {
+   "station": "42101",
+   "name": "Patiala",
+   "state": "PB"
+  },
+  {
+   "station": "42103",
+   "name": "Ambala",
+   "state": "HR"
+  },
+  {
+   "station": "42105",
+   "name": "Chandigarh",
+   "state": "CH"
+  },
+  {
+   "station": "42111",
+   "name": "Dehradun",
+   "state": "UK"
+  },
+  {
+   "station": "42123",
+   "name": "Sri Ganganagar",
+   "state": "RJ"
+  },
+  {
+   "station": "42131",
+   "name": "Hisar",
+   "state": "HR"
+  },
+  {
+   "station": "42165",
+   "name": "Bikaner",
+   "state": "RJ"
+  },
+  {
+   "station": "42170",
+   "name": "Churu",
+   "state": "RJ"
+  },
+  {
+   "station": "42181",
+   "name": "New Delhi Palam",
+   "state": "DL"
+  },
+  {
+   "station": "42182",
+   "name": "New Delhi Safdarjung",
+   "state": "DL"
+  },
+  {
+   "station": "42189",
+   "name": "Bareilly",
+   "state": "UP"
+  },
+  {
+   "station": "42339",
+   "name": "Jodhpur",
+   "state": "RJ"
+  },
+  {
+   "station": "42343",
+   "name": "Ajmer",
+   "state": "RJ"
+  },
+  {
+   "station": "42348",
+   "name": "Jaipur",
+   "state": "RJ"
+  },
+  {
+   "station": "42361",
+   "name": "Gwalior",
+   "state": "MP"
+  },
+  {
+   "station": "42369",
+   "name": "Lucknow",
+   "state": "UP"
+  },
+  {
+   "station": "42463",
+   "name": "Jhansi",
+   "state": "UP"
+  },
+  {
+   "station": "42571",
+   "name": "Satna",
+   "state": "MP"
+  }
+ ],
+ "truth": "official station minimum: 03 UTC SYNOP Tn via OGIMET, Meteostat daily minimum (obs_tmin_next alignment) where SYNOP is missing",
+ "truthSource": "synop",
+ "forecast": "Open-Meteo previous-runs API, best_match, *_previous_day1; non-temperature variables for 2022-23 and 2023-24 from the historical-forecast API",
+ "liveInput": "deterministic https://api.open-meteo.com/v1/forecast (best_match), same hourly variables, Asia/Kolkata; see emos.features_from_forecast",
+ "fittedOn": "2026-12-18"
+}

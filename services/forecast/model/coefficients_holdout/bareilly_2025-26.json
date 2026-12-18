@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-bareilly-2025-26",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  11.497632635806385,
+  8.781166772352568,
+  67.40456563094483,
+  28.904769957021067,
+  6.352276474318327,
+  23.271359120693305,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.385089473684207,
+  76.47982631578947,
+  296.05263157894734,
+  0.4738955823293173
+ ],
+ "featureSds": [
+  3.361797937117992,
+  3.820806324872668,
+  18.575055613786102,
+  31.631972621740612,
+  3.02786167328249,
+  3.8119351433722284,
+  0.42462512971465055,
+  0.13608430131639784,
+  2.0260017849253678,
+  2.152028672975218,
+  135.96380078776016,
+  0.4993180943828037
+ ],
+ "meanCoefs": {
+  "intercept": 9.683028327287248,
+  "tmin_fc": 1.3325946208405468,
+  "dew20": 0.9025257673845352,
+  "rh20": -0.3633239301502693,
+  "cloud_night": 0.4432905071789101,
+  "wind_night": 0.5993727722156775,
+  "tmax_day": 0.6863635519495462,
+  "doy_sin": 0.03985396185711881,
+  "doy_cos": -0.509040304344887,
+  "lat": -0.4622651031717052,
+  "lon": -0.0785451807358039,
+  "elev": 0.530056852547666,
+  "src_gfs": -0.8828021547968483
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.5086957003764627,
+  "cloud_night": 0.06584299662937039,
+  "wind_night": 0.01761137301209585,
+  "src_gfs": 0.08723520733489579
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42189",
+ "excludedStationName": "Bareilly",
+ "excludedWinter": "2025-26",
+ "trainingRows": 4731,
+ "trainingColdNights": 180,
+ "purpose": "season strip for Bareilly 2025-26: fitted without this station and without this winter"
+}

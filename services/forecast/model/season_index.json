@@ -1,0 +1,1472 @@
+{
+ "modelVersion": "emos-v1",
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "thresholdC": 4.0,
+ "method": "every town-winter scored by a model fitted without that town and without that winter; caught/missed/alerts/falseAlarms at the amber line (amber or red)",
+ "files": "season/ holds the six candidate towns, season_extra/ the other 14 (same schema). New Delhi Palam and New Delhi Safdarjung fall in the same 0.25 deg area 28.50_77.00.",
+ "towns": [
+  {
+   "station": "42071",
+   "town": "Amritsar",
+   "state": "PB",
+   "lat": 31.6333,
+   "lon": 74.8667,
+   "file": "season/amritsar.json",
+   "cellId": "31.50_74.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 13,
+     "caught": 13,
+     "missed": 0,
+     "alerts": 40,
+     "falseAlarms": 27,
+     "ruleCaught": 6,
+     "ruleAlerts": 9,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 4,
+     "caught": 0,
+     "missed": 4,
+     "alerts": 5,
+     "falseAlarms": 5,
+     "ruleCaught": 0,
+     "ruleAlerts": 2,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 9,
+     "caught": 9,
+     "missed": 0,
+     "alerts": 30,
+     "falseAlarms": 21,
+     "ruleCaught": 4,
+     "ruleAlerts": 8,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 11,
+     "caught": 10,
+     "missed": 1,
+     "alerts": 22,
+     "falseAlarms": 12,
+     "ruleCaught": 7,
+     "ruleAlerts": 14,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 37,
+    "caught": 32,
+    "missed": 5,
+    "alerts": 97,
+    "falseAlarms": 65,
+    "ruleCaught": 17,
+    "ruleAlerts": 33
+   }
+  },
+  {
+   "station": "42099",
+   "town": "Ludhiana",
+   "state": "PB",
+   "lat": 30.8667,
+   "lon": 75.9333,
+   "file": "season/ludhiana.json",
+   "cellId": "30.75_75.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 4,
+     "caught": 3,
+     "missed": 1,
+     "alerts": 29,
+     "falseAlarms": 26,
+     "ruleCaught": 3,
+     "ruleAlerts": 7,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 1,
+     "caught": 0,
+     "missed": 1,
+     "alerts": 3,
+     "falseAlarms": 3,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 2,
+     "caught": 1,
+     "missed": 1,
+     "alerts": 13,
+     "falseAlarms": 12,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 2,
+     "caught": 2,
+     "missed": 0,
+     "alerts": 13,
+     "falseAlarms": 11,
+     "ruleCaught": 1,
+     "ruleAlerts": 6,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 9,
+    "caught": 6,
+    "missed": 3,
+    "alerts": 58,
+    "falseAlarms": 52,
+    "ruleCaught": 4,
+    "ruleAlerts": 15
+   }
+  },
+  {
+   "station": "42101",
+   "town": "Patiala",
+   "state": "PB",
+   "lat": 30.3333,
+   "lon": 76.4667,
+   "file": "season/patiala.json",
+   "cellId": "30.25_76.25",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 3,
+     "caught": 3,
+     "missed": 0,
+     "alerts": 17,
+     "falseAlarms": 14,
+     "ruleCaught": 3,
+     "ruleAlerts": 4,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 2,
+     "caught": 1,
+     "missed": 1,
+     "alerts": 2,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 1,
+     "caught": 1,
+     "missed": 0,
+     "alerts": 9,
+     "falseAlarms": 8,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 3,
+     "caught": 3,
+     "missed": 0,
+     "alerts": 6,
+     "falseAlarms": 3,
+     "ruleCaught": 1,
+     "ruleAlerts": 2,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 9,
+    "caught": 8,
+    "missed": 1,
+    "alerts": 34,
+    "falseAlarms": 26,
+    "ruleCaught": 4,
+    "ruleAlerts": 8
+   }
+  },
+  {
+   "station": "42103",
+   "town": "Ambala",
+   "state": "HR",
+   "lat": 30.3833,
+   "lon": 76.7667,
+   "file": "season_extra/ambala.json",
+   "cellId": "30.25_76.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 14,
+     "falseAlarms": 14,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 1,
+     "caught": 0,
+     "missed": 1,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 9,
+     "falseAlarms": 9,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 1,
+     "caught": 0,
+     "missed": 1,
+     "alerts": 5,
+     "falseAlarms": 5,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 2,
+    "caught": 0,
+    "missed": 2,
+    "alerts": 29,
+    "falseAlarms": 29,
+    "ruleCaught": 0,
+    "ruleAlerts": 2
+   }
+  },
+  {
+   "station": "42105",
+   "town": "Chandigarh",
+   "state": "CH",
+   "lat": 30.7333,
+   "lon": 76.8833,
+   "file": "season_extra/chandigarh.json",
+   "cellId": "30.50_76.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 2,
+     "caught": 2,
+     "missed": 0,
+     "alerts": 10,
+     "falseAlarms": 8,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 1,
+     "caught": 1,
+     "missed": 0,
+     "alerts": 2,
+     "falseAlarms": 1,
+     "ruleCaught": 1,
+     "ruleAlerts": 2,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 7,
+     "falseAlarms": 7,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 4,
+     "caught": 3,
+     "missed": 1,
+     "alerts": 8,
+     "falseAlarms": 5,
+     "ruleCaught": 2,
+     "ruleAlerts": 5,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2025-26",
+   "totals": {
+    "nights": 339,
+    "coldNights": 7,
+    "caught": 6,
+    "missed": 1,
+    "alerts": 27,
+    "falseAlarms": 21,
+    "ruleCaught": 3,
+    "ruleAlerts": 7
+   }
+  },
+  {
+   "station": "42111",
+   "town": "Dehradun",
+   "state": "UK",
+   "lat": 30.3167,
+   "lon": 78.0333,
+   "file": "season_extra/dehradun.json",
+   "cellId": "30.25_78.00",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 7,
+     "falseAlarms": 7,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 1,
+     "caught": 0,
+     "missed": 1,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 1,
+     "ruleAlerts": 3,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 4,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 2,
+     "falseAlarms": 2,
+     "ruleCaught": 0,
+     "ruleAlerts": 4,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 1,
+    "caught": 0,
+    "missed": 1,
+    "alerts": 11,
+    "falseAlarms": 11,
+    "ruleCaught": 1,
+    "ruleAlerts": 11
+   }
+  },
+  {
+   "station": "42123",
+   "town": "Sri Ganganagar",
+   "state": "RJ",
+   "lat": 29.9167,
+   "lon": 73.9167,
+   "file": "season/sri-ganganagar.json",
+   "cellId": "29.75_73.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 4,
+     "caught": 4,
+     "missed": 0,
+     "alerts": 20,
+     "falseAlarms": 16,
+     "ruleCaught": 2,
+     "ruleAlerts": 3,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 2,
+     "falseAlarms": 2,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 1,
+     "caught": 0,
+     "missed": 1,
+     "alerts": 12,
+     "falseAlarms": 12,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 7,
+     "caught": 7,
+     "missed": 0,
+     "alerts": 19,
+     "falseAlarms": 12,
+     "ruleCaught": 7,
+     "ruleAlerts": 12,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2024-25",
+   "totals": {
+    "nights": 339,
+    "coldNights": 12,
+    "caught": 11,
+    "missed": 1,
+    "alerts": 53,
+    "falseAlarms": 42,
+    "ruleCaught": 9,
+    "ruleAlerts": 15
+   }
+  },
+  {
+   "station": "42131",
+   "town": "Hisar",
+   "state": "HR",
+   "lat": 29.1667,
+   "lon": 75.7333,
+   "file": "season/hisar.json",
+   "cellId": "29.00_75.50",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 18,
+     "caught": 8,
+     "missed": 10,
+     "alerts": 13,
+     "falseAlarms": 5,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 7,
+     "caught": 0,
+     "missed": 7,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 11,
+     "caught": 6,
+     "missed": 5,
+     "alerts": 7,
+     "falseAlarms": 1,
+     "ruleCaught": 3,
+     "ruleAlerts": 4,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 16,
+     "caught": 9,
+     "missed": 7,
+     "alerts": 11,
+     "falseAlarms": 2,
+     "ruleCaught": 8,
+     "ruleAlerts": 9,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 52,
+    "caught": 23,
+    "missed": 29,
+    "alerts": 31,
+    "falseAlarms": 8,
+    "ruleCaught": 11,
+    "ruleAlerts": 15
+   }
+  },
+  {
+   "station": "42165",
+   "town": "Bikaner",
+   "state": "RJ",
+   "lat": 28.0,
+   "lon": 73.3,
+   "file": "season_extra/bikaner.json",
+   "cellId": "28.00_73.25",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 15,
+     "caught": 8,
+     "missed": 7,
+     "alerts": 11,
+     "falseAlarms": 3,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 5,
+     "falseAlarms": 5,
+     "ruleCaught": 0,
+     "ruleAlerts": 2,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 2,
+     "caught": 2,
+     "missed": 0,
+     "alerts": 5,
+     "falseAlarms": 3,
+     "ruleCaught": 2,
+     "ruleAlerts": 4,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2022-23",
+   "totals": {
+    "nights": 339,
+    "coldNights": 17,
+    "caught": 10,
+    "missed": 7,
+    "alerts": 21,
+    "falseAlarms": 11,
+    "ruleCaught": 2,
+    "ruleAlerts": 6
+   }
+  },
+  {
+   "station": "42170",
+   "town": "Churu",
+   "state": "RJ",
+   "lat": 28.25,
+   "lon": 74.9167,
+   "file": "season/churu.json",
+   "cellId": "28.25_74.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 31,
+     "caught": 10,
+     "missed": 21,
+     "alerts": 11,
+     "falseAlarms": 1,
+     "ruleCaught": 2,
+     "ruleAlerts": 2,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 6,
+     "caught": 0,
+     "missed": 6,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 13,
+     "caught": 4,
+     "missed": 9,
+     "alerts": 4,
+     "falseAlarms": 0,
+     "ruleCaught": 4,
+     "ruleAlerts": 4,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 5,
+     "caught": 5,
+     "missed": 0,
+     "alerts": 7,
+     "falseAlarms": 2,
+     "ruleCaught": 5,
+     "ruleAlerts": 12,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 55,
+    "caught": 19,
+    "missed": 36,
+    "alerts": 22,
+    "falseAlarms": 3,
+    "ruleCaught": 11,
+    "ruleAlerts": 18
+   }
+  },
+  {
+   "station": "42181",
+   "town": "New Delhi Palam",
+   "state": "DL",
+   "lat": 28.5667,
+   "lon": 77.1167,
+   "file": "season_extra/new-delhi-palam.json",
+   "cellId": "28.50_77.00",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 4,
+     "falseAlarms": 4,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 4,
+     "caught": 4,
+     "missed": 0,
+     "alerts": 7,
+     "falseAlarms": 3,
+     "ruleCaught": 2,
+     "ruleAlerts": 4,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2025-26",
+   "totals": {
+    "nights": 339,
+    "coldNights": 4,
+    "caught": 4,
+    "missed": 0,
+    "alerts": 12,
+    "falseAlarms": 8,
+    "ruleCaught": 2,
+    "ruleAlerts": 4
+   }
+  },
+  {
+   "station": "42182",
+   "town": "New Delhi Safdarjung",
+   "state": "DL",
+   "lat": 28.5833,
+   "lon": 77.2,
+   "file": "season_extra/new-delhi-safdarjung.json",
+   "cellId": "28.50_77.00",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 8,
+     "caught": 1,
+     "missed": 7,
+     "alerts": 1,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 4,
+     "caught": 2,
+     "missed": 2,
+     "alerts": 2,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2022-23",
+   "totals": {
+    "nights": 339,
+    "coldNights": 12,
+    "caught": 3,
+    "missed": 9,
+    "alerts": 4,
+    "falseAlarms": 1,
+    "ruleCaught": 0,
+    "ruleAlerts": 0
+   }
+  },
+  {
+   "station": "42189",
+   "town": "Bareilly",
+   "state": "UP",
+   "lat": 28.3667,
+   "lon": 79.4,
+   "file": "season_extra/bareilly.json",
+   "cellId": "28.25_79.25",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 4,
+     "caught": 4,
+     "missed": 0,
+     "alerts": 9,
+     "falseAlarms": 5,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 2,
+     "caught": 0,
+     "missed": 2,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 2,
+     "falseAlarms": 2,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 3,
+     "caught": 2,
+     "missed": 1,
+     "alerts": 6,
+     "falseAlarms": 4,
+     "ruleCaught": 1,
+     "ruleAlerts": 3,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 9,
+    "caught": 6,
+    "missed": 3,
+    "alerts": 17,
+    "falseAlarms": 11,
+    "ruleCaught": 1,
+    "ruleAlerts": 3
+   }
+  },
+  {
+   "station": "42339",
+   "town": "Jodhpur",
+   "state": "RJ",
+   "lat": 26.3,
+   "lon": 73.0167,
+   "file": "season_extra/jodhpur.json",
+   "cellId": "26.25_73.00",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 5,
+     "falseAlarms": 5,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": null,
+   "totals": {
+    "nights": 339,
+    "coldNights": 0,
+    "caught": 0,
+    "missed": 0,
+    "alerts": 7,
+    "falseAlarms": 7,
+    "ruleCaught": 0,
+    "ruleAlerts": 0
+   }
+  },
+  {
+   "station": "42343",
+   "town": "Ajmer",
+   "state": "RJ",
+   "lat": 26.45,
+   "lon": 74.6167,
+   "file": "season_extra/ajmer.json",
+   "cellId": "26.25_74.50",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 2,
+     "caught": 2,
+     "missed": 0,
+     "alerts": 10,
+     "falseAlarms": 8,
+     "ruleCaught": 2,
+     "ruleAlerts": 5,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 1,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2022-23",
+   "totals": {
+    "nights": 339,
+    "coldNights": 2,
+    "caught": 2,
+    "missed": 0,
+    "alerts": 10,
+    "falseAlarms": 8,
+    "ruleCaught": 2,
+    "ruleAlerts": 6
+   }
+  },
+  {
+   "station": "42348",
+   "town": "Jaipur",
+   "state": "RJ",
+   "lat": 26.8167,
+   "lon": 75.8,
+   "file": "season_extra/jaipur.json",
+   "cellId": "26.75_75.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 2,
+     "caught": 2,
+     "missed": 0,
+     "alerts": 11,
+     "falseAlarms": 9,
+     "ruleCaught": 1,
+     "ruleAlerts": 3,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 2,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2022-23",
+   "totals": {
+    "nights": 339,
+    "coldNights": 2,
+    "caught": 2,
+    "missed": 0,
+    "alerts": 11,
+    "falseAlarms": 9,
+    "ruleCaught": 1,
+    "ruleAlerts": 5
+   }
+  },
+  {
+   "station": "42361",
+   "town": "Gwalior",
+   "state": "MP",
+   "lat": 26.2333,
+   "lon": 78.25,
+   "file": "season_extra/gwalior.json",
+   "cellId": "26.00_78.25",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 7,
+     "caught": 5,
+     "missed": 2,
+     "alerts": 11,
+     "falseAlarms": 6,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2022-23",
+   "totals": {
+    "nights": 339,
+    "coldNights": 7,
+    "caught": 5,
+    "missed": 2,
+    "alerts": 11,
+    "falseAlarms": 6,
+    "ruleCaught": 0,
+    "ruleAlerts": 0
+   }
+  },
+  {
+   "station": "42369",
+   "town": "Lucknow",
+   "state": "UP",
+   "lat": 26.75,
+   "lon": 80.8833,
+   "file": "season_extra/lucknow.json",
+   "cellId": "26.75_80.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 1,
+     "caught": 1,
+     "missed": 0,
+     "alerts": 8,
+     "falseAlarms": 7,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 1,
+     "caught": 0,
+     "missed": 1,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 2,
+    "caught": 1,
+    "missed": 1,
+    "alerts": 9,
+    "falseAlarms": 8,
+    "ruleCaught": 0,
+    "ruleAlerts": 0
+   }
+  },
+  {
+   "station": "42463",
+   "town": "Jhansi",
+   "state": "UP",
+   "lat": 25.45,
+   "lon": 78.5833,
+   "file": "season_extra/jhansi.json",
+   "cellId": "25.25_78.50",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 6,
+     "caught": 6,
+     "missed": 0,
+     "alerts": 8,
+     "falseAlarms": 2,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 1,
+     "falseAlarms": 1,
+     "ruleCaught": 0,
+     "ruleAlerts": 4,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2022-23",
+   "totals": {
+    "nights": 339,
+    "coldNights": 6,
+    "caught": 6,
+    "missed": 0,
+    "alerts": 9,
+    "falseAlarms": 3,
+    "ruleCaught": 0,
+    "ruleAlerts": 4
+   }
+  },
+  {
+   "station": "42571",
+   "town": "Satna",
+   "state": "MP",
+   "lat": 24.5667,
+   "lon": 80.8333,
+   "file": "season_extra/satna.json",
+   "cellId": "24.50_80.75",
+   "winters": [
+    {
+     "winter": "2022-23",
+     "nights": 90,
+     "coldNights": 2,
+     "caught": 1,
+     "missed": 1,
+     "alerts": 7,
+     "falseAlarms": 6,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "GFS era (archived best_match = GFS)"
+    },
+    {
+     "winter": "2023-24",
+     "nights": 69,
+     "coldNights": 1,
+     "caught": 0,
+     "missed": 1,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "mixed: GFS era to 28 Dec 2023, current best_match blend from 20 Jan 2024"
+    },
+    {
+     "winter": "2024-25",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    },
+    {
+     "winter": "2025-26",
+     "nights": 90,
+     "coldNights": 0,
+     "caught": 0,
+     "missed": 0,
+     "alerts": 0,
+     "falseAlarms": 0,
+     "ruleCaught": 0,
+     "ruleAlerts": 0,
+     "forecastSource": "current best_match blend"
+    }
+   ],
+   "worstWinter": "2023-24",
+   "totals": {
+    "nights": 339,
+    "coldNights": 3,
+    "caught": 1,
+    "missed": 2,
+    "alerts": 7,
+    "falseAlarms": 6,
+    "ruleCaught": 0,
+    "ruleAlerts": 0
+   }
+  }
+ ],
+ "byWinter": [
+  {
+   "winter": "2022-23",
+   "towns": 20,
+   "nights": 1800,
+   "coldNights": 122,
+   "caught": 73,
+   "missed": 49,
+   "alerts": 246,
+   "falseAlarms": 173,
+   "ruleCaught": 19,
+   "ruleAlerts": 35
+  },
+  {
+   "winter": "2023-24",
+   "towns": 20,
+   "nights": 1380,
+   "coldNights": 27,
+   "caught": 2,
+   "missed": 25,
+   "alerts": 16,
+   "falseAlarms": 14,
+   "ruleCaught": 2,
+   "ruleAlerts": 11
+  },
+  {
+   "winter": "2024-25",
+   "towns": 20,
+   "nights": 1800,
+   "coldNights": 37,
+   "caught": 21,
+   "missed": 16,
+   "alerts": 104,
+   "falseAlarms": 83,
+   "ruleCaught": 11,
+   "ruleAlerts": 28
+  },
+  {
+   "winter": "2025-26",
+   "towns": 20,
+   "nights": 1800,
+   "coldNights": 62,
+   "caught": 49,
+   "missed": 13,
+   "alerts": 114,
+   "falseAlarms": 65,
+   "ruleCaught": 36,
+   "ruleAlerts": 78
+  }
+ ],
+ "worstWinterOverall": "2023-24",
+ "totals": {
+  "townWinters": 80,
+  "nights": 6780,
+  "coldNights": 248,
+  "caught": 145,
+  "missed": 103,
+  "alerts": 480,
+  "falseAlarms": 335,
+  "ruleCaught": 68,
+  "ruleAlerts": 152
+ }
+}
