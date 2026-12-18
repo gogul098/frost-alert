@@ -3,6 +3,7 @@
 CLAUDE.md
 .env
 .env.*
+.aws-profile
 *.pem
 
 # Python
