@@ -4,13 +4,15 @@
 - `closeNight` (CloseLastNight, and the 07:30 schedule): counts last night's morning reports.
 - `scoreCell` (ScoreArea, inside the Map): one area's Risk, saved.
 - `fetchTruth` (09:30 and 11:00 schedules): each station's SYNOP minimum for last night.
+- `retrainField` (monthly schedule, Lambda `frost-field-retrain`): the field-frost model's monthly
+  fit, test and promote-or-keep (`fieldmodel.monthly`).
 
 Event shapes are the binding ones in shared/frostkit/README.md; outputs are the contract samples.
 """
 from __future__ import annotations
 
 import emos
-from forecast import learn, reports, score, sources, store, truth
+from forecast import fieldmodel, learn, reports, score, sources, store, truth
 from frostkit import clock, deps, ids, log, runs
 
 MODES = ("live", "replay")
@@ -38,6 +40,9 @@ def score_area(cell: dict, date: str, mode: str, run_id: str | None = None) -> d
     towns = found["towns"] or sources.area_names(cell_id)  # never a village typed at sign-up
     risk = score.risk_from(found, computed_at=clock.iso(), run_id=run_id, correction=learn.correction_for(cell_id),
                            towns=towns)
+    field = fieldmodel.for_risk(risk)  # None unless FIELD_MODEL is on and a model was promoted
+    if field is not None:
+        risk["fieldFrost"] = field
     return store.put_risk(risk)
 
 
@@ -127,7 +132,14 @@ def score_cell(event: dict) -> dict:
     return {"runId": run_id, "date": date, "mode": mode, "risk": risk}
 
 
-STEPS = {"plan": plan, "closeNight": close_night, "scoreCell": score_cell, "fetchTruth": fetch_truth}
+def retrain_field(event: dict) -> dict:
+    """`{"op": "retrainField", "testMonth"?: "YYYY-MM", "force"?: bool}` -> the month's record.
+    No `testMonth`: the month before this one. Safe to repeat: a month already judged is returned as it was."""
+    return fieldmodel.monthly(event.get("testMonth"), force=bool(event.get("force")))
+
+
+STEPS = {"plan": plan, "closeNight": close_night, "scoreCell": score_cell, "fetchTruth": fetch_truth,
+         "retrainField": retrain_field}
 
 
 def handler(event: dict, context: object = None) -> dict:

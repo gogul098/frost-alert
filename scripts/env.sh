@@ -25,5 +25,6 @@ unset _frost_outputs _key _value
 # Tables use their default names (frost-<name>). Model files come from the checkout, not S3.
 export PIPELINE_MODE=sfn MODEL_SOURCE=local VOICE_MODE="${VOICE_MODE:-polly}" VOICE_ID=Kajal VOICE_ENGINE=neural
 export AREA_ADJUST="${AREA_ADJUST:-off}"
+export FIELD_MODEL="${FIELD_MODEL:-off}"
 export PYTHONPATH="$FROST_ROOT/shared:$FROST_ROOT/services/farmers:$FROST_ROOT/services/forecast:$FROST_ROOT/services/forecast/model:$FROST_ROOT/services/advisory:$FROST_ROOT/web/api"
 export FROST_PY="$FROST_ROOT/.venv/bin/python"

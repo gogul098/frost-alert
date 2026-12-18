@@ -33,3 +33,6 @@ data/raw/
 .DS_Store
 .idea/
 .vscode/
+
+# scripts/field_retrain.py output
+field_retrain/

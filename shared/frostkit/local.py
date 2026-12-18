@@ -24,6 +24,7 @@ LOCAL_ENV = {
     "VOICE_MODE": "off",
     "MODEL_SOURCE": "local",
     "AREA_ADJUST": "off",
+    "FIELD_MODEL": "off",
 }
 # Physical table names come from these when set; a shell that sourced scripts/env.sh must not leak in.
 _CLEARED = [t.env_var for t in tables.TABLES.values()] + ["AWS_PROFILE", "STATE_MACHINE_ARN"]

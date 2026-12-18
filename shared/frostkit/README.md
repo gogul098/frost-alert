@@ -60,6 +60,7 @@ the contract sample's shape. Python exceptions fail the step; raise `RetryableEr
 | `scoreCell` (forecast-steps) | `{"op", "runId", "date", "mode", "cellId", "cell": {cellId, lat, lon, towns, farmers}}`; then `runs.add_progress(date, runId, cellsScored=1)` | `step.scorearea.output.json`: `{runId, date, mode, risk}` |
 | `pickAction` (advisory-steps) | the `scoreCell` output + `op` | `step.pickaction.output.json`; `runs.add_progress(..., alertsWritten=n)`, and `cellsDone=1` when `messagesToSpeak` is empty |
 | `voiceNote` (advisory-steps) | the `pickAction` output + `op` | `step.voicenote.output.json`; `runs.add_progress(..., cellsDone=1)` |
+| `retrainField` (field-retrain) | `{"op": "retrainField", "testMonth"?: "YYYY-MM", "force"?}` from the monthly schedule (no `testMonth`: last month). Idempotent: a month already judged is returned as recorded | the month's record: `{testMonth, decision: "promote" \| "keep", reason, trainNights, testNights, brier, versionBefore, versionAfter, modelKey, …}`; writes `s3://$BUCKET/field/` only |
 | `fetchTruth` (forecast-steps) | `{"op": "fetchTruth", "date"?}` from the 09:30 and 11:00 IST schedules (no `date`: last night) | `truth.fetch_truth` summary; writes `observed*` (C3) on station-area Risks |
 
 The state machine (`statemachine/nightly.asl.json`) skips `voiceNote` when `messagesToSpeak` is empty, turns a
