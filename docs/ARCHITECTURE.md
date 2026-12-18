@@ -1,5 +1,7 @@
 # Architecture
 
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+
 Four independent services, each its own AWS SAM stack with its own owner, all deployed into **one shared AWS project**. The other three teammates are invited as team members in AWS Settings, so each person deploys their own stack. Services talk only through HTTPS function URLs signed with IAM, never by reading another service's database. The same stacks can be moved to separate accounts later without code changes.
 
 > Why one shared project and not four accounts: the new AWS experience's resource control policy blocks other organizations from using a project's DynamoDB, S3, SQS and STS. Four accounts would add cross-account permissions, possibly different Regions, and four consoles to debug, without adding scale. Judges score "Does it work?", not the number of accounts.
@@ -145,7 +147,7 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     start(["Opens app"]) --> reg{"Registered?"}
-    reg -->|"no"| signup["Pick village on map<br/>crop, sowing date, language"]
+    reg -->|"no"| signup["Pick village on map<br/>crop, sowing date, low-lying?, language"]
     signup --> saved["Saved · growth stage worked out"]
     saved --> card
     reg -->|"yes"| card["Tonight's card"]
@@ -159,7 +161,9 @@ flowchart LR
     amber --> morning
     water --> morning
     skip --> morning
-    morning(["Next morning"]) --> hit{"Frost damage?"}
+    morning(["Next morning, 7 AM push"]) --> report["Did frost hit your field?<br/>Yes / No / Not sure"]
+    report --> tune["Report adjusts the<br/>frost chance for the area"]
+    report --> hit{"Frost damage?"}
     hit -->|"yes"| log["Take 2–3 photos<br/>time and place stamped<br/>one-page damage record"]
     hit -->|"no"| done(["Done"])
     log --> done
@@ -175,6 +179,20 @@ flowchart LR
     bff --> ddb[("DynamoDB: record<br/>farmer, crop, time, place, frost chance that night")]
     ddb --> pdf["One-page record<br/>for the official damage survey or insurance"]
 ```
+
+## 4b. Morning frost report (farmers as sensors)
+
+```mermaid
+flowchart LR
+    push["7 AM push<br/>Did frost hit your field?"] --> tap["Farmer taps<br/>Yes / No / Not sure"]
+    tap -->|"POST /v1/frost-report"| bff["BFF"] -->|"POST /v1/reports"| fc["Forecast service"]
+    fc --> rep[("DynamoDB: reports<br/>one per farmer per night")]
+    rep --> fit["Nightly refit of area correction b<br/>pulled toward 0 until 30+ reports"]
+    fit --> emos["Next night's frost chance<br/>P = Φ((4 + b − mean) / spread)"]
+    rep --> map["Reports map<br/>(the extension worker view)"]
+```
+
+Weather stations measure air temperature, not frost on the crop. These reports are the only field-level frost data in the system, and they adjust each area's frost chance. Demo reports are simulated from station records and labelled. If the project moves to one stack (WINNING_STRATEGY.md), the same flow runs inside it with direct Lambda calls.
 
 ## 5. Demo replay (works in any weather)
 

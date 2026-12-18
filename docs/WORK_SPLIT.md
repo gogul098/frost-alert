@@ -1,5 +1,7 @@
 # Work split
 
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+
 Each person owns one service end to end (code, SAM stack, tests, README) plus one team-wide job. Replace "Person N" with names in the first sync.
 
 | | Person 1 | Person 2 | Person 3 | Person 4 |
@@ -19,10 +21,11 @@ Each person owns one service end to end (code, SAM stack, tests, README) plus on
 - [ ] Stub responses matching `contracts/farmers.*.json`
 
 **Friday**
-- [ ] `POST /v1/farmers`: validate, compute `cellId` (0.25° grid), save
+- [ ] `POST /v1/farmers`: validate, compute `cellId` (0.25° grid), save (includes `lowLying`)
 - [ ] `GET /v1/farmers?cell=`: query the `byCell` index; add growth stage from sowing date (early / mid / late per crop)
 - [ ] `GET /v1/cells`: unique cells with farmers
 - [ ] Seed 200 demo farmers around Jalandhar, Ludhiana, Bathinda and Sri Ganganagar (`scripts/seed_farmers.py`)
+- [ ] Seed simulated morning frost reports for the replay night from station morning records (`scripts/seed_reports.py`), every record marked `"simulated": true`
 
 **Saturday**
 - [ ] Farm Assistant: Strands agent with 3 tools (`get_tonight_risk`, `get_crop_advice`, `get_farmer`), behind `POST /v1/ask`, using the same Guardrail as Advisory
@@ -48,6 +51,9 @@ Each person owns one service end to end (code, SAM stack, tests, README) plus on
 **Saturday**
 - [ ] `POST /v1/replay {date}` using archived forecasts for 16 Jan 2023 (cached in S3)
 - [ ] 3-night outlook in the risk record
+- [ ] Frost reports: `POST /v1/reports`, `GET /v1/reports?date=`, table `reports`
+- [ ] Area correction `b`: nightly refit from Yes/No reports, shrunk toward 0 by `n / (n + 30)`; `P = Φ((4 + b − mean) / spread)`; store `b` and report count in the risk record
+- [ ] Accuracy page: before vs after tuning on the simulated reports (labelled simulated)
 - [ ] Accuracy page data: reliability bins, per-station error, as JSON for the web app
 - [ ] Scale test: 50,000 synthetic farmers over about 300 cells; record the run time and cost
 
@@ -66,6 +72,8 @@ Each person owns one service end to end (code, SAM stack, tests, README) plus on
 - [ ] Message types: `(crop, stage, band, language)`; Bedrock rewords into simple Hindi with a strict prompt ("reword only, keep the action"); check the action code survives
 - [ ] Polly (Aditi or Kajal, `hi-IN`) → S3 audio cache keyed by message type and rounded percentage
 - [ ] Water-saving rules: red = move the next watering; amber = cover and check; skip if rain or a cloudy night is forecast
+- [ ] Low-lying fields: use a 5 °C line instead of 4 °C (cold air pools in low spots), computed from the risk record's `tminC` and `sdC`
+- [ ] "Do it by" time in every alert (for example, water before 20:00)
 
 **Saturday**
 - [ ] `GET /v1/alerts?farmerId=&date=` with a signed audio link
@@ -81,16 +89,17 @@ Each person owns one service end to end (code, SAM stack, tests, README) plus on
 **Thursday**
 - [ ] `web/`: React + Vite + TypeScript PWA, connected to Amplify Hosting from GitHub
 - [ ] BFF Lambda (public function URL, CORS from the Amplify domain only), signing calls to the other three
-- [ ] Sign-up screens with the Amazon Location map village picker; Hindi / Punjabi / English UI strings
+- [ ] Sign-up screens with the Amazon Location map village picker, "low-lying field?" checkbox; Hindi / Punjabi / English UI strings
 
 **Friday**
 - [ ] Tonight's card: band colour, frost chance, one action, audio player, 3-night strip
 - [ ] Web Push: subscribe on sign-up, VAPID keys in SSM Parameter Store, sender Lambda
 - [ ] "Replay 16 Jan 2023" demo button
+- [ ] Morning frost report: 7 AM push "Did frost hit your field?" → Yes / No / Not sure, one tap → BFF `POST /v1/frost-report`
 
 **Saturday**
 - [ ] Damage log: camera upload with signed S3 links, time and place, one-page PDF record
-- [ ] Extension worker map: villages by band tonight, farmers reached
+- [ ] Extension worker map: villages by band tonight, farmers reached, this morning's frost reports (dots, labelled simulated in the demo)
 - [ ] Accuracy page from Person 2's JSON
 - [ ] Mic button: Web Speech API (`hi-IN`) → `POST /v1/ask` → answer text + audio
 - [ ] First full video cut (Saturday night)
