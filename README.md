@@ -1,42 +1,222 @@
 # Frost Alert
 
-**Warns small farmers each evening how likely frost is in their village tonight, and tells them what to do for their crop (water the field, cover young plants, or relax) before frost can damage it.**
+**One call at dusk. Scored every morning.**
 
-Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center), 17–20 December 2026, by team **Token Maxxers**.
+At dusk, a potato or mustard farmer in Punjab, Haryana or north Rajasthan gets tonight's frost risk as a chance, and one action, in a short Hindi voice note (Amazon Polly). The next morning, code fetches the weather station's official 08:30 minimum and writes it beside the call, in public. The wall shows every call the model would have made on 6,780 evenings at 20 weather stations over four winters, misses included. <!-- M1 -->
 
-## The problem
+**Demo video:** TODO(team) add the YouTube link · **Live app, no login:** https://main.d1j9b72xpufer3.amplifyapp.com · **The wall:** [every call it would have made](https://main.d1j9b72xpufer3.amplifyapp.com/#/wall)
 
-One frost night can wipe out a small farmer's potato, mustard or vegetable crop. In January 2023, frost and cold destroyed 2–40% of crops on about 250,000 hectares in Rajasthan alone. Today's warnings come twice a week, cover a whole district, and say nothing about the farmer's own crop.
+[![The wall: 6,780 evenings at 20 stations over four winters. Each mark is one evening's call: solid when a cold night was caught, a dark tick when it was missed, hollow for a false alarm.](docs/img/wall.png)](https://main.d1j9b72xpufer3.amplifyapp.com/#/wall)
 
-## The solution
+### Try it in 60 seconds
 
-At 6 PM the farmer gets a short Hindi voice note (Punjabi as on-screen text): tonight's frost chance for their village and one action for their crop, taken from Punjab Agricultural University (PAU) advice. After a frost, the app helps them photograph and record the damage as proof for compensation.
+1. **One night, call and check.** [Amritsar, evening of 10 Jan 2026](https://main.d1j9b72xpufer3.amplifyapp.com/#/night/2026-01-10?town=amritsar&winter=2025-26&crop=potato&view=morning): the call was 87%, red; the station read 3.2 °C the next morning. <!-- M11 --> Scroll down for the Hindi card and its voice note. "Run this evening" runs the real AWS pipeline again for that date.
+2. **Every call.** [The wall](https://main.d1j9b72xpufer3.amplifyapp.com/#/wall): all 80 town-winters, one mark per evening. <!-- P12 --> Press "Show the worst winter".
+3. **The score.** [Winter test](https://main.d1j9b72xpufer3.amplifyapp.com/#/score): the same record on a phone, what each colour meant, this December, and the live nights.
+4. **How it works.** [How it works](https://main.d1j9b72xpufer3.amplifyapp.com/#/about), with the AWS pipeline and the limits, and a [wide architecture view](https://main.d1j9b72xpufer3.amplifyapp.com/#/diagram).
+5. **Tonight.** [Tonight](https://main.d1j9b72xpufer3.amplifyapp.com/#/): a demo farmer's card from the latest evening run. No sign-up needed.
 
-## Where to start
+## Three things you can check
 
-| Doc | What's in it |
-| --- | --- |
-| [docs/PLAN.md](docs/PLAN.md) | The complete plan: scope, timeline, demo script, judging, risks |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Flowcharts: system, nightly run, farmer journey, damage log, deployment |
-| [docs/TECH_STACK.md](docs/TECH_STACK.md) | Every tool and AWS service, and why |
-| [docs/WORK_SPLIT.md](docs/WORK_SPLIT.md) | Who builds what, day by day, with checklists |
-| [docs/CONTRACTS.md](docs/CONTRACTS.md) | The API between services, with sample JSON in [`contracts/`](contracts/) |
+- **Every call, not the best one.** Each of the 6,780 evenings was called by a model that had never seen that town or that winter. <!-- M1, M4 --> Worst winter first: in 2023-24 it caught 2 of 27 cold nights. <!-- M5 --> Over all four winters it caught 145 of 248, with 480 alerts, 335 of them false. <!-- M4 -->
+- **A chance you can check.** When it said red, the station went cold about half the time (44 of 81). Amber: about one night in four (96 of 345). Green: fewer than 2 in 100 (108 of 6,354). <!-- M6 --> Given as many alerts as the usual rule (alert when the forecast minimum is 5 °C or lower), it catches about the same nights. What it adds is the chance, and every chance is checked against the morning reading. <!-- M9 -->
+- **Still checking itself.** Live calls began on 18 Dec 2026. Every morning a scheduled Lambda reads each station's official 08:30 report and writes it beside the call: TODO(team) live calls so far, TODO(team) checked. Before that we scored this December after the fact, on evenings the model never saw: 320 town-evenings, 3 cold mornings, 1 caught. <!-- M14 --> The misses are on the score page.
+
+A cold night means the station's official overnight minimum was 4.0 °C or below. Amber starts at a 15% chance, red at 50%. <!-- claims.md: Model definitions -->
+
+<p>
+  <img src="docs/img/hero-evening.png" width="270" alt="Evening card for Amritsar, 10 Jan 2026, in Hindi: 87% frost risk, red, and the action to move the next potato watering to this evening and keep it light, with the Hindi voice note below.">
+  <img src="docs/img/hero-morning.png" width="270" alt="The next morning: the Amritsar weather station's official night minimum, 3.2 °C, from the 08:30 report, shown above the evening's call of 87%, red.">
+</p>
+
+## What we found against ourselves
+
+**The archive's minimum was not the official reading.** We first trained on the daily minimum from a free station archive (Meteostat). When we checked it against each weather station's own 08:30 report (the SYNOP message, read via OGIMET), the two disagreed on which nights were cold: on 115 nights the official reading was cold and the archive's was not, and on 46 nights the other way. <!-- M3 --> The live service is scored against the official report, so we re-fitted the model on it. Our score fell from 0.33 to 0.22 on towns the model never saw, and from 0.31 to 0.24 in a winter it never saw. <!-- M16 --> (The score is a Brier skill score against the long-run average. Each fit is scored against its own truth, so the two pairs are not strictly comparable.) We kept the official reading.
+
+**Our own feature failed its test, so it is off.** We built a step that corrects each town's forecast with that town's own morning readings. Across four past winters it helped. <!-- M15 --> We then tested it on this December, which the model had never seen, with the switch-off rule written down before the test. It caught 0 of the 3 cold mornings, where the model without it caught 1. <!-- M14, M15 --> So it is switched off for live nights, and the December result is on the score page.
+
+## How it works
+
+![The deployed architecture: every evening EventBridge Scheduler starts Step Functions, which runs two Lambda functions, Amazon Polly, S3 and DynamoDB; the app is served by Amplify Hosting and API Gateway; every morning a scheduled Lambda writes the station's reading to DynamoDB.](docs/img/architecture.png)
+
+```mermaid
+flowchart LR
+  subgraph EVENING["Every evening, 16:30 India time"]
+    SCHED1["EventBridge Scheduler"]
+    subgraph SFN["Step Functions: frost-nightly"]
+      PLAN["plan"]
+      CLOSE["closeNight"]
+      subgraph MAP["Map over areas, at most 3 at a time"]
+        SCORE["scoreCell"]
+        PICK["pickAction"]
+        VOICE["voiceNote, only for a new clip"]
+      end
+      DONE["mark the run done"]
+    end
+  end
+  subgraph MORNING["Next morning, India time"]
+    SCHED2["EventBridge Scheduler: 07:30, 09:30, 11:00"]
+    TRUTH["Lambda: closeNight, fetchTruth"]
+  end
+  subgraph VISIT["When someone opens the app"]
+    PHONE["Phone browser"]
+    AMP["Amplify Hosting: app, wall data, voice clips"]
+    APIGW["API Gateway HTTP API"]
+    API["Lambda: frost-api"]
+  end
+  OM["Open-Meteo forecast"]
+  OG["OGIMET: the station's 08:30 SYNOP report"]
+  POLLY["Amazon Polly, Hindi"]
+  S3[("S3: model files, voice clips")]
+  DDB[("DynamoDB")]
+  CW["CloudWatch alarm"]
+
+  SCHED1 --> PLAN
+  PLAN --> CLOSE
+  CLOSE --> MAP
+  SCORE --> PICK
+  PICK --> VOICE
+  MAP --> DONE
+  OM --> SCORE
+  SCORE --> DDB
+  PICK --> DDB
+  VOICE --> POLLY
+  VOICE --> S3
+  DONE --> DDB
+  SFN -->|"failed run"| CW
+  SCHED2 --> TRUTH
+  OG --> TRUTH
+  TRUTH --> DDB
+  PHONE --> AMP
+  PHONE --> APIGW
+  APIGW --> API
+  API --> DDB
+  API -->|"Run this evening"| SFN
+```
+
+`plan`, `closeNight`, `scoreCell` and `fetchTruth` run in Lambda `frost-forecast-steps`; `pickAction` and `voiceNote` in `frost-advisory-steps`. One failed area never fails the run. The first live run, on 18 Dec, scored 63 areas in 44 seconds with none failed. <!-- P13 --> The morning step reads each station's 08:30 report from OGIMET; in a test from Lambda it read all 20 stations, and every minimum matched the official reading in our training data for that morning. <!-- P14 --> The AWS project allows ten Lambda executions at once: a run never holds more than three, and the public API is throttled to 5 requests a second (burst 5). <!-- P2, P3, P6 -->
+
+| AWS service | Its job | Where |
+| --- | --- | --- |
+| CloudFormation (AWS SAM) | The whole app is one stack, `frost-alert`, of 32 resources <!-- P1 --> | [template.yaml](template.yaml) |
+| EventBridge Scheduler | Four schedules on India time: the 16:30 run, 07:30 close of last night, 09:30 and 11:00 station reading | [template.yaml](template.yaml) |
+| Step Functions | `frost-nightly`: plan, close last night, then score, pick the action and voice each area | [statemachine/nightly.asl.json](statemachine/nightly.asl.json) |
+| Lambda | `frost-forecast-steps` scores each area and reads the station in the morning; `frost-advisory-steps` picks the action and makes the voice note; `frost-api` serves the public API | [forecast/steps.py](services/forecast/forecast/steps.py), [advisory/steps.py](services/advisory/advisory/steps.py), [frostapi/handler.py](web/api/frostapi/handler.py) |
+| DynamoDB | Each evening's call and next morning's reading, farmers, morning answers, run records | [shared/frostkit/tables.py](shared/frostkit/tables.py) |
+| Amazon Polly | Speaks the note in Hindi (Kajal, neural) | [advisory/voice.py](services/advisory/advisory/voice.py) |
+| S3 | Model files and the cached Hindi voice clips | [advisory/voice.py](services/advisory/advisory/voice.py) |
+| API Gateway | The one public HTTP API, throttled | [template.yaml](template.yaml) |
+| Amplify Hosting | The web app, the static wall and score files, the voice clips | [scripts/deploy_web.sh](scripts/deploy_web.sh) |
+| CloudWatch | An alarm when a nightly run fails; two weeks of logs for each function | [template.yaml](template.yaml) |
+
+Everything runs in ap-southeast-2, the Region assigned to our AWS project. The schedules use India time whatever the Region.
+
+## The code decides, not a language model
+
+- **The chance** is statistics: a regression model (EMOS) fitted offline on station readings and tested on towns and winters it never saw. Inference is plain Python in [`emos.py`](services/forecast/model/emos.py).
+- **The action** comes from a fixed rule ([`decide.py`](services/advisory/advisory/decide.py)) and a fixed table ([`advice_table.csv`](services/advisory/advisory/advice_table.csv)). Green: nothing to do. Amber: cover and check, never water. Red: move the next planned watering to this evening and keep it light, never an extra one. Red on a cloudy or rainy night: do not water. Every row of the table names its source and quotes it.
+- **The words** come from hand-written English and Hindi templates ([`templates.json`](services/advisory/advisory/templates.json)).
+- **Every number in a message is checked by code** ([`check.py`](services/advisory/advisory/check.py)) before it is voiced, along with action words and their opposites, chemicals and doses. A message that fails gets no audio.
+- **Bedrock is not used.** Model inference is switched off for this AWS project, so no language model writes or decides anything.
+
+## Run it yourself
+
+You need Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js 24, and for a deploy the AWS CLI v2 and the AWS SAM CLI.
+
+```bash
+uv venv -p 3.12 .venv
+uv pip install --python .venv boto3 "botocore[crt]" "moto[dynamodb,s3]" pytest ruff
+(cd web/app && npm ci)
+
+scripts/run_local.sh        # no AWS: static data, API on 127.0.0.1:8100 over in-memory tables, web app on localhost:5173
+
+.venv/bin/pytest -q         # Python tests, no network
+.venv/bin/ruff check .
+(cd web/app && npm test)    # web app tests
+scripts/e2e.sh local        # end-to-end checks against the local API
+```
+
+**Deploy** (signed in to the AWS project with `aws login`):
+
+```bash
+scripts/deploy_all.sh       # stack, model files to S3, demo farmers, static data, web app, then e2e.sh aws
+scripts/schedules.sh status # on | off | status for the four schedules
+```
+
+`deploy_stack.sh` packages to an S3 bucket named `frost-sam-artifacts-<account id>` and deploys through a CloudFormation service role named `frost-cfn-exec`. Both were made once by hand, because CloudFormation could not use the `aws login` session in our project. Deploys are refused from 16:15 to 16:45 IST, around the nightly run. Every script is listed in [scripts/README.md](scripts/README.md).
+
+**Reproduce the model numbers:**
+
+```bash
+cd services/forecast/training
+uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python numpy scipy pandas requests pytest
+.venv/bin/python report.py                              # every number, one labelled line each; no network
+.venv/bin/python report.py | grep '^strips.all.totals ' # the wall's totals
+# Full rebuild from public data:
+.venv/bin/python download.py      # Open-Meteo and Meteostat archives (about 10 minutes)
+.venv/bin/python fetch_truth.py   # official SYNOP minima via OGIMET, calls spaced 10 s apart
+.venv/bin/python fit_emos.py      # fit, test and rewrite the files in services/forecast/model/
+.venv/bin/python retro.py         # the December 2026 check
+```
+
+[docs/claims.md](docs/claims.md) maps every sentence with a number to its `report.py` label. The [model card](services/forecast/MODEL_CARD.md) has the method, the tests and the limits.
+
+## Limits
+
+- **It measures air, not frost.** The official minimum is read about 1.5 to 2 m above the ground. Frost on leaves is likely on a cold night but is not measured in any of our data.
+- **One forecast per square of about 25 km.** Every field in the square gets the same call.
+- **It misses cold nights.** Over four winters, 103 of 248 cold nights went out as green. <!-- M4, P12 --> In 2023-24 it caught 2 of 27; the forecast archive is missing that winter's main cold spell (29 Dec 2023 to 19 Jan 2024). <!-- M5, X1 -->
+- **No edge at catching cold nights.** Given as many alerts as the 5 °C rule, it catches about the same: 51 against 49 at 117 alerts. These are recent forecasts (from 20 Jan 2024 on), made by the same forecast source we use live. <!-- M9 -->
+- **Red runs high.** Around a quarter means about a quarter, but above 50% it overstates: said 54%, it happened 28% of the time in new towns and 32% in a new winter. <!-- M7 -->
+- **False alarms.** About two to three per town per winter on those recent forecasts. Each one means covering and checking, no water. <!-- M10 -->
+- **Fog.** On this December's cold mornings the forecast ran about 4 °C too warm, and then the model says green. <!-- M14 -->
+- **The low-lying switch is an assumption.** It moves the line from 4 °C to 5 °C because cold air settles in low spots. It was not fitted from data.
+- **Nobody has used it through a season.** Past evenings on the site are replays of the real forecast and are labelled so. The Hindi lines are hand-written and have not yet been read by a native speaker.
+
+## How it was built: timeline and AI tools
+
+- **Timeline.** The event opened on Thu 17 Dec 2026 at 08:00 IST. Our first commit is Thu 17 Dec, 14:10 IST. Live calls began on 18 Dec.
+- **Before the event.** We researched ideas and ran feasibility tests: throwaway scripts on public weather data (Open-Meteo forecasts, Meteostat station readings) that measured how accurate overnight temperature forecasts are in North India and tried a standard statistical correction (EMOS). None of that code is in this repository, and none of it was copied or adapted. Everything here (the model-fitting code, the fitted model, the app and the AWS stack) was written after the event opened; the model was fitted again from public data by the new code. The plan in our first commit records this rule ([docs/PLAN.md](docs/PLAN.md#5-scope-rules)).
+- **Organisers' answer.** TODO(team): the date and time we asked the organisers in writing whether this counts as planning and practice, and their answer in their words (or "no answer by the deadline").
+- **AI tools.** Claude Code, with Claude models, wrote most of the code, tests and documentation, under the team's direction. TODO(team): list any other AI tool actually used, or delete this sentence.
+
+## Tried by real people
+
+Volunteers are unpaid people who agreed to hear the evening note and answer one question the next morning. Counts come from the live record, [`/v1/live`](https://5d4nyijj2m.execute-api.ap-southeast-2.amazonaws.com/v1/live); answers a teammate typed in from a chat are marked as relayed.
+
+| Read on | Volunteers | Districts | Live calls | Checked against the station | Answers tapped by volunteers | Answers typed in by us |
+| --- | --- | --- | --- | --- | --- | --- |
+| TODO(team) | TODO(team) | TODO(team) | TODO(team) | TODO(team) | TODO(team) | TODO(team) |
+
+## Data sources and credits
+
+- **Forecasts:** [Open-Meteo](https://open-meteo.com/) (CC BY 4.0): the live forecast API, and its archive of previous-day forecasts for training.
+- **Station readings:** the official overnight minimum from each station's 08:30 IST SYNOP report, via [OGIMET](https://www.ogimet.com/). [Meteostat](https://meteostat.net/) (CC BY-NC 4.0) fills the 86 training nights with no SYNOP minimum. <!-- M2 --> Live, an airport METAR from [aviationweather.gov](https://aviationweather.gov/) is used only when no SYNOP minimum arrives, and never replaces one.
+- **Advice:** Punjab Agricultural University, [Package of Practices for Crops of Punjab, Rabi 2025-26](https://www.pau.edu/content/ccil/pf/pp_rabi.pdf) and [for Cultivation of Vegetables](https://www.pau.edu/content/ccil/pf/pp_veg.pdf), and a [PAU advisory reported by The Tribune](https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost) (15 Dec 2024); IMD Chandigarh's [agromet bulletin for Punjab](https://mausam.imd.gov.in/chandigarh/mcdata/agromet_pun.pdf) (No. 100/2026, 15 Dec 2026) and an [IMD press release of 5 Jan 2026](https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2005-01-2026..pdf).
+- **Voice:** Amazon Polly (Kajal, Hindi).
 
 ## Repo layout
 
 ```
-services/
-  farmers/    Person 1 · sign-up, profiles, growth stage
-  forecast/   Person 2 · weather fetch, EMOS frost model, replay
-  advisory/   Person 3 · crop advice, Bedrock wording, Polly voice
-web/          Person 4 · React web app, BFF, damage log, map
-contracts/    sample requests and responses for every endpoint
-docs/         plan, architecture, tech stack, work split
+template.yaml, statemachine/   the one SAM stack and the nightly state machine
+shared/frostkit/               shared code: tables, clock, runs, HTTP
+services/                      farmers (sign-up, growth stage), forecast (scoring, morning reading,
+                               the model and its training code), advisory (advice, wording check, voice)
+web/api/, web/app/             the public API (frost-api) and the React web app
+scripts/, contracts/, docs/    build and deploy, sample payloads, the claims register and plans
 ```
 
-## Submission checklist (due Sunday 20 Dec, midnight IST)
+## Team
 
-- [ ] Repo made **public** before submitting (the rules require a public repo)
-- [ ] Demo video under 3 minutes on YouTube (public or unlisted), checked in a signed-out browser
-- [ ] Writeup: problem, build, where AWS fits, AI tools used
-- [ ] Submission form sent once, by one person
+Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center), 17–20 December 2026, by team **Token Maxxers**.
+
+## Before we submit
+
+- [ ] TODO(team): the demo video link at the top.
+- [ ] TODO(team): live calls and checked counts in "Still checking itself", from `/v1/live` (add a row to `docs/claims.md` first).
+- [ ] TODO(team): the "Tried by real people" row (add a row to `docs/claims.md` first).
+- [ ] TODO(team): the date and time we asked the organisers, and their answer.
+- [ ] TODO(team): any other AI tool used, or delete that sentence.
+- [ ] If a native speaker has read the Hindi lines, update the last Limits bullet.
+- [ ] If the model was re-fitted, re-run `report.py` and check every number here against `docs/claims.md`.
+- [ ] Repo public; images and links checked in a signed-out browser.

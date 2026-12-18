@@ -1,5 +1,7 @@
 # Tech stack
 
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+
 Pick the simplest thing that works by Sunday. Everything here runs on the AWS Free Tier credits of a new account ($200).
 
 ## At a glance
@@ -41,11 +43,12 @@ Pick the simplest thing that works by Sunday. Everything here runs on the AWS Fr
 
 | Table | Partition key | Sort key | Main fields |
 | --- | --- | --- | --- |
-| `farmers` | `farmerId` | none | name?, village, lat, lon, cellId, crop, sowingDate, language |
+| `farmers` | `farmerId` | none | name?, village, lat, lon, cellId, crop, sowingDate, lowLying, language |
 | `farmers` GSI `byCell` | `cellId` | `farmerId` | used by Advisory |
-| `risk` | `cellId` | `date` | tminC, sdC, frostProb, band, next3Nights, modelVersion |
+| `risk` | `cellId` | `date` | tminC, sdC, frostProb, band, next3Nights, areaCorrectionC, reportsUsed, modelVersion |
 | `alerts` | `farmerId` | `date` | band, frostProb, actionCode, text, audioKey, source |
 | `damage` | `farmerId` | `reportedAt` | crop, lat, lon, photoKeys[], frostProbThatNight |
+| `reports` | `cellId#date` | `farmerId` | frostSeen (yes / no / unsure), reportedAt, simulated |
 
 `cellId` = latitude and longitude rounded to the 0.25° forecast grid, for example `31.25_75.50`.
 
