@@ -2,6 +2,11 @@
 # the Lambdas get, so scripts can run package code from the laptop against the real tables and bucket.
 FROST_ROOT="$(git rev-parse --show-toplevel)"
 export FROST_ROOT AWS_REGION=ap-southeast-2 AWS_DEFAULT_REGION=ap-southeast-2
+# A local, git-ignored file `.aws-profile` (one line: an AWS CLI profile name) picks the AWS project the scripts
+# use; an AWS_PROFILE already set in the shell wins.
+if [[ -z "${AWS_PROFILE:-}" && -f "$FROST_ROOT/.aws-profile" ]]; then
+  export AWS_PROFILE="$(tr -d '[:space:]' < "$FROST_ROOT/.aws-profile")"
+fi
 _frost_outputs="$(aws cloudformation describe-stacks --stack-name frost-alert \
   --query 'Stacks[0].Outputs[].[OutputKey,OutputValue]' --output text)" || {
   echo "env.sh: cannot read stack frost-alert (deployed? signed in with aws login?)" >&2

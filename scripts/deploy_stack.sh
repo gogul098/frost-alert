@@ -10,6 +10,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 export AWS_REGION=ap-southeast-2 AWS_DEFAULT_REGION=ap-southeast-2
+# `.aws-profile` (git-ignored, one line) picks the AWS project; AWS_PROFILE in the shell wins.
+if [[ -z "${AWS_PROFILE:-}" && -f "$ROOT/.aws-profile" ]]; then export AWS_PROFILE="$(tr -d '[:space:]' < "$ROOT/.aws-profile")"; fi
 STACK=frost-alert
 MAX_TEMPLATE_BYTES=51200
 

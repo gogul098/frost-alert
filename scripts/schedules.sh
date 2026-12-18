@@ -3,6 +3,9 @@
 # Re-deploys the current template with only SchedulesEnabled changed (later deploys keep the value).
 set -euo pipefail
 export AWS_REGION=ap-southeast-2 AWS_DEFAULT_REGION=ap-southeast-2
+# `.aws-profile` (git-ignored, one line) picks the AWS project; AWS_PROFILE in the shell wins.
+_root="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ -z "${AWS_PROFILE:-}" && -f "$_root/.aws-profile" ]]; then export AWS_PROFILE="$(tr -d '[:space:]' < "$_root/.aws-profile")"; fi
 STACK=frost-alert
 SCHEDULES=(frost-nightly-1630-ist frost-close-night-0730-ist frost-truth-0930-ist frost-truth-1100-ist)
 
