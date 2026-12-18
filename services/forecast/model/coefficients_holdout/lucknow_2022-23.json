@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-lucknow-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.591904459945043,
+  9.048784612132742,
+  68.08602832382161,
+  31.53622208130768,
+  5.426100190234623,
+  22.42308180088776,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.47017894736842,
+  76.40175789473683,
+  298.5263157894737,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.110082741132987,
+  3.659015109110649,
+  18.526164388688557,
+  32.840498268373494,
+  2.5651338216496904,
+  3.668185139374594,
+  0.42462512971465055,
+  0.13608430131639787,
+  1.989157952654695,
+  2.013302546698567,
+  133.1921320661297,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.693961570511469,
+  "tmin_fc": 1.6676503300228518,
+  "dew20": 0.4966630193882963,
+  "rh20": -0.014133953651695662,
+  "cloud_night": 0.27848545254044843,
+  "wind_night": 0.3539733260685845,
+  "tmax_day": 0.5954575280847301,
+  "doy_sin": 0.11456170860204311,
+  "doy_cos": -0.5167585826483382,
+  "lat": -0.427669821136697,
+  "lon": -0.21651140857163664,
+  "elev": 0.3734777039794126,
+  "src_gfs": -0.6248833892502886
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.4300988367310895,
+  "cloud_night": 0.042967096705023765,
+  "wind_night": -0.0009573826874082661,
+  "src_gfs": 0.07456446007973115
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42369",
+ "excludedStationName": "Lucknow",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 125,
+ "purpose": "season strip for Lucknow 2022-23: fitted without this station and without this winter"
+}

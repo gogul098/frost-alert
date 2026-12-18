@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-dehradun-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.713823715916298,
+  9.224350031705772,
+  67.97040794757979,
+  31.08013809624463,
+  5.519323610230395,
+  22.60904671316846,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.282457894736837,
+  76.55175789473684,
+  270.63157894736844,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.116482929271713,
+  3.688789591256479,
+  18.510263579176552,
+  32.67538892895924,
+  2.5518877375685336,
+  3.65836610089118,
+  0.42462512971465055,
+  0.13608430131639787,
+  1.9742829316024135,
+  2.224376266759265,
+  109.40903961802472,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.808118167870578,
+  "tmin_fc": 1.7549962533559025,
+  "dew20": 0.4768650030490942,
+  "rh20": -0.04441494430105895,
+  "cloud_night": 0.26516175695160615,
+  "wind_night": 0.3488265144712392,
+  "tmax_day": 0.5670497565604904,
+  "doy_sin": 0.09408401346574545,
+  "doy_cos": -0.4842579222362092,
+  "lat": -0.3977092934345926,
+  "lon": -0.1466554384636735,
+  "elev": 0.2686549462883592,
+  "src_gfs": -0.6505400214400192
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.4285397494439437,
+  "cloud_night": 0.04399405162584942,
+  "wind_night": -0.009093007715491219,
+  "src_gfs": 0.07991352488574807
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42111",
+ "excludedStationName": "Dehradun",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 125,
+ "purpose": "season strip for Dehradun 2022-23: fitted without this station and without this winter"
+}

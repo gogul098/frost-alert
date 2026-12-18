@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-bikaner-2023-24",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.784483430799218,
+  8.93327485380117,
+  69.06491228070175,
+  26.93005847953216,
+  6.406521117608836,
+  22.99497076023392,
+  0.22340773833282382,
+  0.8752517239388273,
+  28.404389473684212,
+  76.80087894736842,
+  293.63157894736844,
+  0.3333333333333333
+ ],
+ "featureSds": [
+  3.2790951326702436,
+  3.700950038255578,
+  18.23515115547087,
+  31.03110946975667,
+  3.040021547229897,
+  3.943949649691408,
+  0.4078513666772612,
+  0.13296866132519114,
+  2.023987055007162,
+  2.1082671691222843,
+  137.76532698237082,
+  0.47140452079103173
+ ],
+ "meanCoefs": {
+  "intercept": 9.534461715830513,
+  "tmin_fc": 1.3436287433802776,
+  "dew20": 0.8854260966700346,
+  "rh20": -0.32052203957442643,
+  "cloud_night": 0.36247349406578083,
+  "wind_night": 0.4259197072400732,
+  "tmax_day": 0.514768733374676,
+  "doy_sin": 0.21405733206599128,
+  "doy_cos": -0.5304271996155148,
+  "lat": -0.46383725550494403,
+  "lon": -0.11933335039388099,
+  "elev": 0.4335868676192729,
+  "src_gfs": -0.7071924971967867
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.4454481876147037,
+  "cloud_night": 0.043238775262433776,
+  "wind_night": 0.03314914618849143,
+  "src_gfs": 0.08103138647861988
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42165",
+ "excludedStationName": "Bikaner",
+ "excludedWinter": "2023-24",
+ "trainingRows": 5130,
+ "trainingColdNights": 204,
+ "purpose": "season strip for Bikaner 2023-24: fitted without this station and without this winter"
+}

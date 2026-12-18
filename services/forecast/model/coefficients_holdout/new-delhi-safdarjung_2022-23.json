@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-new-delhi-safdarjung-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.582075671105475,
+  9.08689494821391,
+  68.38702177129571,
+  31.208144860142326,
+  5.44904107658705,
+  22.476727964489537,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.373689473684205,
+  76.59561578947368,
+  293.4736842105263,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.087261176504674,
+  3.674987220231203,
+  18.562651988759395,
+  32.790684761806716,
+  2.5562940631703657,
+  3.679629315282211,
+  0.42462512971465055,
+  0.13608430131639787,
+  2.02546372777218,
+  2.244846122322995,
+  137.85246439240098,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.774766275381637,
+  "tmin_fc": 1.7706038634496886,
+  "dew20": 0.5199528885892128,
+  "rh20": -0.11971974944264147,
+  "cloud_night": 0.2484613811566106,
+  "wind_night": 0.337184624415917,
+  "tmax_day": 0.5353683429487047,
+  "doy_sin": 0.10563169565309008,
+  "doy_cos": -0.46173668282863695,
+  "lat": -0.36987468070199814,
+  "lon": -0.11950773298653355,
+  "elev": 0.3137155507686807,
+  "src_gfs": -0.6270799977414707
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.40177531803497,
+  "cloud_night": 0.04704388236535566,
+  "wind_night": 0.0006454214414078115,
+  "src_gfs": 0.05771480620593461
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42182",
+ "excludedStationName": "New Delhi Safdarjung",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 122,
+ "purpose": "season strip for New Delhi Safdarjung 2022-23: fitted without this station and without this winter"
+}

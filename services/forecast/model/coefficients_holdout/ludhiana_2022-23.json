@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-ludhiana-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.694863665187064,
+  9.128662016487002,
+  68.00169097442401,
+  30.728922708377368,
+  5.442974705840907,
+  22.574276051574717,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.253510526315782,
+  76.66228421052631,
+  291.57894736842104,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.118481370700972,
+  3.6816635747111044,
+  18.43630305794377,
+  32.553281441970526,
+  2.5445619116451863,
+  3.642102130018666,
+  0.42462512971465055,
+  0.13608430131639787,
+  1.9399129310072643,
+  2.2429951465942652,
+  138.6135543571535,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.81026713271275,
+  "tmin_fc": 1.709779920651057,
+  "dew20": 0.4764684204875489,
+  "rh20": -0.001920869711315401,
+  "cloud_night": 0.2916511247283007,
+  "wind_night": 0.3611461893604456,
+  "tmax_day": 0.6198487436364595,
+  "doy_sin": 0.0953438119560512,
+  "doy_cos": -0.49652151297959096,
+  "lat": -0.4120404302203614,
+  "lon": -0.1637123324173828,
+  "elev": 0.350481402400621,
+  "src_gfs": -0.6508771344897607
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.41774165211406616,
+  "cloud_night": 0.04447149644479634,
+  "wind_night": -0.005521811677479214,
+  "src_gfs": 0.07605165443798173
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42099",
+ "excludedStationName": "Ludhiana",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 121,
+ "purpose": "season strip for Ludhiana 2022-23: fitted without this station and without this winter"
+}

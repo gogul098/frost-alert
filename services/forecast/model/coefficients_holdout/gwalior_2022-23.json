@@ -1,0 +1,100 @@
+{
+ "modelVersion": "emos-v1-holdout-gwalior-2022-23",
+ "method": "EMOS / non-homogeneous Gaussian regression, min-CRPS fit (Gneiting et al. 2005), L2 penalty on standardized slopes",
+ "thresholdC": 4.0,
+ "bands": {
+  "green": "< 15%",
+  "amber": "15%-50%",
+  "red": ">= 50%"
+ },
+ "amberLine": 0.15,
+ "redLine": 0.5,
+ "features": [
+  "tmin_fc",
+  "dew20",
+  "rh20",
+  "cloud_night",
+  "wind_night",
+  "tmax_day",
+  "doy_sin",
+  "doy_cos",
+  "lat",
+  "lon",
+  "elev",
+  "src_gfs"
+ ],
+ "featureMeans": [
+  10.584548721200592,
+  9.0426971042063,
+  68.17332487846122,
+  31.417670682730925,
+  5.491039244698091,
+  22.415028535193404,
+  0.23295197636042395,
+  0.8642383576651852,
+  28.497373684210526,
+  76.54035263157895,
+  294.3157894736842,
+  0.11244979919678715
+ ],
+ "featureSds": [
+  3.1075256057355687,
+  3.6437736316611256,
+  18.537923070193926,
+  32.89715498619354,
+  2.54705533939359,
+  3.6687936454311263,
+  0.42462512971465055,
+  0.13608430131639787,
+  1.961733585067341,
+  2.2161799160690476,
+  137.3451482604774,
+  0.31591904320156045
+ ],
+ "meanCoefs": {
+  "intercept": 9.708953042173631,
+  "tmin_fc": 1.7036911070747318,
+  "dew20": 0.4506469117031775,
+  "rh20": 0.00013187752285777278,
+  "cloud_night": 0.27087300735620334,
+  "wind_night": 0.3547810568150783,
+  "tmax_day": 0.5877445976268064,
+  "doy_sin": 0.08557537580394944,
+  "doy_cos": -0.5243179457042031,
+  "lat": -0.43350140942449544,
+  "lon": -0.1560282532106713,
+  "elev": 0.3282927803885148,
+  "src_gfs": -0.6504917908561855
+ },
+ "sdFeatures": [
+  "cloud_night",
+  "wind_night",
+  "src_gfs"
+ ],
+ "sdCoefs": {
+  "intercept": 0.43219599564775335,
+  "cloud_night": 0.0453596961191653,
+  "wind_night": -0.007627319807425432,
+  "src_gfs": 0.07424995141180465
+ },
+ "l2Penalty": 0.005,
+ "featureDefinitions": {
+  "tmin_fc": "forecast lowest 2 m temperature 18:00-08:00 IST (C)",
+  "dew20": "forecast dew point at 20:00 IST (C)",
+  "rh20": "forecast relative humidity at 20:00 IST (%)",
+  "cloud_night": "mean forecast cloud cover 18:00-08:00 IST (%)",
+  "wind_night": "mean forecast 10 m wind 18:00-08:00 IST (km/h)",
+  "tmax_day": "forecast highest temperature 08:00-17:00 IST on the evening's date (C)",
+  "doy_sin": "sin(2 pi dayOfYear / 365.25) of the evening's date",
+  "doy_cos": "cos(2 pi dayOfYear / 365.25)",
+  "lat": "latitude (deg)",
+  "lon": "longitude (deg)",
+  "elev": "elevation Open-Meteo reports for the point (m)"
+ },
+ "excludedStation": "42361",
+ "excludedStationName": "Gwalior",
+ "excludedWinter": "2022-23",
+ "trainingRows": 4731,
+ "trainingColdNights": 126,
+ "purpose": "season strip for Gwalior 2022-23: fitted without this station and without this winter"
+}
