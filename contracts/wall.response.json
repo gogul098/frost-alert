@@ -1,0 +1,68 @@
+{
+  "_note": "Shape sample of the static file /data/wall.json (scripts/export_static.py). Two short strips; the real file has 80. Not for quoting.",
+  "amberLine": 0.2,
+  "redLine": 0.5,
+  "thresholdC": 4.0,
+  "totals": {
+    "townWinters": 2,
+    "nights": 13,
+    "coldNights": 4,
+    "caught": 3,
+    "missed": 1,
+    "alerts": 5,
+    "falseAlarms": 2,
+    "ruleCaught": 1,
+    "ruleAlerts": 2
+  },
+  "byWinter": [
+    {
+      "winter": "2025-26",
+      "towns": 2,
+      "nights": 13,
+      "coldNights": 4,
+      "caught": 3,
+      "missed": 1,
+      "alerts": 5,
+      "falseAlarms": 2,
+      "ruleCaught": 1,
+      "ruleAlerts": 2
+    }
+  ],
+  "worstWinter": "2025-26",
+  "strips": [
+    {
+      "town": "amritsar",
+      "name": "Amritsar",
+      "state": "PB",
+      "winter": "2025-26",
+      "cellId": "31.50_74.75",
+      "firstDate": "2025-12-01",
+      "coldNights": 3,
+      "caught": 3,
+      "missed": 0,
+      "alerts": 4,
+      "falseAlarms": 1,
+      "ruleCaught": 1,
+      "ruleAlerts": 1,
+      "forecastSource": "current best_match",
+      "codes": "ggaARR-"
+    },
+    {
+      "town": "hisar",
+      "name": "Hisar",
+      "state": "HR",
+      "winter": "2025-26",
+      "cellId": "29.00_75.50",
+      "firstDate": "2025-12-01",
+      "coldNights": 1,
+      "caught": 0,
+      "missed": 1,
+      "alerts": 1,
+      "falseAlarms": 1,
+      "ruleCaught": 0,
+      "ruleAlerts": 1,
+      "forecastSource": "current best_match",
+      "codes": "gggGagg"
+    }
+  ]
+}

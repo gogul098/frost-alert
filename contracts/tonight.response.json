@@ -1,0 +1,117 @@
+{
+  "_note": "Sample values only, not results. Same shape for GET /v1/tonight and for the static season cards /data/cards/<town>_<winter>/<crop>/<date>.json (there audioUrl is a relative /audio/... path). status: ready | pending | no_run | failed (tonight's run failed or had not started by 17:30 IST).",
+  "status": "ready",
+  "date": "2023-01-16",
+  "mode": "replay",
+  "farmer": {
+    "farmerId": "f_01JFROST0001",
+    "name": "Demo Farmer",
+    "village": "Nurmahal, Jalandhar",
+    "lat": 31.096,
+    "lon": 75.59,
+    "cellId": "31.00_75.50",
+    "crop": "potato",
+    "sowingDate": "2026-11-05",
+    "lowLying": true,
+    "language": "hi",
+    "stage": "mid",
+    "inReplayArea": true,
+    "createdAt": "2026-12-18T09:12:00+05:30"
+  },
+  "alert": {
+    "farmerId": "f_01JFROST0001",
+    "date": "2023-01-16",
+    "runId": "r_20230116_181502_9f3a",
+    "mode": "replay",
+    "cellId": "31.00_75.50",
+    "crop": "potato",
+    "stage": "mid",
+    "lowLying": true,
+    "band": "red",
+    "frostProb": 0.71,
+    "chancePct": 71,
+    "actionCode": "WATER_TONIGHT",
+    "doBy": "20:00",
+    "text": {
+      "en": "Frost chance tonight is 71%. Move your next potato watering to this evening, before 8. Keep it light.",
+      "hi": "<the same message in Hindi, spoken by Polly>",
+      "share": null
+    },
+    "audioUrl": "https://example-signed-link/audio/v1/hi/potato/mid/WATER_TONIGHT/n71.mp3",
+    "wording": "template",
+    "numbersChecked": true,
+    "source": {
+      "name": "PAU advisory",
+      "url": "https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost"
+    },
+    "why": {
+      "tminC": 3.4,
+      "sdC": 1.4,
+      "thresholdC": 5.0,
+      "lowLyingApplied": true,
+      "frostProbModel": 0.71,
+      "areaCorrectionC": 0.0,
+      "reportsUsed": 0,
+      "rainOrCloudyNight": false,
+      "inputs": {
+        "tmin_fc": 3.4,
+        "dew20": 1.2,
+        "rh20": 86.0,
+        "cloud_night": 8.0,
+        "wind_night": 4.1,
+        "tmax_day": 14.2
+      },
+      "modelVersion": "emos-v1",
+      "source": "replay",
+      "correctionFrom": null,
+      "truthNightsUsed": 0
+    },
+    "next3Nights": [
+      {
+        "date": "2023-01-16",
+        "frostProb": 0.71,
+        "chancePct": 71,
+        "band": "red"
+      },
+      {
+        "date": "2023-01-17",
+        "frostProb": 0.48,
+        "chancePct": 48,
+        "band": "amber"
+      },
+      {
+        "date": "2023-01-18",
+        "frostProb": 0.12,
+        "chancePct": 12,
+        "band": "green"
+      }
+    ],
+    "audioKey": "audio/v1/hi/potato/mid/WATER_TONIGHT/n71.mp3",
+    "shareAudioName": null
+  },
+  "truth": {
+    "observedTminC": 1.4,
+    "frostRisk": true,
+    "station": "Hisar",
+    "source": "Meteostat daily minimum",
+    "typedByHand": false,
+    "observedSource": "archive",
+    "observedStation": "42071",
+    "observedAt": null,
+    "metarMinC": null
+  },
+  "report": {
+    "frostSeen": null,
+    "area": {
+      "cellId": "31.00_75.50",
+      "yes": 11,
+      "no": 3,
+      "unsure": 2,
+      "simulated": true
+    }
+  },
+  "run": {
+    "runId": "r_20230116_181502_9f3a",
+    "status": "DONE"
+  }
+}

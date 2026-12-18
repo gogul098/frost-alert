@@ -2,9 +2,9 @@
   "name": "Demo Farmer",
   "village": "Nurmahal, Jalandhar",
   "lat": 31.096,
-  "lon": 75.590,
+  "lon": 75.59,
   "crop": "potato",
-  "sowingDate": "2026-12-05",
-  "language": "hi",
-  "pushSubscription": null
+  "sowingDate": "2026-11-05",
+  "lowLying": true,
+  "language": "hi"
 }

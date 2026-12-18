@@ -1,0 +1,17 @@
+{
+  "_note": "Sample values only, not results. Never quote these numbers.",
+  "reportId": "31.00_75.50#2023-01-16#f_01JFROST0001",
+  "area": {
+    "cellId": "31.00_75.50",
+    "yes": 12,
+    "no": 3,
+    "unsure": 2,
+    "simulated": true
+  },
+  "weSaid": {
+    "frostProb": 0.71,
+    "chancePct": 71,
+    "band": "red"
+  },
+  "source": "volunteer"
+}

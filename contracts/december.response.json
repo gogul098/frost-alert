@@ -1,0 +1,39 @@
+{
+  "_note": "Shape sample of the static file /data/december.json (retro part of 'this winter so far'). Not for quoting.",
+  "winter": "2026-27",
+  "kind": "retro",
+  "scoredOn": "2026-12-18",
+  "truthSource": "synop",
+  "alphaChosenOn": "training winters",
+  "summary": {
+    "nights": 34,
+    "coldNights": 3,
+    "caughtBase": 1,
+    "caughtCorrected": 2,
+    "alertsBase": 2,
+    "alertsCorrected": 4
+  },
+  "stations": [
+    {
+      "town": "amritsar",
+      "name": "Amritsar",
+      "station": "42071",
+      "cellId": "31.50_74.75",
+      "nights": [
+        {
+          "date": "2026-12-01",
+          "frostProb": 0.02,
+          "chancePct": 2,
+          "band": "green",
+          "frostProbCorrected": 0.04,
+          "bandCorrected": "green",
+          "areaCorrectionC": -0.3,
+          "forecastTminC": 7.9,
+          "observedTminC": 6.8,
+          "outcome": "quiet",
+          "outcomeCorrected": "quiet"
+        }
+      ]
+    }
+  ]
+}

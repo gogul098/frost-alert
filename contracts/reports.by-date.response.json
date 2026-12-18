@@ -1,0 +1,38 @@
+{
+  "_note": "Sample values only, not results. Never quote these numbers.",
+  "date": "2023-01-16",
+  "totals": {
+    "reports": 28,
+    "yes": 13,
+    "no": 12,
+    "unsure": 3
+  },
+  "cells": [
+    {
+      "cellId": "31.00_75.50",
+      "lat": 31.125,
+      "lon": 75.625,
+      "yes": 11,
+      "no": 3,
+      "unsure": 2,
+      "simulated": true
+    },
+    {
+      "cellId": "30.75_75.75",
+      "lat": 30.875,
+      "lon": 75.875,
+      "yes": 2,
+      "no": 9,
+      "unsure": 1,
+      "simulated": true
+    }
+  ],
+  "points": [
+    {
+      "lat": 31.1,
+      "lon": 75.59,
+      "frostSeen": "yes",
+      "simulated": true
+    }
+  ]
+}
