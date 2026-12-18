@@ -20,6 +20,16 @@ Parameters:
     Default: "off"
     AllowedValues: ["off", "on"]
     Description: Area correction from morning reports; switched on only by the evidence gate.
+  FieldModel:
+    Type: String
+    Default: "off"
+    AllowedValues: ["off", "on"]
+    Description: Adds the field-frost chance (learned from farmers' morning answers) to each night's Risk, from the version in use. Never changes the band or the message.
+  FieldRetrainEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: Arms the monthly field-frost fit, test and promote-or-keep (13:00 IST on the 3rd).
   BedrockModelId:
     Type: String
     Default: au.anthropic.claude-haiku-4-5-20251001-v1:0
@@ -31,6 +41,7 @@ Parameters:
 
 Conditions:
   ArmSchedules: !Equals [!Ref SchedulesEnabled, "true"]
+  ArmFieldRetrain: !Equals [!Ref FieldRetrainEnabled, "true"]
 
 Globals:
   Function:
@@ -58,6 +69,7 @@ Globals:
         VOICE_ID: Kajal
         VOICE_ENGINE: neural
         AREA_ADJUST: !Ref AreaAdjust
+        FIELD_MODEL: !Ref FieldModel
         BEDROCK_WORDING: "off"
         MODEL_ID: !Ref BedrockModelId
         GIT_SHA: !Ref GitSha
@@ -146,6 +158,48 @@ Resources:
             RetryPolicy:
               MaximumRetryAttempts: 2
 
+  # The monthly field-frost check gets its own function: it reads two winters of reports and fits a
+  # model, which needs more than the pipeline steps' 120 seconds. One execution, once a month.
+  FieldRetrainFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: frost-field-retrain
+      Description: Monthly field-frost check - fit on farmers' morning answers, test on the month just ended, promote only by the written rule.
+      Handler: forecast.steps.handler
+      Role: !GetAtt FrostAppRole.Arn
+      Timeout: 900
+      LoggingConfig:
+        LogGroup: !Ref FieldRetrainLogs
+      Events:
+        Monthly:
+          Type: ScheduleV2
+          Properties:
+            Name: frost-field-retrain-monthly
+            Description: Judges last month on the 3rd at 13:00 India time, after its last morning answers have closed.
+            ScheduleExpression: cron(0 13 3 * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"op": "retrainField"}'
+            State: !If [ArmFieldRetrain, ENABLED, DISABLED]
+            RetryPolicy:
+              MaximumRetryAttempts: 2
+
+  FieldRetrainFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: frost-field-retrain-failed
+      AlarmDescription: The monthly field-frost check failed.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref FieldRetrainFunction
+      Statistic: Sum
+      Period: 900
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
   AdvisoryStepsFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -212,7 +266,7 @@ Resources:
   FrostAppRole:
     Type: AWS::IAM::Role
     Properties:
-      Description: Shared by frost-api, frost-forecast-steps and frost-advisory-steps.
+      Description: Shared by frost-api, frost-forecast-steps, frost-advisory-steps and frost-field-retrain.
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
         Statement:
@@ -288,6 +342,12 @@ Resources:
     Properties:
       LogGroupName: /aws/lambda/frost-advisory-steps
       RetentionInDays: 14
+
+  FieldRetrainLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/frost-field-retrain
+      RetentionInDays: 90  # one line a month: keep a winter of them
 
   # ------------------------------------------------------------------ data (keys mirror shared/frostkit/tables.py)
   FarmersTable:
