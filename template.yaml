@@ -1,0 +1,464 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Frost Alert - one call at dusk, scored every morning. The whole app in one stack: public HTTP API,
+  nightly Step Functions pipeline started by EventBridge Scheduler, DynamoDB tables, S3 data bucket,
+  failed-run alarm and Amplify hosting. No reserved concurrency: the account allows 10 executions in total.
+
+Parameters:
+  SchedulesEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: Arms the four IST schedules (16:30 run, 07:30 close, 09:30 and 11:00 truth). Kept on later deploys (scripts/schedules.sh).
+  GitSha:
+    Type: String
+    Default: dev
+    Description: Commit the code bundle was built from; returned by GET /v1/ping.
+  AreaAdjust:
+    Type: String
+    Default: "off"
+    AllowedValues: ["off", "on"]
+    Description: Area correction from morning reports; switched on only by the evidence gate.
+  BedrockModelId:
+    Type: String
+    Default: au.anthropic.claude-haiku-4-5-20251001-v1:0
+  VolunteerCodes:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Comma-separated volunteer codes, given at deploy time (scripts/deploy_stack.sh reads FROST_VOLUNTEER_CODES); never in the repo.
+
+Conditions:
+  ArmSchedules: !Equals [!Ref SchedulesEnabled, "true"]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    MemorySize: 1024
+    CodeUri: .build/app/
+    Tracing: Active
+    Environment:
+      Variables:
+        TABLE_FARMERS: !Ref FarmersTable
+        TABLE_RISK: !Ref RiskTable
+        TABLE_REPORTS: !Ref ReportsTable
+        TABLE_ALERTS: !Ref AlertsTable
+        TABLE_RUNS: !Ref RunsTable
+        TABLE_AREAS: !Ref AreasTable
+        TABLE_MESSAGES: !Ref MessagesTable
+        TABLE_PUSH_SUBS: !Ref PushSubsTable
+        BUCKET: !Ref DataBucket
+        # Built with !Sub, not !Ref: the state machine already depends on the functions.
+        STATE_MACHINE_ARN: !Sub arn:${AWS::Partition}:states:${AWS::Region}:${AWS::AccountId}:stateMachine:frost-nightly
+        PIPELINE_MODE: sfn
+        MODEL_SOURCE: s3
+        VOICE_MODE: polly
+        VOICE_ID: Kajal
+        VOICE_ENGINE: neural
+        AREA_ADJUST: !Ref AreaAdjust
+        BEDROCK_WORDING: "off"
+        MODEL_ID: !Ref BedrockModelId
+        GIT_SHA: !Ref GitSha
+        APP_URL: !Sub https://main.${AmplifyApp.DefaultDomain}
+        TRUTH_SOURCE: ogimet
+        VOLUNTEER_CODES: !Ref VolunteerCodes
+
+Resources:
+  # ------------------------------------------------------------------ public API
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Name: frost-alert-api
+      FailOnWarnings: true
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 5  # with rate 5, leaves the pipeline its 3 of the account's 10 executions
+      CorsConfiguration:
+        AllowOrigins:
+          - !Sub https://main.${AmplifyApp.DefaultDomain}
+          - http://localhost:5173
+          - http://localhost:5187
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type]
+        MaxAge: 600
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: frost-api
+      Description: The public HTTP API (one execution per request).
+      Handler: frostapi.handler.handler
+      Role: !GetAtt FrostAppRole.Arn
+      Timeout: 29
+      LoggingConfig:
+        LogGroup: !Ref ApiLogs
+      Events:
+        Default:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+
+  # ------------------------------------------------------------------ nightly pipeline
+  ForecastStepsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: frost-forecast-steps
+      Description: Pipeline steps plan, closeNight and scoreCell; the 07:30 closeNight and 09:30/11:00 fetchTruth calls.
+      Handler: forecast.steps.handler
+      Role: !GetAtt FrostAppRole.Arn
+      Timeout: 120
+      LoggingConfig:
+        LogGroup: !Ref ForecastStepsLogs
+      Events:
+        CloseNight:
+          Type: ScheduleV2
+          Properties:
+            Name: frost-close-night-0730-ist
+            Description: Counts last night's morning reports at 07:30 India time.
+            ScheduleExpression: cron(30 7 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"op": "closeNight"}'
+            State: !If [ArmSchedules, ENABLED, DISABLED]
+            RetryPolicy:
+              MaximumRetryAttempts: 2
+        TruthFirst:
+          Type: ScheduleV2
+          Properties:
+            Name: frost-truth-0930-ist
+            Description: Reads each station's 08:30 IST report (night minimum) and scores last night.
+            ScheduleExpression: cron(30 9 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"op": "fetchTruth"}'
+            State: !If [ArmSchedules, ENABLED, DISABLED]
+            RetryPolicy:
+              MaximumRetryAttempts: 2
+        TruthRetry:
+          Type: ScheduleV2
+          Properties:
+            Name: frost-truth-1100-ist
+            Description: Second try for stations whose report was late at 09:30.
+            ScheduleExpression: cron(0 11 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"op": "fetchTruth"}'
+            State: !If [ArmSchedules, ENABLED, DISABLED]
+            RetryPolicy:
+              MaximumRetryAttempts: 2
+
+  AdvisoryStepsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: frost-advisory-steps
+      Description: Pipeline steps pickAction and voiceNote.
+      Handler: advisory.steps.handler
+      Role: !GetAtt FrostAppRole.Arn
+      Timeout: 120
+      LoggingConfig:
+        LogGroup: !Ref AdvisoryStepsLogs
+
+  NightlyStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: frost-nightly
+      Type: STANDARD
+      DefinitionUri: statemachine/nightly.asl.json
+      DefinitionSubstitutions:
+        ForecastStepsArn: !GetAtt ForecastStepsFunction.Arn
+        AdvisoryStepsArn: !GetAtt AdvisoryStepsFunction.Arn
+        RunsTable: !Ref RunsTable
+      Tracing:
+        Enabled: true
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Ref ForecastStepsFunction
+        - LambdaInvokePolicy:
+            FunctionName: !Ref AdvisoryStepsFunction
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt RunsTable.Arn
+      Events:
+        Nightly:
+          Type: ScheduleV2
+          Properties:
+            Name: frost-nightly-1630-ist
+            Description: Tonight's run at 16:30 India time.
+            ScheduleExpression: cron(30 16 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            Input: '{"mode": "live", "trigger": "schedule"}'
+            State: !If [ArmSchedules, ENABLED, DISABLED]
+            RetryPolicy:
+              MaximumRetryAttempts: 2
+
+  NightlyFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: frost-nightly-failed
+      AlarmDescription: A frost-nightly execution failed.
+      Namespace: AWS/States
+      MetricName: ExecutionsFailed
+      Dimensions:
+        - Name: StateMachineArn
+          Value: !Ref NightlyStateMachine
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # ------------------------------------------------------------------ permissions
+  FrostAppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Shared by frost-api, frost-forecast-steps and frost-advisory-steps.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: frost-app
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Tables
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:Query
+                  - dynamodb:BatchGetItem
+                  - dynamodb:BatchWriteItem
+                  - dynamodb:ConditionCheckItem
+                Resource:
+                  - !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/frost-*
+                  - !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/frost-*/index/*
+              - Sid: DataObjects
+                Effect: Allow
+                Action: [s3:GetObject, s3:PutObject]
+                Resource: !Sub ${DataBucket.Arn}/*
+              - Sid: DataListing
+                Effect: Allow
+                Action: s3:ListBucket  # lets HeadObject answer 404 (not 403) for a clip not made yet
+                Resource: !GetAtt DataBucket.Arn
+              - Sid: Voice
+                Effect: Allow
+                Action: polly:SynthesizeSpeech
+                Resource: "*"
+              - Sid: Pipeline
+                Effect: Allow
+                Action: states:StartExecution
+                Resource: !Sub arn:${AWS::Partition}:states:${AWS::Region}:${AWS::AccountId}:stateMachine:frost-nightly
+              - Sid: PipelineStatus
+                Effect: Allow
+                Action: states:DescribeExecution
+                Resource: !Sub arn:${AWS::Partition}:states:${AWS::Region}:${AWS::AccountId}:execution:frost-nightly:*
+              # No Bedrock: the Lambdas only read sentences pregenerated from the laptop (frost-messages).
+              - Sid: Settings
+                Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/frost/*
+              - Sid: Tracing
+                Effect: Allow
+                Action: [xray:PutTraceSegments, xray:PutTelemetryRecords]
+                Resource: "*"
+
+  # ------------------------------------------------------------------ logs (two weeks)
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/frost-api
+      RetentionInDays: 14
+
+  ForecastStepsLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/frost-forecast-steps
+      RetentionInDays: 14
+
+  AdvisoryStepsLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/frost-advisory-steps
+      RetentionInDays: 14
+
+  # ------------------------------------------------------------------ data (keys mirror shared/frostkit/tables.py)
+  FarmersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-farmers
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: farmerId, AttributeType: S}
+        - {AttributeName: cellId, AttributeType: S}
+        - {AttributeName: kind, AttributeType: S}
+      KeySchema:
+        - {AttributeName: farmerId, KeyType: HASH}
+      GlobalSecondaryIndexes:
+        - IndexName: byCell
+          KeySchema:
+            - {AttributeName: cellId, KeyType: HASH}
+            - {AttributeName: farmerId, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+        - IndexName: byKind
+          KeySchema:
+            - {AttributeName: kind, KeyType: HASH}
+            - {AttributeName: farmerId, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+
+  RiskTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-risk
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: cellId, AttributeType: S}
+        - {AttributeName: date, AttributeType: S}
+      KeySchema:
+        - {AttributeName: cellId, KeyType: HASH}
+        - {AttributeName: date, KeyType: RANGE}
+      GlobalSecondaryIndexes:
+        - IndexName: byDate
+          KeySchema:
+            - {AttributeName: date, KeyType: HASH}
+            - {AttributeName: cellId, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+
+  ReportsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-reports
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: cellDate, AttributeType: S}
+        - {AttributeName: farmerId, AttributeType: S}
+        - {AttributeName: date, AttributeType: S}
+        - {AttributeName: cellFarmer, AttributeType: S}
+        - {AttributeName: kind, AttributeType: S}
+        - {AttributeName: reportedAt, AttributeType: S}
+      KeySchema:
+        - {AttributeName: cellDate, KeyType: HASH}
+        - {AttributeName: farmerId, KeyType: RANGE}
+      GlobalSecondaryIndexes:
+        - IndexName: byDate
+          KeySchema:
+            - {AttributeName: date, KeyType: HASH}
+            - {AttributeName: cellFarmer, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+        - IndexName: byRecent
+          KeySchema:
+            - {AttributeName: kind, KeyType: HASH}
+            - {AttributeName: reportedAt, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+
+  AlertsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-alerts
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: farmerId, AttributeType: S}
+        - {AttributeName: date, AttributeType: S}
+      KeySchema:
+        - {AttributeName: farmerId, KeyType: HASH}
+        - {AttributeName: date, KeyType: RANGE}
+
+  RunsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-runs
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: date, AttributeType: S}
+        - {AttributeName: runId, AttributeType: S}
+      KeySchema:
+        - {AttributeName: date, KeyType: HASH}
+        - {AttributeName: runId, KeyType: RANGE}
+      TimeToLiveSpecification:  # rate-limit items carry expiresAt; run records do not
+        AttributeName: expiresAt
+        Enabled: true
+
+  AreasTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-areas
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: cellId, AttributeType: S}
+      KeySchema:
+        - {AttributeName: cellId, KeyType: HASH}
+
+  MessagesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-messages
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: messageKey, AttributeType: S}
+      KeySchema:
+        - {AttributeName: messageKey, KeyType: HASH}
+
+  PushSubsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: frost-push-subs
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: farmerId, AttributeType: S}
+      KeySchema:
+        - {AttributeName: farmerId, KeyType: HASH}
+
+  DataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub frost-alert-${AWS::AccountId}-data
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+
+  # ------------------------------------------------------------------ hosting (manual zip deployments)
+  AmplifyApp:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: frost-alert
+      Description: Frost Alert web app, static season data and voice clips.
+      Platform: WEB
+
+  AmplifyMainBranch:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt AmplifyApp.AppId
+      BranchName: main
+      Stage: PRODUCTION
+      EnableAutoBuild: false
+
+Outputs:
+  ApiUrl:
+    Description: Public HTTP API.
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}
+  WebUrl:
+    Description: The live link.
+    Value: !Sub https://main.${AmplifyApp.DefaultDomain}
+  AmplifyAppId:
+    Value: !GetAtt AmplifyApp.AppId
+  AmplifyDomain:
+    Value: !GetAtt AmplifyApp.DefaultDomain
+  DataBucket:
+    Value: !Ref DataBucket
+  StateMachineArn:
+    Value: !Ref NightlyStateMachine

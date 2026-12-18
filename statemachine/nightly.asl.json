@@ -1,0 +1,310 @@
+{
+  "Comment": "Frost Alert nightly run: plan the areas, close last night, then for each area (at most 3 at once) score the frost chance, pick one action per farmer and voice any new clip; finally mark the run done in frost-runs.",
+  "QueryLanguage": "JSONata",
+  "StartAt": "LoadAreas",
+  "States": {
+    "LoadAreas": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${ForecastStepsArn}",
+        "Payload": "{% $merge([$states.input, {'op': 'plan'}]) %}"
+      },
+      "Output": "{% $states.result.Payload %}",
+      "Assign": {
+        "runId": "{% $states.result.Payload.runId %}",
+        "date": "{% $states.result.Payload.date %}",
+        "mode": "{% $states.result.Payload.mode %}"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 10,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 60,
+          "JitterStrategy": "FULL"
+        },
+        {
+          "ErrorEquals": ["RetryableError", "Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.ClientExecutionTimeoutException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Assign": {
+            "runId": "{% $exists($states.input.runId) ? $states.input.runId : 'unknown' %}",
+            "date": "{% $exists($states.input.date) ? $states.input.date : 'unknown' %}",
+            "error": "{% $states.errorOutput %}"
+          },
+          "Next": "MarkRunFailed"
+        }
+      ],
+      "Next": "CloseLastNight"
+    },
+    "CloseLastNight": {
+      "Type": "Task",
+      "Comment": "Counts last night's morning reports. A failure here is recorded and the evening run goes on.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${ForecastStepsArn}",
+        "Payload": "{% {'op': 'closeNight', 'date': $date, 'mode': $mode, 'runId': $runId} %}"
+      },
+      "Output": "{% $merge([$states.input, {'lastNight': $states.result.Payload}]) %}",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 10,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 60,
+          "JitterStrategy": "FULL"
+        },
+        {
+          "ErrorEquals": ["RetryableError", "Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.ClientExecutionTimeoutException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Output": "{% $merge([$states.input, {'lastNight': {'failed': true, 'error': $states.errorOutput.Error}}]) %}",
+          "Next": "EachArea"
+        }
+      ],
+      "Next": "EachArea"
+    },
+    "EachArea": {
+      "Type": "Map",
+      "Items": "{% $states.input.cells %}",
+      "MaxConcurrency": 3,
+      "ItemSelector": {
+        "runId": "{% $runId %}",
+        "date": "{% $date %}",
+        "mode": "{% $mode %}",
+        "cellId": "{% $states.context.Map.Item.Value.cellId %}",
+        "cell": "{% $states.context.Map.Item.Value %}"
+      },
+      "ItemProcessor": {
+        "ProcessorConfig": {
+          "Mode": "INLINE"
+        },
+        "StartAt": "ScoreArea",
+        "States": {
+          "ScoreArea": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Arguments": {
+              "FunctionName": "${ForecastStepsArn}",
+              "Payload": "{% $merge([$states.input, {'op': 'scoreCell'}]) %}"
+            },
+            "Output": "{% $states.result.Payload %}",
+            "Retry": [
+              {
+                "ErrorEquals": ["Lambda.TooManyRequestsException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 10,
+                "BackoffRate": 2,
+                "MaxDelaySeconds": 60,
+                "JitterStrategy": "FULL"
+              },
+              {
+                "ErrorEquals": ["RetryableError", "Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.ClientExecutionTimeoutException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 3,
+                "BackoffRate": 2,
+                "JitterStrategy": "FULL"
+              }
+            ],
+            "Catch": [
+              {
+                "ErrorEquals": ["States.ALL"],
+                "Output": "{% {'cellId': $states.input.cellId, 'failed': true, 'step': 'ScoreArea', 'error': $states.errorOutput.Error} %}",
+                "Next": "AreaFailed"
+              }
+            ],
+            "Next": "PickAction"
+          },
+          "PickAction": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Arguments": {
+              "FunctionName": "${AdvisoryStepsArn}",
+              "Payload": "{% $merge([$states.input, {'op': 'pickAction'}]) %}"
+            },
+            "Output": "{% $states.result.Payload %}",
+            "Retry": [
+              {
+                "ErrorEquals": ["Lambda.TooManyRequestsException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 10,
+                "BackoffRate": 2,
+                "MaxDelaySeconds": 60,
+                "JitterStrategy": "FULL"
+              },
+              {
+                "ErrorEquals": ["RetryableError", "Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.ClientExecutionTimeoutException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 3,
+                "BackoffRate": 2,
+                "JitterStrategy": "FULL"
+              }
+            ],
+            "Catch": [
+              {
+                "ErrorEquals": ["States.ALL"],
+                "Output": "{% {'cellId': $states.input.risk.cellId, 'failed': true, 'step': 'PickAction', 'error': $states.errorOutput.Error} %}",
+                "Next": "AreaFailed"
+              }
+            ],
+            "Next": "NeedsVoice?"
+          },
+          "NeedsVoice?": {
+            "Type": "Choice",
+            "Choices": [
+              {
+                "Condition": "{% $count($states.input.messagesToSpeak) > 0 %}",
+                "Next": "VoiceNote"
+              }
+            ],
+            "Default": "AreaDone"
+          },
+          "VoiceNote": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Arguments": {
+              "FunctionName": "${AdvisoryStepsArn}",
+              "Payload": "{% $merge([$states.input, {'op': 'voiceNote'}]) %}"
+            },
+            "Output": "{% $states.result.Payload %}",
+            "Retry": [
+              {
+                "ErrorEquals": ["Lambda.TooManyRequestsException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 10,
+                "BackoffRate": 2,
+                "MaxDelaySeconds": 60,
+                "JitterStrategy": "FULL"
+              },
+              {
+                "ErrorEquals": ["RetryableError", "Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.ClientExecutionTimeoutException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 3,
+                "BackoffRate": 2,
+                "JitterStrategy": "FULL"
+              }
+            ],
+            "Catch": [
+              {
+                "ErrorEquals": ["States.ALL"],
+                "Output": "{% {'cellId': $states.input.cellId, 'failed': true, 'step': 'VoiceNote', 'error': $states.errorOutput.Error} %}",
+                "Next": "AreaFailed"
+              }
+            ],
+            "End": true
+          },
+          "AreaDone": {
+            "Type": "Succeed"
+          },
+          "AreaFailed": {
+            "Type": "Pass",
+            "Comment": "One bad area never fails the run; it is counted in cellsFailed.",
+            "End": true
+          }
+        }
+      },
+      "Output": "{% {'lastNight': $states.input.lastNight, 'cellsTotal': $count($states.result), 'cellsFailed': $count($states.result[failed = true]), 'failedCells': $append([], $states.result[failed = true].cellId)} %}",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Assign": {
+            "error": "{% $states.errorOutput %}"
+          },
+          "Next": "MarkRunFailed"
+        }
+      ],
+      "Next": "MarkRunDone"
+    },
+    "MarkRunDone": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Arguments": {
+        "TableName": "${RunsTable}",
+        "Key": {
+          "date": {"S": "{% $date %}"},
+          "runId": {"S": "{% $runId %}"}
+        },
+        "UpdateExpression": "SET #status = :done, finishedAt = :at, cellsFailed = :failed",
+        "ConditionExpression": "attribute_exists(runId)",
+        "ExpressionAttributeNames": {
+          "#status": "status"
+        },
+        "ExpressionAttributeValues": {
+          ":done": {"S": "DONE"},
+          ":at": {"S": "{% $now('[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01][Z01:01]', '+0530') %}"},
+          ":failed": {"N": "{% $string($states.input.cellsFailed) %}"}
+        }
+      },
+      "Output": "{% $merge([{'runId': $runId, 'date': $date, 'mode': $mode, 'status': 'DONE'}, $states.input]) %}",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Assign": {
+            "error": "{% $states.errorOutput %}"
+          },
+          "Next": "MarkRunFailed"
+        }
+      ],
+      "End": true
+    },
+    "MarkRunFailed": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Arguments": {
+        "TableName": "${RunsTable}",
+        "Key": {
+          "date": {"S": "{% $date %}"},
+          "runId": {"S": "{% $runId %}"}
+        },
+        "UpdateExpression": "SET #status = :failed, finishedAt = :at, #error = :error",
+        "ConditionExpression": "attribute_exists(runId)",
+        "ExpressionAttributeNames": {
+          "#status": "status",
+          "#error": "error"
+        },
+        "ExpressionAttributeValues": {
+          ":failed": {"S": "FAILED"},
+          ":at": {"S": "{% $now('[Y0001]-[M01]-[D01]T[H01]:[m01]:[s01][Z01:01]', '+0530') %}"},
+          ":error": {"S": "{% $substring($string($error.Error) & ': ' & $string($error.Cause), 0, 500) %}"}
+        }
+      },
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "RunFailed"
+        }
+      ],
+      "Next": "RunFailed"
+    },
+    "RunFailed": {
+      "Type": "Fail",
+      "Error": "RunFailed",
+      "Cause": "The nightly run failed; the error is on the run's item in frost-runs and in the MarkRunFailed state input."
+    }
+  }
+}
