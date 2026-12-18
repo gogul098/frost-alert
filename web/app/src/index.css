@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* Design tokens: see docs/design-system.md. The default Tailwind palette is switched off on purpose, so only
+   these colours can be used. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #0e1726;
+  --color-ink-2: #334155;
+  --color-muted: #5b6676;
+  --color-line: #e2e7ee;
+  --color-line-strong: #c9d1dc;
+  --color-page: #f3f5f8;
+  --color-surround: #e4e8ee;
+  --color-surface: #ffffff;
+
+  --color-accent: #3730a3;
+  --color-accent-deep: #1e1b4b;
+  --color-accent-tint: #eef0fa;
+  --color-ice: #9fd3e0;
+
+  --color-band-green: #127b8a;
+  --color-band-green-ink: #0b6672;
+  --color-band-green-tint: #e3f1f3;
+  --color-band-green-quiet: #cfe5e9;
+  --color-band-amber: #f0a202;
+  --color-band-amber-ink: #7a5200;
+  --color-band-amber-tint: #fdf1d6;
+  --color-band-red: #c0262d;
+  --color-band-red-ink: #a51f30;
+  --color-band-red-tint: #fbe6e8;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-display: 64px;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 28px;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: 20px;
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.01em;
+  --text-lg: 17px;
+  --text-lg--line-height: 1.45;
+  --text-base: 15px;
+  --text-base--line-height: 1.5;
+  --text-sm: 13px;
+  --text-sm--line-height: 1.4;
+  --text-xs: 11px;
+  --text-xs--line-height: 1.3;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --radius-sq: 6px;
+
+  --shadow-card: 0 1px 2px rgb(14 23 38 / 6%), 0 8px 24px rgb(14 23 38 / 6%);
+  --shadow-phone: 0 0 0 1px rgb(14 23 38 / 6%), 0 24px 64px rgb(14 23 38 / 14%);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-pop: pop 220ms var(--ease-out-soft) both;
+  --animate-fade: fade 220ms var(--ease-out-soft) both;
+  --animate-rise: rise 260ms var(--ease-out-soft) both;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes travel-y {
+  from { top: -6px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { top: calc(100% - 2px); opacity: 0; }
+}
+@keyframes travel-x {
+  from { left: -6px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { left: calc(100% - 2px); opacity: 0; }
+}
+@keyframes shimmer {
+  from { background-position: -200px 0; }
+  to { background-position: 200px 0; }
+}
+@keyframes flash {
+  0% { box-shadow: 0 0 0 0 rgb(55 48 163 / 45%); }
+  100% { box-shadow: 0 0 0 14px rgb(55 48 163 / 0%); }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-surround font-sans text-base text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button,
+  [role="button"],
+  a,
+  select,
+  input,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+  /* Devanagari: Android ships Noto Sans Devanagari, iPhone and Mac Kohinoor Devanagari, Windows Nirmala UI. Latin
+     letters and digits inside Hindi text keep the system face, so numbers look the same in both languages. */
+  [lang="hi"] {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari",
+      "Nirmala UI", "Mangal", "Devanagari Sangam MN", sans-serif;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+}
+
+@utility card {
+  @apply rounded-card bg-surface shadow-card;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.06em];
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-btn px-5 text-lg font-semibold transition-[background-color,box-shadow,transform] duration-150 ease-out-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent-deep;
+}
+@utility btn-quiet {
+  @apply btn border border-line bg-surface text-ink hover:border-line-strong;
+}
+@utility link {
+  @apply font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eceff3 0, #f6f7f9 50%, #eceff3 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+/* Winter test strip squares (docs/design-system.md: hits solid, misses ringed, false alarms hollow). */
+  .sq {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sq);
+    display: grid;
+    place-items: center;
+    transition: transform 150ms var(--ease-out-soft), box-shadow 150ms var(--ease-out-soft);
+  }
+  .sq[data-mark="hidden"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .sq[data-revealed="true"] {
+    animation: var(--animate-pop);
+  }
+  .sq[data-mark="quiet"] { background: var(--color-band-green-quiet); }
+  .sq[data-mark="solid"][data-band="amber"] { background: var(--color-band-amber); color: var(--color-ink); }
+  .sq[data-mark="solid"][data-band="red"] { background: var(--color-band-red); color: #fff; }
+  .sq[data-mark="ring"] {
+    background: var(--color-band-green);
+    color: #fff;
+    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-ink);
+  }
+  .sq[data-mark="hollow"] { background: var(--color-surface); }
+  .sq[data-mark="hollow"][data-band="amber"] { box-shadow: inset 0 0 0 3px var(--color-band-amber); }
+  .sq[data-mark="hollow"][data-band="red"] { box-shadow: inset 0 0 0 3px var(--color-band-red); }
+  .sq[data-mark="nodata"] {
+    background: transparent;
+    outline: 1.5px dashed var(--color-line-strong);
+    outline-offset: -2px;
+  }
+  .sq[data-selected="true"] {
+    transform: scale(1.12);
+    z-index: 1;
+  }
+  .sq[data-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 9px;
+    border: 2.5px solid var(--color-accent);
+  }
+  @media (hover: hover) {
+    button.sq:hover { transform: scale(1.08); }
+  }
+
+  /* Compact strips in the all-winters grid. */
+  .mini .sq { border-radius: 2px; }
+  .mini .sq[data-mark="ring"] { box-shadow: 0 0 0 1px var(--color-surface), 0 0 0 2px var(--color-ink); }
+  .mini .sq[data-mark="hollow"][data-band="amber"] { box-shadow: inset 0 0 0 1.5px var(--color-band-amber); }
+  .mini .sq[data-mark="hollow"][data-band="red"] { box-shadow: inset 0 0 0 1.5px var(--color-band-red); }
+}
