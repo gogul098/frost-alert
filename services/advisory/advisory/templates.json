@@ -1,0 +1,148 @@
+{
+  "_note": "Hand-written wording for the advice table. English action lines equal advice_table.csv text_en (a test checks this). The Hindi is simple spoken Hindi for Punjab and Haryana, numbers as digits so Polly reads them naturally. NOT YET PROOFREAD: a native Hindi speaker must read every Hindi line and listen to the cached clips before the video. Bump `version` whenever a Hindi line changes: it is part of every audio key.",
+  "version": "v1",
+  "proofread": {
+    "hi": false,
+    "by": null,
+    "date": null
+  },
+  "chance": {
+    "en": "Frost risk tonight is {pct}%.",
+    "hi": "आज रात पाले का खतरा {pct} प्रतिशत है।"
+  },
+  "doBy": {
+    "WATER_TONIGHT": {
+      "en": "Do it before {time}.",
+      "hi": "यह काम {time} से पहले कर लें।"
+    },
+    "COVER_AND_CHECK": {
+      "en": "Finish covering before {time}.",
+      "hi": "ढकने का काम {time} से पहले कर लें।"
+    }
+  },
+  "time": {
+    "en": "{hour} {ampm}",
+    "hi": "{period} {hour} बजे"
+  },
+  "actions": {
+    "potato": {
+      "early": {
+        "WATER_TONIGHT": {
+          "en": "Move your next potato watering to this evening. Keep it light, only in the furrows.",
+          "hi": "आलू की अगली सिंचाई आज शाम ही कर दें। पानी हल्का रखें, सिर्फ़ नालियों में।"
+        },
+        "COVER_AND_CHECK": {
+          "en": "Cover the young potato plants with straw or a plastic sheet, and check the field early tomorrow morning.",
+          "hi": "आलू के छोटे पौधों को पराली या पॉलीथीन से ढक दें, और कल सुबह खेत ज़रूर देखें।"
+        },
+        "SKIP_RAIN": {
+          "en": "Cloud or rain is expected tonight, so do not water the potato field now. Keep straw ready for the young plants.",
+          "hi": "आज रात बादल या बारिश के आसार हैं, इसलिए आलू में अभी सिंचाई न करें। छोटे पौधों के लिए पराली तैयार रखें।"
+        },
+        "NO_ACTION": {
+          "en": "Frost risk is low tonight. Nothing to do tonight for your potato field.",
+          "hi": "आज रात पाले का खतरा कम है। आलू के खेत में आज रात कुछ नहीं करना है।"
+        }
+      },
+      "mid": {
+        "WATER_TONIGHT": {
+          "en": "Move your next potato watering to this evening and keep it light. Moist soil keeps the field warmer at night.",
+          "hi": "आलू की अगली सिंचाई आज शाम ही कर दें, पर पानी हल्का रखें। गीली मिट्टी खेत को गर्म रखती है।"
+        },
+        "COVER_AND_CHECK": {
+          "en": "Where you can, cover the potato plants with straw or a plastic sheet, and check the leaves early tomorrow morning.",
+          "hi": "जहां हो सके, आलू के पौधों को पराली या पॉलीथीन से ढक दें, और कल सुबह पत्ते ज़रूर देखें।"
+        },
+        "SKIP_RAIN": {
+          "en": "Cloud or rain is expected tonight, so do not water the potato field now. Check the leaves early tomorrow morning.",
+          "hi": "आज रात बादल या बारिश के आसार हैं, इसलिए आलू में अभी सिंचाई न करें। कल सुबह पत्ते ज़रूर देखें।"
+        },
+        "NO_ACTION": {
+          "en": "Frost risk is low tonight. Nothing to do tonight for your potato field.",
+          "hi": "आज रात पाले का खतरा कम है। आलू के खेत में आज रात कुछ नहीं करना है।"
+        }
+      },
+      "late": {
+        "WATER_TONIGHT": {
+          "en": "If a potato watering is still due, give it this evening and keep it light.",
+          "hi": "अगर आलू में सिंचाई अभी बाकी है, तो आज शाम ही कर दें, पर पानी हल्का रखें।"
+        },
+        "COVER_AND_CHECK": {
+          "en": "Where you can, cover the potato plants with straw or a plastic sheet, and check the leaves early tomorrow morning.",
+          "hi": "जहां हो सके, आलू के पौधों को पराली या पॉलीथीन से ढक दें, और कल सुबह पत्ते ज़रूर देखें।"
+        },
+        "SKIP_RAIN": {
+          "en": "Cloud or rain is expected tonight, so do not water the potato field now. Check the leaves early tomorrow morning.",
+          "hi": "आज रात बादल या बारिश के आसार हैं, इसलिए आलू में अभी सिंचाई न करें। कल सुबह पत्ते ज़रूर देखें।"
+        },
+        "NO_ACTION": {
+          "en": "Frost risk is low tonight. Nothing to do tonight for your potato field.",
+          "hi": "आज रात पाले का खतरा कम है। आलू के खेत में आज रात कुछ नहीं करना है।"
+        }
+      }
+    },
+    "mustard": {
+      "early": {
+        "WATER_TONIGHT": {
+          "en": "Move your next mustard watering to this evening and keep it light.",
+          "hi": "सरसों की अगली सिंचाई आज शाम ही कर दें, पर पानी हल्का रखें।"
+        },
+        "COVER_AND_CHECK": {
+          "en": "Cover small mustard plants and nursery beds with straw or a plastic sheet, and check the field early tomorrow morning.",
+          "hi": "सरसों के छोटे पौधों और नर्सरी को पराली या पॉलीथीन से ढक दें, और कल सुबह खेत ज़रूर देखें।"
+        },
+        "SKIP_RAIN": {
+          "en": "Cloud or rain is expected tonight, so do not water the mustard now. Keep straw ready for the small plants.",
+          "hi": "आज रात बादल या बारिश के आसार हैं, इसलिए सरसों में अभी सिंचाई न करें। छोटे पौधों के लिए पराली तैयार रखें।"
+        },
+        "NO_ACTION": {
+          "en": "Frost risk is low tonight. Nothing to do tonight for your mustard field.",
+          "hi": "आज रात पाले का खतरा कम है। सरसों के खेत में आज रात कुछ नहीं करना है।"
+        }
+      },
+      "mid": {
+        "WATER_TONIGHT": {
+          "en": "Give the mustard its next watering a few days early, this evening, and keep it light.",
+          "hi": "सरसों की अगली सिंचाई कुछ दिन पहले, आज शाम ही कर दें, पर पानी हल्का रखें।"
+        },
+        "COVER_AND_CHECK": {
+          "en": "Where you can, cover the mustard plants with straw or a plastic sheet, and check them early tomorrow morning.",
+          "hi": "जहां हो सके, सरसों के पौधों को पराली या पॉलीथीन से ढक दें, और कल सुबह पौधे ज़रूर देखें।"
+        },
+        "SKIP_RAIN": {
+          "en": "Cloud or rain is expected tonight, so do not water the mustard now. Check the plants early tomorrow morning.",
+          "hi": "आज रात बादल या बारिश के आसार हैं, इसलिए सरसों में अभी सिंचाई न करें। कल सुबह पौधे ज़रूर देखें।"
+        },
+        "NO_ACTION": {
+          "en": "Frost risk is low tonight. Nothing to do tonight for your mustard field.",
+          "hi": "आज रात पाले का खतरा कम है। सरसों के खेत में आज रात कुछ नहीं करना है।"
+        }
+      },
+      "late": {
+        "WATER_TONIGHT": {
+          "en": "Move your next mustard watering to this evening and keep it light. Flowers and pods need moist soil.",
+          "hi": "सरसों की अगली सिंचाई आज शाम ही कर दें, पर पानी हल्का रखें। फूल और फलियों के समय नमी ज़रूरी है।"
+        },
+        "COVER_AND_CHECK": {
+          "en": "Where you can, cover the mustard with a plastic sheet, and check the flowers and pods early tomorrow morning.",
+          "hi": "जहां हो सके, सरसों को पॉलीथीन से ढक दें, और कल सुबह फूल और फलियां ज़रूर देखें।"
+        },
+        "SKIP_RAIN": {
+          "en": "Cloud or rain is expected tonight, so do not water the mustard now. Check the flowers and pods early tomorrow morning.",
+          "hi": "आज रात बादल या बारिश के आसार हैं, इसलिए सरसों में अभी सिंचाई न करें। कल सुबह फूल और फलियां ज़रूर देखें।"
+        },
+        "NO_ACTION": {
+          "en": "Frost risk is low tonight. Nothing to do tonight for your mustard field.",
+          "hi": "आज रात पाले का खतरा कम है। सरसों के खेत में आज रात कुछ नहीं करना है।"
+        }
+      }
+    }
+  },
+  "share": {
+    "_note": "Only live alerts can be shared. The test line comes first, worded as in docs/TEAM_TASKS.md.",
+    "testLine": {
+      "hi": "साफ़ बात: यह छात्रों का परीक्षण है, सरकारी सलाह नहीं।"
+    },
+    "audioName": "frost-alert-TEST-{date}-{town}.mp3"
+  }
+}
