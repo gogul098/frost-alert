@@ -1,10 +1,16 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "org.frostalert.app",
-      "sha256_cert_fingerprints": ["4C:B1:DD:4B:19:C7:60:BB:FA:27:9D:21:A0:F2:EC:79:E5:DC:97:FB:67:94:58:1B:11:13:53:71:BD:E6:B7:76"]
+      "sha256_cert_fingerprints": [
+        "4C:B1:DD:4B:19:C7:60:BB:FA:27:9D:21:A0:F2:EC:79:E5:DC:97:FB:67:94:58:1B:11:13:53:71:BD:E6:B7:76",
+        "C7:8A:25:C3:56:3F:8C:4C:F0:06:F5:6C:3E:AC:75:0C:88:F0:5C:7B:DE:41:9B:21:51:55:A8:0E:E3:8A:7C:3D",
+        "8A:4E:9D:66:10:FE:72:6B:5B:06:07:27:C0:0C:58:ED:56:5D:8E:0D:36:3B:07:8B:42:D3:FD:81:50:68:3C:69"
+      ]
     }
   }
 ]

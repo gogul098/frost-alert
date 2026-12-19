@@ -4,14 +4,17 @@ import { isMock } from '../api'
 import { CROP_LABEL } from '../lib/bands'
 import { useConfig } from '../lib/config'
 import { getFarmerSummary } from '../lib/storage'
+import { useWide } from '../lib/useWide'
 import { FarmTransition } from './FarmTransition'
-import { BrandMark, FlowIcon, GridIcon, MoonIcon, UserIcon } from './Icons'
+import { BrandMark, FlowIcon, GridIcon, InfoIcon, MoonIcon, UserIcon } from './Icons'
 
 const TABS = [
   { to: '/', label: 'Tonight', icon: MoonIcon, end: true },
   { to: '/score', label: 'Winter test', icon: GridIcon, end: false },
   { to: '/about', label: 'How it works', icon: FlowIcon, end: false },
 ]
+// The laptop's top bar has room for one more: the page that says what the app does.
+const DESK_TABS = [...TABS, { to: '/home', label: 'What it does', icon: InfoIcon, end: false }]
 
 /** The app's brand link. `narrow` forces the phone's small promise line (a real phone below 380 px shows it at 10 px). */
 export function BrandLink({ narrow = false }: { narrow?: boolean }) {
@@ -73,7 +76,16 @@ export function Layout({ children }: { children: ReactNode }) {
   // At 1024 px and up these routes use the width (capture modes with ?view= stay phone-shaped for the film).
   const capture = new URLSearchParams(loc.search).has('view')
   const desk =
-    !capture && (loc.pathname === '/' || loc.pathname.startsWith('/score') || loc.pathname.startsWith('/about') || loc.pathname.startsWith('/night'))
+    !capture &&
+    (loc.pathname === '/' ||
+      loc.pathname.startsWith('/score') ||
+      loc.pathname.startsWith('/about') ||
+      loc.pathname.startsWith('/night') ||
+      loc.pathname.startsWith('/home'))
+  // A full-width page on a laptop changes with a short fade and a line under the top bar. The farming panel that
+  // covers a phone's screen (FarmTransition) is kept for the phone column, where it fills the whole screen.
+  const calm = useWide() && desk
+  const section = loc.pathname.split('/')[1] || 'tonight'
   return (
     <div className={`min-h-dvh ${desk ? 'lg:bg-page' : ''}`}>
       <div className={`relative mx-auto flex min-h-dvh max-w-[420px] flex-col bg-page min-[440px]:shadow-phone ${desk ? 'lg:max-w-none lg:shadow-none' : ''}`}>
@@ -85,7 +97,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <BrandLink />
             {desk ? (
               <nav aria-label="Main" className="ml-10 hidden items-center gap-1 lg:flex">
-                {TABS.map(({ to, label, icon: Icon, end }) => (
+                {DESK_TABS.map(({ to, label, icon: Icon, end }) => (
                   <NavLink
                     key={to}
                     to={to}
@@ -109,10 +121,13 @@ export function Layout({ children }: { children: ReactNode }) {
               Mock mode: API answers are sample numbers from /contracts, not results.
             </p>
           ) : null}
+          {calm ? <span key={section} aria-hidden="true" data-testid="page-sweep" className="page-sweep" /> : null}
         </header>
 
         <main id="main" className={`flex-1 px-5 pb-32 pt-5 ${desk ? 'lg:mx-auto lg:w-full lg:max-w-[1240px] lg:px-8 lg:pb-16 lg:pt-8' : ''}`}>
-          {children}
+          <div key={section} className={calm ? 'page-in' : undefined}>
+            {children}
+          </div>
         </main>
 
         <nav
@@ -122,7 +137,7 @@ export function Layout({ children }: { children: ReactNode }) {
         >
           <TabList />
         </nav>
-        <FarmTransition />
+        {calm ? null : <FarmTransition />}
       </div>
     </div>
   )

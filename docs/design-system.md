@@ -194,3 +194,15 @@ a 3 px ink outline and a hard offset shadow instead of a soft one. Headings and 
 The band colours (green, amber, red) and the winter-strip marks are unchanged, so nothing on the wall or the score
 page changes meaning. Screen changes play a farming transition (`FarmTransition.tsx`), removed for people who ask for
 less motion.
+
+### Screen changes on a laptop (19 Dec, late)
+
+The farming panel covers a phone's whole screen, so it is kept for the phone column (phones, and the phone-shaped
+set-up page on any screen). A full-width laptop page (Tonight, Winter test, How it works, What it does, a night)
+changes with a 280 ms fade and 10 px rise of the page, and a mustard line drawn under the top bar (`.page-in`,
+`.page-sweep` in `index.css`, chosen in `Layout.tsx`). The loading screen fills a laptop's width.
+
+The home page (`HomePage.tsx`, `#/home`, "What it does" in the laptop's top bar) is one column on a phone and a
+two-column hero with four- and three-card rows on a laptop. Its cards are white with a numbered chip (mustard for
+"At dusk", frost blue for "Next morning"); the only filled blocks are the hero, the evening's call in its band
+colour and the station's reading on ink. Its numbers come from the season file and the wall, never typed in.

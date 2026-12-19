@@ -5,6 +5,7 @@ import { BrandMark } from './components/Icons'
 import { Layout } from './components/Layout'
 import { RetryLine } from './components/ui'
 import { ConfigProvider } from './lib/config'
+import './lib/install' // listens for the browser's "can be installed" event from the first moment
 import { useAsync } from './lib/useAsync'
 import { NightPage } from './pages/NightPage'
 import { ScorePage } from './pages/ScorePage'
@@ -29,7 +30,7 @@ function ScrollToTop() {
 
 function Splash({ children }: { children?: ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 bg-mustard px-6 text-center">
+    <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 bg-mustard px-6 text-center lg:max-w-none">
       <BrandMark size={84} />
       <p className="text-h1 font-bold">Frost Alert</p>
       <p className="text-base text-ink">One call at dusk. Scored every morning.</p>
