@@ -418,12 +418,12 @@ function TownWinterTable({ index }: { index: SeasonIndex }) {
     <Section title="Alerts and false alarms, town by town" kicker="Each cell: cold nights caught of cold nights, then false alarms (F).">
       <TestNote test="both" />
       <div className="-mx-1 overflow-x-auto">
-        <table className="w-full min-w-[296px] text-left text-xs tabular">
+        <table className="w-full min-w-[264px] text-left text-xs tabular">
           <thead className="text-muted">
             <tr>
-              <th className="px-1 py-1 font-semibold">Town</th>
+              <th className="px-0.5 py-1 font-semibold sm:px-1">Town</th>
               {winters.map((w) => (
-                <th key={w} className="px-1 py-1 text-right font-semibold">
+                <th key={w} className="px-0.5 py-1 text-right font-semibold sm:px-1">
                   {w.slice(2).replace('-', '–')}
                 </th>
               ))}
@@ -432,11 +432,11 @@ function TownWinterTable({ index }: { index: SeasonIndex }) {
           <tbody>
             {towns.map((t) => (
               <tr key={t.station} className="border-t border-line">
-                <td className="px-1 py-1.5 font-semibold">{t.town}</td>
+                <td className="px-0.5 py-1.5 font-semibold sm:px-1">{t.town}</td>
                 {winters.map((w) => {
                   const x = t.winters.find((y) => y.winter === w)
                   return (
-                    <td key={w} className="px-1 py-1.5 text-right">
+                    <td key={w} className="px-0.5 py-1.5 text-right sm:px-1">
                       {x ? (
                         <>
                           <b className={x.missed ? '' : 'text-band-green-ink'}>
