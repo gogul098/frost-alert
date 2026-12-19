@@ -3,9 +3,9 @@
 e2e.py aws [--upto 8]       API_URL and WEB_URL from scripts/env.sh
 e2e.py local [--upto 9]     API_URL of `python -m frostapi.local`; static files read from web/app/public
 
-The check signs up its own farmer with an `f_e2e_` ID: its reports are never shown or counted, and on AWS
-everything it wrote (farmer, reports, alerts) is deleted when it ends, pass or fail. A run killed before
-that is swept by scripts/demo_reset.sh. The replay run it starts is the ordinary replay cache.
+The check signs up its own farmer with `"e2e": true`, and the server gives it an `f_e2e_` ID: its reports are
+never shown or counted, and on AWS everything it wrote (farmer, reports, alerts) is deleted when it ends, pass or
+fail. A run killed before that is swept by scripts/demo_reset.sh. The replay run it starts is the ordinary replay cache.
 """
 
 import argparse
@@ -71,7 +71,8 @@ def fetch(url: str, method: str = "GET", body: dict | None = None) -> tuple[int,
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={"content-type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        # The API_URL/WEB_URL under test, so bandit B310 (file:// or custom schemes) does not apply.
+        with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310  # nosec B310
             return resp.status, {k.lower(): v for k, v in resp.headers.items()}, resp.read()
     except urllib.error.HTTPError as err:
         return err.code, {k.lower(): v for k, v in err.headers.items()}, err.read()
@@ -152,7 +153,8 @@ class Checks:
     def signup(self) -> str:
         strip = self.state["strip"]
         request = {
-            "farmerId": self.farmer_id,
+            "e2e": True,
+            "farmerId": self.farmer_id,  # only an API deployed before the server made e2e IDs reads this
             "name": "E2E check",
             "village": strip["name"],
             "lat": strip["lat"],
@@ -164,7 +166,8 @@ class Checks:
         }
         status, farmer = self.target.api("POST", "/v1/signup", request)
         expect(status == 201, f"signup {status} {farmer}")
-        expect(farmer["farmerId"] == self.farmer_id, f"signup kept {farmer['farmerId']}, not {self.farmer_id}")
+        expect(ids.is_e2e_farmer(farmer["farmerId"]), f"signup gave {farmer['farmerId']}, not an f_e2e_ ID")
+        self.farmer_id = farmer["farmerId"]
         expect(farmer["cellId"] == emos.cell_id(strip["lat"], strip["lon"]), f"cellId {farmer['cellId']}")
         expect(farmer["inReplayArea"] is True, "inReplayArea is not true")
         self.state["farmer"] = farmer
