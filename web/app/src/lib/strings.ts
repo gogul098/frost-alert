@@ -81,6 +81,20 @@ export const S = {
     en: 'Check the sky yourself tonight: clear, still and dry evenings are the cold ones.',
     hi: 'आज रात खुद आसमान देखें: साफ़, शांत और सूखी शामें सबसे ठंडी होती हैं।',
   },
+
+  areaAnswers: { en: 'In your area this morning: {yes} said yes, {no} said no.', hi: 'आपके इलाके में आज सुबह: {yes} ने हाँ कहा, {no} ने नहीं।' },
+  areaDemo: { en: 'This count includes demo answers.', hi: 'इस गिनती में नमूना जवाब भी हैं।' },
+
+  offline: { en: 'No signal. This is the last card saved on this phone.', hi: 'नेटवर्क नहीं है। यह इस फ़ोन में रखा पिछला कार्ड है।' },
+  pushAsk: { en: 'Get the dusk alert on this phone', hi: 'शाम की सूचना इस फ़ोन पर पाएँ' },
+  pushWhy: {
+    en: 'One alert at dusk when the call is amber or red. No alert does not mean no frost: open the card to check.',
+    hi: 'जब खतरा कुछ या ज़्यादा हो, शाम को एक सूचना। सूचना न आए तो भी पाला पड़ सकता है: कार्ड खोलकर देखें।',
+  },
+  pushOn: { en: 'Dusk alerts are on for this phone', hi: 'इस फ़ोन पर शाम की सूचना चालू है' },
+  pushTurnOff: { en: 'Turn off', hi: 'बंद करें' },
+  pushDenied: { en: 'Alerts are blocked for this site in the browser’s settings.', hi: 'ब्राउज़र की सेटिंग में इस साइट की सूचनाएँ बंद हैं।' },
+  pushFailed: { en: 'Alerts could not be changed. Try again.', hi: 'सूचना बदल नहीं सकी। फिर कोशिश करें।' },
 } satisfies Record<string, Pair>
 
 export type Key = keyof typeof S

@@ -122,3 +122,30 @@ def test_voice_note_counts_a_clip_made_meanwhile_as_cached(aws_voice, fake_polly
     voice.create("x", SAMPLE_KEY)
     note = steps.handler({**out, "op": "voiceNote"})
     assert note["voice"] == {"cached": 1, "created": 0, "failed": 0}
+
+
+# ---------------------------------------------------------------- the dusk push
+@pytest.fixture
+def pushes(monkeypatch):
+    from frostkit import push
+
+    calls = []
+    monkeypatch.setattr(push, "notify", lambda ids, date: calls.append((sorted(ids), date)) or {"sent": len(calls)})
+    return calls
+
+
+def test_a_live_amber_or_red_night_pushes_its_farmers_and_a_replay_never_does(aws_voice, fake_polly, pushes):
+    event = score_event()
+    steps.handler(event)                                   # the sample run is a replay
+    assert pushes == []
+    out = steps.handler({**event, "mode": "live"})
+    sample = contracts.load("alerts.response")
+    assert pushes == [([sample["farmerId"]], event["date"])]
+    assert set(out) == set(contracts.load("step.pickaction.output"))  # the step's output is unchanged
+
+
+def test_a_green_night_pushes_nobody(aws_voice, fake_polly, pushes):
+    event = score_event()
+    risk = {**event["risk"], "band": "green", "bandLowLying": "green", "frostProb": 0.02, "frostProbLowLying": 0.03}
+    steps.handler({**event, "mode": "live", "risk": risk})
+    assert pushes == [([], event["date"])]
