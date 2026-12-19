@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError } from '../api'
 import { BAND, actionHeadline, isFallback, obsC } from '../lib/bands'
@@ -194,6 +194,7 @@ export function MorningCheck({
   const [editing, setEditing] = useState(false)
   const [last, setLast] = useState<FrostSeen | null>(null)
   const [area, setArea] = useState<AreaReports | null>(null)
+  const headingId = useId()
 
   async function send(v: FrostSeen) {
     setLast(v)
@@ -219,7 +220,7 @@ export function MorningCheck({
   const asked = answer === null || editing
   const hi = lang === 'hi'
   return (
-    <section className="card animate-rise p-5" aria-labelledby="morning-h" lang={lang}>
+    <section className="card animate-rise p-5" aria-labelledby={headingId} lang={lang}>
       <div className="flex items-center justify-between gap-2">
         <p className={`inline-flex items-center gap-1.5 text-muted ${hi ? 'text-sm font-semibold' : 'eyebrow'}`}>
           <SunriseIcon size={15} strokeWidth={2.2} />
@@ -227,7 +228,7 @@ export function MorningCheck({
         </p>
         {mode === 'replay' ? <Tag>{t('replay', lang)}</Tag> : null}
       </div>
-      <h2 id="morning-h" className={`mt-2 text-h2 font-bold ${hi ? 'leading-snug' : ''}`}>
+      <h2 id={headingId} className={`mt-2 text-h2 font-bold ${hi ? 'leading-snug' : ''}`}>
         {t('question', lang)}
       </h2>
       {hi ? (

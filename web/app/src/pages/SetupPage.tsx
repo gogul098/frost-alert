@@ -11,6 +11,13 @@ import type { Crop } from '../types'
 
 const MY_LOCATION = '__me__'
 
+// Shown beside the form on a laptop: what signing up starts.
+const NEXT = [
+  'At 4:30 PM India time your area gets tonight’s call.',
+  'Your card shows the chance, one thing to do and a Hindi voice note.',
+  'Next morning the weather station’s reading goes beside the call.',
+]
+
 type Geo = { lat: number; lon: number } | null
 
 /** Set-up in 20 seconds: town or "use my location", crop, sowing date, low-lying switch, optional name. */
@@ -96,11 +103,13 @@ export function SetupPage() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-12 lg:space-y-0">
+      {/* Laptop: the why and what-happens-next on the left, the form on the right. Phone: one column, form first. */}
+      <div className="space-y-5 lg:sticky lg:top-[104px]">
       <div>
         <p className="eyebrow text-accent">Set up · about 20 seconds</p>
-        <h1 className="mt-1 text-h1 font-bold">Your field</h1>
-        <p className="mt-2 text-base text-ink-2">No password and no account. We keep one ID on this phone so your card opens next time.</p>
+        <h1 className="mt-1 text-h1 font-bold lg:text-4xl">Your field</h1>
+        <p className="mt-2 text-base text-ink-2 lg:text-lg">No password and no account. We keep one ID on this device so your card opens next time.</p>
       </div>
 
       {existing ? (
@@ -121,7 +130,18 @@ export function SetupPage() {
         </div>
       ) : null}
 
+      <ol className="hidden space-y-3 lg:block" aria-label="What happens next">
+        {NEXT.map((step, i) => (
+          <li key={step} className="card flex items-center gap-3 p-4">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-mustard font-bold tabular">{i + 1}</span>
+            <span className="text-base text-ink-2">{step}</span>
+          </li>
+        ))}
+      </ol>
+      </div>
+
       <form onSubmit={submit} className="space-y-5" noValidate>
+        <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-5 lg:space-y-0">
         <fieldset className="card space-y-3 p-5">
           <legend className="sr-only">Where is your field?</legend>
           <label htmlFor="town" className="block text-lg font-semibold">
@@ -179,8 +199,9 @@ export function SetupPage() {
             })}
           </div>
         </fieldset>
+        </div>
 
-        <div className="card space-y-5 p-5">
+        <div className="card space-y-5 p-5 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-5 lg:space-y-0">
           <div>
             <label htmlFor="sowing" className="block text-lg font-semibold">
               Sowing date
@@ -197,7 +218,7 @@ export function SetupPage() {
             />
           </div>
 
-          <label className="flex min-h-12 cursor-pointer items-start justify-between gap-4">
+          <label className="flex min-h-12 cursor-pointer items-start justify-between gap-4 lg:col-span-2 lg:row-start-2">
             <span>
               <span className="block text-lg font-semibold">My field is low-lying</span>
               <span className="block text-sm text-muted">Cold air settles in low fields, so we warn at 5 °C instead of 4 °C.</span>
@@ -232,10 +253,10 @@ export function SetupPage() {
         ) : null}
         {error ? <RetryLine message={error} /> : null}
 
-        <button type="submit" className="btn-primary w-full" disabled={busy}>
+        <button type="submit" className="btn-primary w-full lg:w-auto lg:px-10" disabled={busy}>
           {busy ? 'Saving…' : 'Start my evening calls'}
         </button>
-        <p className="text-center text-xs text-muted">The voice note is in Hindi. The app is in English.</p>
+        <p className="text-center text-xs text-muted lg:text-left">The voice note is in Hindi. The app is in English.</p>
       </form>
     </div>
   )

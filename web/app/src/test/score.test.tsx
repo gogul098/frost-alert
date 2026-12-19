@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import accuracy from '@model/accuracy.json'
@@ -24,7 +24,7 @@ describe('score page cards read their figures from the files', () => {
     const cfg = await getConfig()
     render(
       <ConfigProvider value={{ ...cfg, features: { ...cfg.features, learn: false } }}>
-        <MemoryRouter initialEntries={['/score']}>
+        <MemoryRouter initialEntries={['/score?tab=accuracy']}>
           <ScorePage />
         </MemoryRouter>
       </ConfigProvider>,
@@ -45,8 +45,48 @@ describe('score page cards read their figures from the files', () => {
     expect(rules.textContent).toContain(`so the line is ${Math.round(dec.ruleChooses * 100)}%`)
     expect(rules.textContent).toContain('on today’s forecast source, the one used live')
     expect(rules.textContent).toContain('came from a different forecast model')
-    // Each test is named where its counts appear.
-    expect(screen.getAllByText('Test: unseen town and unseen winter').length).toBeGreaterThan(1)
+    // Each test is named where its counts appear (the wall names it again on its own tab).
+    expect(screen.getAllByText('Test: unseen town and unseen winter').length).toBeGreaterThan(0)
+  })
+
+  it('is four tabs, not one long page: one tab’s sections at a time, and old section links land on the right tab', async () => {
+    const cfg = await getConfig()
+    const open = (path: string) =>
+      render(
+        <ConfigProvider value={cfg}>
+          <MemoryRouter initialEntries={[path]}>
+            <ScorePage />
+          </MemoryRouter>
+        </ConfigProvider>,
+      )
+    const selected = () => screen.getByRole('tab', { selected: true }).textContent
+    const first = open('/score')
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['All winters', 'One winter', 'This winter', 'How accurate'])
+    expect(selected()).toBe('All winters')
+    await screen.findByRole('button', { name: 'Show the worst winter' })
+    // Sections of the other tabs are not on the page.
+    expect(screen.queryByText('One winter, evening by evening')).toBeNull()
+    expect(screen.queryByText('How the score is made')).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: 'One winter' }))
+    expect(selected()).toBe('One winter')
+    expect(screen.getByText('One winter, evening by evening')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Show the worst winter' })).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: 'How accurate' }))
+    expect(screen.getByText('How the score is made')).toBeTruthy()
+    first.unmount()
+    // A link written for the long page still opens the part it named.
+    const byLink: [string, string][] = [
+      ['/score?section=reports', 'This winter'],
+      ['/score?section=so-far', 'This winter'],
+      ['/score?section=strip', 'One winter'],
+      ['/score?town=hisar&winter=2022-23', 'One winter'],
+      ['/score?tab=nonsense', 'All winters'],
+    ]
+    for (const [path, tab] of byLink) {
+      const r = open(path)
+      expect(selected(), path).toBe(tab)
+      r.unmount()
+    }
   })
 
   it('on a laptop (≥ 1024 px) the wall renders in the wide 2 × 2 layout, with the worst-winter button', async () => {

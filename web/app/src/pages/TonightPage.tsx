@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError, getLive, getTonight, postFrostReport } from '../api'
-import { ChevronRight, ClockIcon, GridIcon, PlayIcon, ReplayIcon } from '../components/Icons'
+import { Heartbeat } from '../components/Heartbeat'
+import { ChevronRight, ClockIcon, GridIcon, PhoneIcon, PlayIcon, ReplayIcon } from '../components/Icons'
 import { GetApp } from '../components/GetApp'
 import { OfflineBanner } from '../components/OfflineBanner'
 import { PhoneFrame } from '../components/PhoneFrame'
 import { PushOptIn } from '../components/PushOptIn'
-import { RecordPanel } from '../components/RecordPanel'
 import { RunProgress, useRunPoll } from '../components/RunProgress'
 import { AlertCard, FailedCard, StationLine, TonightView } from '../components/TonightCard'
 import { BandBadge, CardSkeleton, RetryLine } from '../components/ui'
@@ -68,6 +68,7 @@ function istMinutes(now: Date): number {
   return p.hour * 60 + p.minute
 }
 const RUN_AT = 16 * 60 + 30 // the 4:30 PM schedule
+const PHONE_VIEW_KEY = 'frost.phoneView'
 const LATE_AT = 17 * 60 + 30 // the API calls a run that has not started by 5:30 PM failed
 
 /** When the station's report is next read (the 9:30 and 11:00 AM schedules), in plain words. */
@@ -165,7 +166,7 @@ function WinterTile() {
         <GridIcon size={24} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="eyebrow text-muted">The full record</span>
+        <span className="eyebrow text-muted">Past days</span>
         <span className="block text-lg font-semibold leading-snug">See every call</span>
         <span className="block text-sm text-muted">Every town and every winter tested, the misses and the worst winter too.</span>
       </span>
@@ -198,6 +199,23 @@ export function TonightPage() {
 
   // The clock is read once per page view; the states below follow from it.
   const [now] = useState(() => new Date())
+  // Laptop only: the farmer's phone beside the page. The choice is remembered on this computer.
+  const [phoneOn, setPhoneOn] = useState(() => {
+    try {
+      return localStorage.getItem(PHONE_VIEW_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  const togglePhone = () =>
+    setPhoneOn((v) => {
+      try {
+        localStorage.setItem(PHONE_VIEW_KEY, v ? '0' : '1')
+      } catch {
+        // Private browsing: the choice lasts for this page view only.
+      }
+      return !v
+    })
   const today = istParts(now).date
   const minutes = istMinutes(now)
   const isLive = data?.mode === 'live'
@@ -271,15 +289,17 @@ export function TonightPage() {
     )
 
   const eyebrowDate = data?.date ?? today
-  const phone = (
-    <div className="space-y-5">
-      <div>
-        <p className="eyebrow text-muted">
-          {isLive || !data ? 'Tonight' : 'Your evening'} · {fmtDate(morningNoRun && firstDay ? today : eyebrowDate)}
-        </p>
-        <h1 className="mt-1 text-h1 font-bold">Should you protect the crop tonight?</h1>
-      </div>
-
+  const heading = (
+    <div>
+      <p className="eyebrow text-muted">
+        {isLive || !data ? 'Tonight' : 'Your evening'} · {fmtDate(morningNoRun && firstDay ? today : eyebrowDate)}
+      </p>
+      <h1 className="mt-1 text-h1 font-bold">Should you protect the crop tonight?</h1>
+    </div>
+  )
+  // Tonight's call: whose card it is, the card in whatever state it is in, and the dusk alert for a signed-up farmer.
+  const call = (
+    <>
       {!own ? (
         <div className="flex items-center gap-3 rounded-btn bg-accent-tint px-4 py-3">
           <p className="flex-1 text-sm text-ink-2">
@@ -290,23 +310,64 @@ export function TonightPage() {
           </Link>
         </div>
       ) : null}
-
       <OfflineBanner />
       {main}
       {own ? <PushOptIn farmerId={own} /> : null}
-
+    </>
+  )
+  // Where to go from here: a real cold night, the past days, the app.
+  const more = (
+    <>
       {green ? <p className="text-base text-ink-2">A quiet night here. To see what a cold night looks like:</p> : null}
       {data?.status === 'no_run' || data?.status === 'failed' || lateNoRun ? (data && (afternoon || morningNoRun) ? <HeroTile /> : null) : <HeroTile />}
       <WinterTile />
       <GetApp />
-      <Link to="/home" className="text-base font-semibold text-accent underline">What this app does</Link>
+    </>
+  )
+  // On a phone the page that says what the app is hangs off the end; a laptop has it in the top bar.
+  const phone = (
+    <div className="space-y-5">
+      {heading}
+      {call}
+      {more}
+      <Link to="/home" className="link block text-base">
+        What this app does
+      </Link>
     </div>
   )
   if (!wide) return phone
+  // Laptop: tonight's card is the page. "Phone view" puts the farmer's own screen beside it, in a third of the width.
   return (
-    <div className="grid grid-cols-[400px_minmax(0,1fr)] items-start gap-12">
-      <PhoneFrame label="What the farmer sees on the phone">{phone}</PhoneFrame>
-      <RecordPanel />
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        {heading}
+        <button
+          type="button"
+          aria-pressed={phoneOn}
+          onClick={togglePhone}
+          className={`btn ${phoneOn ? 'bg-ink text-white' : 'bg-mustard text-ink'}`}
+          data-testid="phone-toggle"
+        >
+          <PhoneIcon size={20} strokeWidth={2.2} />
+          {phoneOn ? 'Hide phone view' : 'Phone view'}
+        </button>
+      </div>
+      <div className={phoneOn ? 'grid grid-cols-[minmax(0,1fr)_minmax(360px,30%)] items-start gap-10' : undefined}>
+        <div className={`grid items-start gap-8 ${phoneOn ? 'xl:grid-cols-2' : 'grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-10'}`}>
+          <div className="min-w-0 space-y-5">{call}</div>
+          <div className="min-w-0 space-y-5">
+            <Heartbeat />
+            {more}
+          </div>
+        </div>
+        {phoneOn ? (
+          <aside aria-label="Phone view" data-testid="phone-panel">
+            <PhoneFrame label="What the farmer sees on the phone" offset={72}>
+              {phone}
+            </PhoneFrame>
+          </aside>
+        ) : null}
+      </div>
     </div>
   )
 }

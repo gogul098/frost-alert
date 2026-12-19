@@ -1,4 +1,5 @@
 import { isStandalone, useInstall } from '../lib/install'
+import { useWide } from '../lib/useWide'
 import { DownloadIcon } from './Icons'
 
 /**
@@ -7,7 +8,10 @@ import { DownloadIcon } from './Icons'
  */
 export function GetApp() {
   const url = import.meta.env.VITE_APK_URL as string | undefined
-  const install = useInstall()
+  // The Home-screen line is for phones; a laptop's browser can raise the same offer, and there it would only confuse.
+  const wide = useWide()
+  const offered = useInstall()
+  const install = wide ? null : offered
   // Inside the installed app (and an installed PWA) the page runs "standalone": no point offering either.
   if (isStandalone()) return null
   if (!url && !install) return null
