@@ -6,6 +6,7 @@ import { useConfig } from '../lib/config'
 import { addDays, fmtDate, fmtTimeIst, istDateOf, istParts } from '../lib/dates'
 import { useAsync } from '../lib/useAsync'
 import type { Live } from '../types'
+import { HowToRead, wallOutcomeCounts, wallScope } from './HowToRead'
 import { ChevronRight } from './Icons'
 import { Skeleton } from './ui'
 import { WallSvg, WallTotals, computeWallLayout, useWidth } from './Wall'
@@ -133,6 +134,7 @@ export function RecordPanel() {
           <ChevronRight size={16} strokeWidth={2.4} className="transition-transform group-hover:translate-x-0.5" />
         </p>
       </Link>
+      {w ? <HowToRead compact headingLevel={3} marks="wall" counts={wallOutcomeCounts(w)} thresholdC={w.thresholdC} scope={wallScope(w)} /> : null}
       <Heartbeat />
       <section aria-labelledby="path-h">
         <h3 id="path-h" className="text-lg font-bold">

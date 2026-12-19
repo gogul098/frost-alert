@@ -1,4 +1,5 @@
 import type { Band, Outcome, SeasonNight } from '../types'
+import { isFallback, obsC } from './bands'
 import { datesBetween, winterRange } from './dates'
 
 /** How each outcome is drawn in the strip (docs/design-system.md). */
@@ -111,11 +112,22 @@ export function countCells(cells: Cell[], upTo: number = cells.length): Counters
   return c
 }
 
-/** Plain-words name of a cell for screen readers and the caption line. */
+/**
+ * Plain-words sentence for one evening: the square's accessible name, the caption under the strip and the worked
+ * example. It always ends with the outcome word (or "Not scored." when the evening has no row).
+ * Shape: "<day>: we said <chance>%, <band word>. Next morning the station read <reading>. <Outcome>."
+ */
 export function describeCell(cell: Cell, bandWord: (b: Band) => string, fmt: (d: string) => string): string {
   const day = fmt(cell.date)
-  if (!cell.night || !cell.band || !cell.outcome) return `${day}: no forecast archived for this evening.`
+  if (!cell.night || !cell.band || !cell.outcome) return `${day}: no forecast archived for this evening. Not scored.`
   const obs = cell.night.observedTminC
-  const station = obs == null ? 'no station reading' : `station ${obs.toFixed(1)} °C`
+  const station = obs == null ? 'there was no station reading' : `the station read ${obsC(obs, isFallback(cell.night.truthSource))}`
   return `${day}: we said ${cell.chancePct}%, ${bandWord(cell.band).toLowerCase()}. Next morning ${station}. ${OUTCOME_LABEL[cell.outcome]}.`
+}
+
+/** The first caught and the first missed evening of a strip, in date order, for the worked example. */
+export function exampleCells(cells: Cell[]): Cell[] {
+  const caught = cells.find((c) => c.outcome === 'hit' && c.night)
+  const missed = cells.find((c) => c.outcome === 'miss' && c.night)
+  return [caught, missed].filter((c): c is Cell => Boolean(c))
 }

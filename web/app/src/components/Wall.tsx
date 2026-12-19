@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useMemo, useRef, useState, type KeyboardEvent, t
 import { BAND } from '../lib/bands'
 import { addDays, datesBetween } from '../lib/dates'
 import { countCodes, decode, groupWall, offsetOf, ofText, wallSpan, type Wall, type WallStrip, type WinterGroup } from '../lib/wall'
+import type { Band, Outcome } from '../types'
 
 // THE WALL. Every town-winter strip on one screen, lined up by date so cold spells read as columns.
 // Marks (docs/design-system.md): caught = solid bar in the call's colour; missed = dark tick taller than the row
@@ -330,33 +331,37 @@ export function useWidth<T extends HTMLElement>(fallback = 380) {
   return { ref, width: w }
 }
 
+/** One wall mark as a small picture, for the legend and the "How to read this" key. Same shapes as RowMarks. */
+export function WallGlyph({ outcome, band = 'red', size = 12 }: { outcome: Outcome | null; band?: Band; size?: number }) {
+  const h = (size * 14) / 12
+  return (
+    <svg width={size} height={h} viewBox="0 0 12 14" aria-hidden="true" focusable="false" className="shrink-0">
+      {outcome === 'hit' ? <rect x="0" y="2" width="12" height="10" fill={BAND[band].hex} /> : null}
+      {outcome === 'miss' ? <rect x="3" y="0" width="6" height="14" fill={C.ink} /> : null}
+      {outcome === 'falseAlarm' ? <rect x="1" y="3" width="10" height="8" fill="#fff" stroke={BAND[band].hex} strokeWidth="2" /> : null}
+      {outcome === 'quiet' ? <rect x="0" y="2" width="12" height="10" fill={C.quiet} /> : null}
+      {outcome === null ? <rect x="0.5" y="2.5" width="11" height="9" fill={C.page} stroke={C.line} strokeWidth="1" /> : null}
+    </svg>
+  )
+}
+
 export function WallLegend({ big = false }: { big?: boolean }) {
+  const items: [Outcome | null, Band, string][] = [
+    ['hit', 'red', 'caught: solid'],
+    ['miss', 'red', 'missed: dark tick'],
+    ['falseAlarm', 'amber', 'false alarm: hollow'],
+    ['quiet', 'red', 'quiet night: pale row'],
+    [null, 'red', 'gap: no forecast archived'],
+  ]
   return (
     <p className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2 ${big ? 'text-sm' : 'text-[11px]'}`}>
-      <span className="inline-flex items-center gap-1">
-        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-          <rect x="0" y="2" width="12" height="10" fill={BAND.red.hex} />
-        </svg>
-        caught: solid
-      </span>
-      <span className="inline-flex items-center gap-1">
-        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-          <rect x="3" y="0" width="6" height="14" fill={C.ink} />
-        </svg>
-        missed: dark tick
-      </span>
-      <span className="inline-flex items-center gap-1">
-        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-          <rect x="1" y="3" width="10" height="8" fill="#fff" stroke={BAND.amber.hex} strokeWidth="2" />
-        </svg>
-        false alarm: hollow
-      </span>
-      <span className="inline-flex items-center gap-1">
-        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-          <rect x="0" y="2" width="12" height="10" fill={C.quiet} />
-        </svg>
-        quiet night
-      </span>
+      {items.map(([o, b, text]) => (
+        <span key={text} className="inline-flex items-center gap-1">
+          <WallGlyph outcome={o} band={b} />
+          {text}
+        </span>
+      ))}
+      <span>Bar colour: our evening call.</span>
     </p>
   )
 }
