@@ -117,7 +117,9 @@ export function AlertCard({
 
         {live && alert.text.share ? <ShareButton alert={alert} lang={L} /> : null}
 
-        {alert.next3Nights?.some((n) => n.date > alert.date) ? (
+        {/* Live cards only: on a replayed evening the later nights' numbers come from those nights' own
+            forecasts, which nobody had that evening. */}
+        {live && alert.next3Nights?.some((n) => n.date > alert.date) ? (
           <NextNights nights={alert.next3Nights.filter((n) => n.date > alert.date)} lang={L} />
         ) : null}
 
