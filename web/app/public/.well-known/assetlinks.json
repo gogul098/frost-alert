@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.frostalert.app",
+      "sha256_cert_fingerprints": ["4C:B1:DD:4B:19:C7:60:BB:FA:27:9D:21:A0:F2:EC:79:E5:DC:97:FB:67:94:58:1B:11:13:53:71:BD:E6:B7:76"]
+    }
+  }
+]

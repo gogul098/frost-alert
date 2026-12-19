@@ -35,6 +35,13 @@ installs and works, but it shows Chrome's address bar and cannot be updated in p
    ```
    then redeploy the web app. This is what removes the address bar: it proves the website and the app are the same owner.
 
+## Full screen today (19 Dec)
+
+`assetlinks.json` lists the key of the one test-signed APK the website serves (workflow run 50483771453), so that
+file opens full screen. Every run without the team's keystore signs with a new throwaway key: `scripts/fetch_apk.sh`
+prints the key of the file it fetched and warns when `assetlinks.json` does not list it. The team keystore above
+makes the key the same on every build.
+
 ## If the web address changes
 
 Change `twaHost` in [`app/build.gradle`](app/build.gradle) and `assetStatements` in
