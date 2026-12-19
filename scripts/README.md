@@ -6,7 +6,7 @@ AWS scripts read the stack's outputs through `source scripts/env.sh`; Region `ap
 | Script | Does |
 | --- | --- |
 | `build.sh` | Assembles the one Lambda bundle in `.build/app/` (packages, `emos.py`, `model_data/`, `contracts/demo.json`). |
-| `deploy_stack.sh` | `build.sh` → `sam build` → `sam package` → `aws cloudformation deploy --role-arn …/frost-cfn-exec` (the only deploy path that works in this account). Refuses 16:15–16:45 IST. Keeps parameter values not passed (`SCHEDULES_ENABLED`, `FROST_AREA_ADJUST`, `FROST_FIELD_MODEL`, `FROST_FIELD_RETRAIN`) |
+| `deploy_stack.sh` | `build.sh` → `sam build` → `sam package` → `aws cloudformation deploy --role-arn …/frost-cfn-exec` (the only deploy path that works in this account). Refuses 16:15–16:45 IST. Keeps parameter values not passed (`SCHEDULES_ENABLED`, `FROST_AREA_ADJUST`, `FROST_FIELD_MODEL`, `FROST_FIELD_RETRAIN`, `FROST_PUSH_ALERTS`) |
 | `deploy_all.sh` | Stack → model files to S3 → `seed.sh` → `export_static.py` → `deploy_web.sh` → `e2e.sh aws` |
 | `schedules.sh on\|off\|status` | Arms or disarms the four IST schedules: 16:30 run, 07:30 close, 09:30 and 11:00 truth (re-deploys the current template with `SchedulesEnabled` only) |
 | `env.sh` | `source` it: stack outputs (`API_URL`, `WEB_URL`, `BUCKET`, `STATE_MACHINE_ARN`, `AMPLIFY_APP_ID`), Lambda settings, `PYTHONPATH` |

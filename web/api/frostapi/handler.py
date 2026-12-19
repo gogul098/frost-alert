@@ -14,7 +14,7 @@ import time
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from frostapi import routes_farmer, routes_live, routes_reports, routes_runs, routes_tonight
+from frostapi import routes_farmer, routes_live, routes_push, routes_reports, routes_runs, routes_tonight
 from frostkit import http, log
 from frostkit.errors import ApiError
 from frostkit.http import Request
@@ -34,6 +34,9 @@ ROUTES: list[tuple[str, str, Callable[..., dict]]] = [
     ("GET", "/v1/live", routes_live.live),
     ("POST", "/v1/replay", routes_runs.replay),
     ("GET", "/v1/runs", routes_runs.run_status),
+    ("GET", "/v1/push/key", routes_push.key),
+    ("POST", "/v1/push/subscribe", routes_push.subscribe),
+    ("POST", "/v1/push/unsubscribe", routes_push.unsubscribe),
 ]
 
 

@@ -5,7 +5,7 @@ import { BAND, actionHeadline, isFallback, obsC } from '../lib/bands'
 import { addDays, fmtDate, fmtHour, fmtLongDate, isMorningOpen } from '../lib/dates'
 import { LangSwitch, useLang } from '../lib/lang'
 import { ANSWER, BAND_SHORT, BAND_WORD, CROP, actionFromHi, fmtDateHi, hasHindi, t, type Lang } from '../lib/strings'
-import type { Alert, Band, Farmer, FrostReportResponse, FrostSeen, Tonight, Truth } from '../types'
+import type { Alert, AreaReports, Band, Farmer, FrostReportResponse, FrostSeen, Tonight, Truth } from '../types'
 import { BandIcon, CheckIcon, ChevronRight, ClockIcon, CropIcon, ReplayIcon, SunriseIcon } from './Icons'
 import { RetryLine, Tag } from './ui'
 import { ShareButton } from './ShareButton'
@@ -191,6 +191,7 @@ export function MorningCheck({
   const [error, setError] = useState<'sendFailed' | 'tooMany' | null>(null)
   const [editing, setEditing] = useState(false)
   const [last, setLast] = useState<FrostSeen | null>(null)
+  const [area, setArea] = useState<AreaReports | null>(null)
 
   async function send(v: FrostSeen) {
     setLast(v)
@@ -202,7 +203,8 @@ export function MorningCheck({
     }
     setBusy(v)
     try {
-      await onAnswer(v)
+      const saved = await onAnswer(v)
+      setArea(saved?.area ?? null)
       setAnswer(v)
       setEditing(false)
     } catch (e) {
@@ -262,6 +264,12 @@ export function MorningCheck({
             </span>
             <span>{t('youSaid', lang, { answer: t(ANSWER[answer as FrostSeen], lang) })}</span>
           </p>
+          {area && area.yes + area.no >= 2 ? (
+            <p className="text-base text-ink-2">
+              {t('areaAnswers', lang, { yes: area.yes, no: area.no })}
+              {area.simulated ? ` ${t('areaDemo', lang)}` : ''}
+            </p>
+          ) : null}
           <StationLine truth={truth} chancePct={chancePct} />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Link to="/score?section=reports" className="link inline-flex min-h-12 items-center gap-1">

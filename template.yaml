@@ -30,6 +30,11 @@ Parameters:
     Default: "false"
     AllowedValues: ["true", "false"]
     Description: Arms the monthly field-frost fit, test and promote-or-keep (13:00 IST on the 3rd).
+  PushAlerts:
+    Type: String
+    Default: "off"
+    AllowedValues: ["off", "on"]
+    Description: The dusk push to phones that asked for it (amber and red nights). "on" also creates the KMS signing key.
   BedrockModelId:
     Type: String
     Default: au.anthropic.claude-haiku-4-5-20251001-v1:0
@@ -42,6 +47,7 @@ Parameters:
 Conditions:
   ArmSchedules: !Equals [!Ref SchedulesEnabled, "true"]
   ArmFieldRetrain: !Equals [!Ref FieldRetrainEnabled, "true"]
+  PushOn: !Equals [!Ref PushAlerts, "on"]
 
 Globals:
   Function:
@@ -70,6 +76,8 @@ Globals:
         VOICE_ENGINE: neural
         AREA_ADJUST: !Ref AreaAdjust
         FIELD_MODEL: !Ref FieldModel
+        PUSH_ALERTS: !Ref PushAlerts
+        PUSH_KEY_ID: !If [PushOn, !Ref PushKey, ""]
         BEDROCK_WORDING: "off"
         MODEL_ID: !Ref BedrockModelId
         GIT_SHA: !Ref GitSha
@@ -323,6 +331,36 @@ Resources:
                 Effect: Allow
                 Action: [xray:PutTraceSegments, xray:PutTelemetryRecords]
                 Resource: "*"
+        - !If
+          - PushOn
+          - PolicyName: frost-push
+            PolicyDocument:
+              Version: "2012-10-17"
+              Statement:
+                - Sid: PushSigning
+                  Effect: Allow
+                  Action: [kms:Sign, kms:GetPublicKey]
+                  Resource: !GetAtt PushKey.Arn
+          - !Ref AWS::NoValue
+
+  # The key that signs each dusk push (VAPID). Made only when PushAlerts is on; the private key never leaves KMS.
+  PushKey:
+    Type: AWS::KMS::Key
+    Condition: PushOn
+    DeletionPolicy: Retain  # phones are subscribed to this key: deleting it would silently end every subscription
+    UpdateReplacePolicy: Retain
+    Properties:
+      Description: Frost Alert - signs Web Push tokens (VAPID, ES256).
+      KeySpec: ECC_NIST_P256
+      KeyUsage: SIGN_VERIFY
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AccountAdministers
+            Effect: Allow
+            Principal: {AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:root"}
+            Action: kms:*
+            Resource: "*"
 
   # ------------------------------------------------------------------ logs (two weeks)
   ApiLogs:
