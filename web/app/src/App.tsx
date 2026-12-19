@@ -11,6 +11,7 @@ import { ScorePage } from './pages/ScorePage'
 import { TonightPage } from './pages/TonightPage'
 
 // Capture-only routes and About load on demand, so the phone's first screen stays small.
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })))
 const SetupPage = lazy(() => import('./pages/SetupPage').then((m) => ({ default: m.SetupPage })))
 const GoPage = lazy(() => import('./pages/GoPage').then((m) => ({ default: m.GoPage })))
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
@@ -109,6 +110,7 @@ export default function App() {
                     <Route path="/score" element={<ScorePage />} />
                     <Route path="/setup" element={<SetupPage />} />
                     <Route path="/about" element={<AboutPage />} />
+                    <Route path="/home" element={<HomePage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </Layout>
