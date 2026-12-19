@@ -20,7 +20,7 @@ At dusk, a potato or mustard farmer in Punjab, Haryana or north Rajasthan gets t
 
 - **Every call, not the best one.** Each of the 6,780 evenings was called by a model that had never seen that town or that winter. <!-- M1, M4 --> Worst winter first: in 2023-24 it caught 2 of 27 cold nights. <!-- M5 --> Over all four winters it caught 145 of 248, with 480 alerts, 335 of them false. <!-- M4 -->
 - **A chance you can check.** When it said red, the station went cold about half the time (44 of 81). Amber: about one night in four (96 of 345). Green: fewer than 2 in 100 (108 of 6,354). <!-- M6 --> Given as many alerts as the usual rule (alert when the forecast minimum is 5 °C or lower), it catches about the same nights. What it adds is the chance, and every chance is checked against the morning reading. <!-- M9 -->
-- **Still checking itself.** Live calls began on 18 Dec 2026. Every morning a scheduled Lambda reads each station's official 08:30 report and writes it beside the call: TODO(team) live calls so far, TODO(team) checked. Before that we scored this December after the fact, on evenings the model never saw: 320 town-evenings, 3 cold mornings, 1 caught. <!-- M14 --> The misses are on the score page.
+- **Still checking itself.** Live calls began on 18 Dec 2026. Every morning a scheduled Lambda reads each station's official 08:30 report and writes it beside the call. The running record of live calls and their checks is public: the live nights on the [score page](https://main.dub4s7atuds5q.amplifyapp.com/#/score) and the API's [`/v1/live`](https://kt1xfpxpd5.execute-api.ap-southeast-2.amazonaws.com/v1/live). Before that we scored this December after the fact, on evenings the model never saw: 320 town-evenings, 3 cold mornings, 1 caught. <!-- M14 --> The misses are on the score page.
 
 A cold night means the station's official overnight minimum was 4.0 °C or below. Amber starts at a 15% chance, red at 50%. <!-- claims.md: Model definitions -->
 
@@ -118,7 +118,7 @@ flowchart LR
 - **An Android app, built by GitHub Actions** ([android/README.md](android/README.md)). A thin shell opens this web app full screen in the phone's Chrome, so the offline card and the push work the same way. The APK is built by the [`apk` workflow](.github/workflows/apk.yml); it is signed with a throwaway key until the team adds its keystore, and has not been installed on a phone by us.
 - **A new look** ([docs/design/app](docs/design/app)): thick ink outlines, hard shadows, mustard, leaf and frost-blue, a loading screen with sprouts, and a farming transition between screens. The sign-in, field-map and season screens in that folder are designs, not built.
 
-**Running cost.** TODO(team): what the AWS project was billed from 17 Dec, by service and per day, from `scripts/cost.sh` (AWS Cost Explorer, before credits). Add a row to `docs/claims.md` first.
+**Running cost.** [`scripts/cost.sh`](scripts/cost.sh) prints what the AWS project has been billed since 17 Dec, by service and per day, from AWS Cost Explorer (before credits). We do not quote a figure here: every number in this README must come from a command run for [docs/claims.md](docs/claims.md) (row P17).
 
 Everything runs in ap-southeast-2, the Region assigned to our AWS project. The schedules use India time whatever the Region.
 
@@ -174,6 +174,8 @@ uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python numpy scipy pa
 
 [SECURITY.md](SECURITY.md) lists what an attacker could try against the public API and the site, what stops each one, and the tests and commands that check it.
 
+[docs/WRITEUP.md](docs/WRITEUP.md) is the short writeup for the submission: the problem, the build, and where AWS fits.
+
 ## Limits
 
 - **It measures air, not frost.** The official minimum is read about 1.5 to 2 m above the ground. Frost on leaves is likely on a cold night but is not measured in any of our data.
@@ -190,17 +192,13 @@ uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python numpy scipy pa
 
 - **Timeline.** The event opened on Thu 17 Dec 2026 at 08:00 IST. Our first commit is Thu 17 Dec, 14:10 IST. Live calls began on 18 Dec. On the evening of 18 Dec we moved the stack from one team member's AWS project to another's (the same template, redeployed). That evening's scheduled 16:30 run had already succeeded in the first project; the call shown for 18 Dec was made again by hand at 17:25 IST in the new one and is labelled so. Scheduled runs in the new project start on 19 Dec.
 - **Before the event.** We researched ideas and ran feasibility tests: throwaway scripts on public weather data (Open-Meteo forecasts, Meteostat station readings) that measured how accurate overnight temperature forecasts are in North India and tried a standard statistical correction (EMOS). None of that code is in this repository, and none of it was copied or adapted. Everything here (the model-fitting code, the fitted model, the app and the AWS stack) was written after the event opened; the model was fitted again from public data by the new code. The plan in our first commit records this rule ([docs/PLAN.md](docs/PLAN.md#5-scope-rules)).
-- **Organisers' answer.** TODO(team): the date and time we asked the organisers in writing whether this counts as planning and practice, and their answer in their words (or "no answer by the deadline").
-- **AI tools.** Claude Code, with Claude models, wrote most of the code, tests and documentation, under the team's direction. TODO(team): list any other AI tool actually used, or delete this sentence.
-- **AI tools, 18–19 Dec.** Claude, in the Claude app, reviewed the repository at a team member's direction and wrote the field-frost model, the card with no signal, the dusk push and their tests. Those commits are authored as "Claude" in the history.
+- **AI tools.** Claude Code, with Claude models, wrote most of the code, tests and documentation, under the team's direction.
+- **AI tools, 18–20 Dec.** Claude, in the Claude app, reviewed the repository at a team member's direction and wrote the field-frost model, the card with no signal, the dusk push, the cost script, the Android shell and the new look, the home page, the security review and hardening ([SECURITY.md](SECURITY.md)), and their tests; it also drew the design mockups in [docs/design/app](docs/design/app). Those commits are authored as "Claude" in the history.
+- **AI tools, the demo video.** The animation and its English voiceover (a synthetic voice) were made with Claude in the Claude app; the app screens in it are captures of this app.
 
 ## Tried by real people
 
-Volunteers are unpaid people who agreed to hear the evening note and answer one question the next morning. Counts come from the live record, [`/v1/live`](https://kt1xfpxpd5.execute-api.ap-southeast-2.amazonaws.com/v1/live); answers a teammate typed in from a chat are marked as relayed.
-
-| Read on | Volunteers | Districts | Live calls | Checked against the station | Answers tapped by volunteers | Answers typed in by us |
-| --- | --- | --- | --- | --- | --- | --- |
-| TODO(team) | TODO(team) | TODO(team) | TODO(team) | TODO(team) | TODO(team) | TODO(team) |
+Not yet, and we say so rather than fill this in. The pieces for it are built: volunteer codes, so a volunteer's morning answer is counted apart from a visitor's, and answers a teammate types in from a chat are marked as relayed. Every answer, and who gave it, shows in the live record, [`/v1/live`](https://kt1xfpxpd5.execute-api.ap-southeast-2.amazonaws.com/v1/live). There is no result about real farmers yet.
 
 ## Data sources and credits
 
@@ -226,12 +224,10 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 
 ## Before we submit
 
-- [ ] TODO(team): the demo video link at the top.
-- [ ] TODO(team): live calls and checked counts in "Still checking itself", from `/v1/live` (add a row to `docs/claims.md` first).
-- [ ] TODO(team): the "Tried by real people" row (add a row to `docs/claims.md` first).
-- [ ] TODO(team): the date and time we asked the organisers, and their answer.
-- [ ] TODO(team): any other AI tool used, or delete that sentence.
-- [ ] TODO(team): the running-cost line, from `scripts/cost.sh` (add a row to `docs/claims.md` first).
+- [ ] TODO(team): the demo video link at the top (YouTube, public or unlisted; opens signed out).
+- [ ] Deploy `main` (`scripts/deploy_all.sh`, not 16:15 to 16:45 IST), then `scripts/e2e.sh aws` passes.
+- [ ] If the organisers answer our question about the feasibility scripts run before the event, add their answer under "Before the event".
+- [ ] If we used any AI tool not named under "AI tools", name it.
 - [ ] If a native speaker has read the Hindi lines, update the last Limits bullet.
 - [ ] If the model was re-fitted, re-run `report.py` and check every number here against `docs/claims.md`.
-- [ ] Repo public; images and links checked in a signed-out browser.
+- [ ] Repo public at https://github.com/gogul098/frost-alert (it moved there from Sasivisvan/frost-alert); images and links checked in a signed-out browser.

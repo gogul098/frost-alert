@@ -16,7 +16,7 @@ The AWS groundwork every service needs, whatever it does. Follow it top to botto
    ```
 4. Clone and branch:
    ```bash
-   git clone git@github.com:Sasivisvan/frost-alert.git
+   git clone git@github.com:gogul098/frost-alert.git   # moved from Sasivisvan/frost-alert on 20 Dec
    cd frost-alert
    git checkout -b p1/setup   # p1, p2, p3 or p4 = your person number
    ```

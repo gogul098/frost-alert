@@ -90,7 +90,7 @@ def _token(audience: str) -> str:
     if held and held[1] - now > 600:
         return held[0]
     expires = int(now) + TOKEN_S
-    subject = os.environ.get("APP_URL") or "https://github.com/Sasivisvan/frost-alert"
+    subject = os.environ.get("APP_URL") or "https://github.com/gogul098/frost-alert"
     head = _b64(json.dumps({"typ": "JWT", "alg": "ES256"}, separators=(",", ":")).encode())
     claims = _b64(json.dumps({"aud": audience, "exp": expires, "sub": subject}, separators=(",", ":")).encode())
     signed = aws.client("kms").sign(KeyId=_key_id(), Message=f"{head}.{claims}".encode(), MessageType="RAW",

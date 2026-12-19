@@ -33,15 +33,15 @@ repository (Security tab, "Report a vulnerability"). If that is not available, o
 
 ## The website
 
-Every file is served with a Content Security Policy (only the site's own scripts; no `eval`; data only to this
+The stack configures Amplify to serve every file with a Content Security Policy (only the site's own scripts; no `eval`; data only to this
 Region's API Gateway and S3), `frame-ancestors 'none'` and `X-Frame-Options: DENY` against clickjacking, HSTS,
 `nosniff`, a strict referrer policy and a permissions policy that allows only location. The app renders all text
 through React, which escapes it, and never inserts raw HTML.
 
 ## AWS
 
-Each Lambda has its own role with named actions on named resources (`Resource: "*"` only where the service
-requires it, with a comment). Buckets block all public access and are encrypted; tables are on-demand. Bedrock is
+The four Lambda functions share one role, `FrostAppRole`, which grants named actions on named resources
+(`Resource: "*"` only where the service requires it, with a comment); a test checks it cannot call Bedrock. Buckets block all public access and are encrypted; tables are on-demand. Bedrock is
 not used. The rules are in [AGENTS.md](AGENTS.md) section 3.
 
 ## Checks anyone can run
