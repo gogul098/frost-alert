@@ -81,9 +81,12 @@ def _json_default(value: Any) -> Any:
     raise TypeError(f"{type(value).__name__} is not JSON serialisable")
 
 
-def reply(status: int, body: Any, max_age: int = 0, headers: Mapping[str, str] | None = None) -> dict:
-    """JSON reply. `max_age` > 0 -> `Cache-Control: public, max-age=N`; 0 -> `no-store`."""
-    cache = f"public, max-age={max_age}" if max_age > 0 else "no-store"
+def reply(
+    status: int, body: Any, max_age: int = 0, headers: Mapping[str, str] | None = None, private: bool = False
+) -> dict:
+    """JSON reply. `max_age` > 0 -> `Cache-Control: public, max-age=N` (`private, max-age=N` when `private`: a
+    body that holds a farmer's profile may sit in that person's browser, never in a shared cache); 0 -> `no-store`."""
+    cache = f"{'private' if private else 'public'}, max-age={max_age}" if max_age > 0 else "no-store"
     return {
         "statusCode": status,
         "headers": {"content-type": "application/json; charset=utf-8", "cache-control": cache, **(headers or {})},

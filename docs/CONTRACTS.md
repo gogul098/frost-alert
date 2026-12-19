@@ -44,7 +44,8 @@ executions, so everything that does not change per request is a file.
 
 Throttling: 5 requests a second (burst 5, so the API cannot take the pipeline's share of the account's 10 Lambda executions) at API Gateway; `POST /v1/replay` once a minute. GET responses carry
 `Cache-Control` (archived nights 5 minutes, live card and `/v1/live` 30 seconds, `/v1/runs` and anything
-`pending` none).
+`pending` none). Replies that hold a farmer's profile (`GET /v1/farmers/{farmerId}`, `GET /v1/tonight`) say
+`private`, so only that person's browser keeps them, never a shared cache (20 Dec, security review).
 
 ## Pipeline steps (state machine `frost-nightly`)
 
@@ -129,3 +130,4 @@ The API is public and unauthenticated, and the account allows 10 Lambda executio
 | Place names in public | only curated names from the model files (`sources.area_names`, station towns first); an area without one is "Area near <closest named place>" (`sources.area_label`). Villages typed at sign-up appear only on that farmer's own card | — | `services/forecast/forecast/sources.py`, used by `live.py`, `reports.py`, `season.py`, `steps.py` |
 | Throttled pipeline steps | `Lambda.TooManyRequestsException` retried up to 10 times, 2 s doubling to at most 60 s, full jitter; other errors unchanged | the area fails only after that | `statemachine/nightly.asl.json` |
 | API | 5 requests a second, bursts of 5, for everyone together | 429 from API Gateway | `template.yaml` (`HttpApi`) |
+| Farmer IDs | always made by the server (`f_` and 12 random letters and digits); a `farmerId` in the sign-up body is ignored. `"e2e": true` (only a JSON `true`) asks for an `f_e2e_` ID, made the same way, for scripts/e2e.py: such a farmer's reports are never counted and are swept. No caller can choose, predict or squat an ID (20 Dec) | ignored | `web/api/frostapi/routes_farmer.py`, `shared/frostkit/ids.py` |
