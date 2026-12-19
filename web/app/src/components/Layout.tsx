@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { isMock } from '../api'
 import { CROP_LABEL } from '../lib/bands'
@@ -33,22 +33,13 @@ const SECTION: Record<string, { label: string; icon: typeof HomeIcon; tone: stri
 
 /**
  * The laptop's screen change: a full-width panel in the section's colour, with its name, covers the page under the
- * top bar and slides away. It plays when the section changes, not on the first load, never takes a click and is
- * removed once it has played. The phone has its own (FarmTransition).
+ * top bar and slides away. It never takes a click. The phone has its own (FarmTransition).
  */
-function PageCurtain({ section }: { section: string }) {
-  const first = useRef(section)
-  const [playing, setPlaying] = useState<string | null>(null)
-  useEffect(() => {
-    if (first.current === section) return
-    first.current = section
-    setPlaying(section)
-  }, [section])
-  if (playing !== section) return null
+function PageCurtain({ section, onDone }: { section: string; onDone: () => void }) {
   const s = SECTION[section] ?? SECTION.home
   const Icon = s.icon
   return (
-    <div key={section} aria-hidden="true" data-testid="page-curtain" data-tone={s.tone} className="page-curtain" onAnimationEnd={(e) => e.target === e.currentTarget && setPlaying(null)}>
+    <div aria-hidden="true" data-testid="page-curtain" data-tone={s.tone} className="page-curtain" onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
       <span className="page-curtain-name">
         <Icon size={44} strokeWidth={2.2} />
         {s.label}
@@ -122,6 +113,15 @@ export function Layout({ children }: { children: ReactNode }) {
   // covers a phone's screen (FarmTransition) is kept for the phone column, where it fills the whole screen.
   const calm = useWide() && desk
   const section = sectionOf(loc.pathname)
+  // The change plays when the section changes, never on the first load, and its classes are taken off once it has
+  // played: a page at rest carries no animation at all (a whole-page screenshot restarts any it finds).
+  const [seen, setSeen] = useState(section)
+  const [playing, setPlaying] = useState<string | null>(null)
+  if (seen !== section) {
+    setSeen(section)
+    setPlaying(section)
+  }
+  const changing = calm && playing === section
   return (
     <div className={`min-h-dvh ${desk ? 'lg:bg-page' : ''}`}>
       <div className={`relative mx-auto flex min-h-dvh max-w-[420px] flex-col bg-page min-[440px]:shadow-phone ${desk ? 'lg:max-w-none lg:shadow-none' : ''}`}>
@@ -162,7 +162,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </header>
 
         <main id="main" className={`flex-1 px-5 pb-32 pt-5 ${desk ? 'lg:mx-auto lg:w-full lg:max-w-[1240px] lg:px-8 lg:pb-16 lg:pt-8' : ''}`}>
-          <div key={section} className={calm ? 'page-in' : undefined}>
+          <div key={section} className={changing ? 'page-in' : undefined}>
             {children}
           </div>
         </main>
@@ -174,7 +174,8 @@ export function Layout({ children }: { children: ReactNode }) {
         >
           <TabList />
         </nav>
-        {calm ? <PageCurtain section={section} /> : <FarmTransition />}
+        {changing ? <PageCurtain key={section} section={section} onDone={() => setPlaying(null)} /> : null}
+        {calm ? null : <FarmTransition />}
       </div>
     </div>
   )

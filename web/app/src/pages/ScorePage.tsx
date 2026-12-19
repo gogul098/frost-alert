@@ -418,7 +418,7 @@ function TownWinterTable({ index }: { index: SeasonIndex }) {
     <Section title="Alerts and false alarms, town by town" kicker="Each cell: cold nights caught of cold nights, then false alarms (F).">
       <TestNote test="both" />
       <div className="-mx-1 overflow-x-auto">
-        <table className="w-full min-w-[320px] text-left text-xs tabular">
+        <table className="w-full min-w-[296px] text-left text-xs tabular">
           <thead className="text-muted">
             <tr>
               <th className="px-1 py-1 font-semibold">Town</th>
@@ -442,7 +442,8 @@ function TownWinterTable({ index }: { index: SeasonIndex }) {
                           <b className={x.missed ? '' : 'text-band-green-ink'}>
                             {x.caught}/{x.coldNights}
                           </b>{' '}
-                          <span className="text-muted">F{x.falseAlarms}</span>
+                          {/* under the count on a phone, so the four winters fit without sideways scrolling */}
+                          <span className="block text-muted sm:inline">F{x.falseAlarms}</span>
                         </>
                       ) : (
                         '–'
@@ -949,7 +950,7 @@ export function ScorePage() {
     <div>
       <p className="eyebrow text-accent">Past days</p>
       <h1 className="mt-1 text-h1 font-bold">Every call it would have made, worst winter included</h1>
-      <p className="mt-2 text-base text-ink-2">Each bar is one evening’s call, checked against the station’s reading the next morning.</p>
+      <p className="mt-2 text-base text-ink-2">Every evening’s call, checked against the station’s reading the next morning.</p>
     </div>
   )
 

@@ -123,16 +123,19 @@ describe('screen changes', () => {
   it('on a laptop a change of page plays a full-width panel with the page’s name, then removes it; the phone’s panel is not used', async () => {
     screenIs(true)
     render(shell(await getConfig(), '/'))
-    expect(screen.getByText('page').parentElement!.className).toBe('page-in')
     expect(screen.queryByTestId('farm-transition')).toBeNull()
-    expect(screen.queryByTestId('page-curtain')).toBeNull() // not on the first load
+    // Not on the first load: a page at rest carries no animation.
+    expect(screen.queryByTestId('page-curtain')).toBeNull()
+    expect(screen.getByText('page').parentElement!.className).toBe('')
     fireEvent.click(screen.getByRole('link', { name: 'go on' }))
     const curtain = screen.getByTestId('page-curtain')
     expect(curtain.textContent).toBe('Past days')
     expect(curtain.getAttribute('aria-hidden')).toBe('true')
+    expect(screen.getByText('page').parentElement!.className).toBe('page-in')
     fireEvent.animationEnd(curtain)
     fireEvent(curtain, new Event('webkitAnimationEnd', { bubbles: true })) // the name React listens for in jsdom
     expect(screen.queryByTestId('page-curtain')).toBeNull() // gone once it has played
+    expect(screen.getByText('page').parentElement!.className).toBe('')
   })
 
   it('on a phone the farming panel plays as before, and the bottom tabs start with Home', async () => {
@@ -151,13 +154,11 @@ describe('screen changes', () => {
     // "Replay a real cold night" opens the morning first (?view=morning). On a laptop that is still a laptop page.
     const first = render(shell(cfg, '/night/2026-01-10?view=morning'))
     expect(screen.queryByTestId('farm-transition')).toBeNull()
-    expect(screen.getByText('page').parentElement!.className).toBe('page-in')
     const bar = screen.getAllByRole('navigation', { name: 'Main' })[0]
     expect([...bar.querySelectorAll('a')].find((a) => a.textContent === 'Past days')!.className).toContain('bg-mustard') // an evening belongs to Past days
     first.unmount()
     // The film's capture address keeps the phone shape and the phone's panel.
     render(shell(cfg, '/night/2026-01-10?view=evening&frame=phone'))
     expect(screen.getByTestId('farm-transition')).toBeTruthy()
-    expect(screen.getByText('page').parentElement!.className).not.toContain('page-in')
   })
 })

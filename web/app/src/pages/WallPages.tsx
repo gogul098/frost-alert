@@ -34,12 +34,13 @@ export function WallPage() {
             <button
               type="button"
               onClick={() => setWorstFirst((v) => !v)}
-              className={`inline-flex min-h-12 items-center rounded-full px-5 text-base font-semibold ${worstFirst ? 'bg-surface ring-1 ring-line-strong' : 'bg-ink text-white'}`}
+              aria-pressed={worstFirst}
+              className={`btn min-h-11 px-4 text-sm ${worstFirst ? 'bg-ink text-white' : 'bg-surface text-ink'}`}
             >
               {worstFirst ? 'Show in date order' : 'Show the worst winter'}
             </button>
-            <Link to="/score" className="link text-sm">
-              Back to the app
+            <Link to="/score" className="btn min-h-11 bg-surface px-4 text-sm text-ink">
+              Back to Past days
             </Link>
           </div>
         </header>

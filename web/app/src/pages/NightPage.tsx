@@ -67,7 +67,7 @@ function MorningTruth({ row, season }: { row: SeasonNight; season: Season }) {
             Station: <b className="tabular">{obsC(row.observedTminC, isFallback(row.truthSource))}</b>. We said <b className="tabular">{row.chancePct}%</b>.
           </p>
           <p className="text-sm text-ink-2">
-            {season.name} station, next morning{row.frostObserved ? `: a cold night (${season.thresholdC} °C or below)` : ''}. In the winter test:{' '}
+            {season.name} station, next morning{row.frostObserved ? `: a cold night (${season.thresholdC} °C or below)` : ''}. It counts as:{' '}
             <b className="text-ink">{OUTCOME_LABEL[outcome]}</b>.
           </p>
         </div>
@@ -290,7 +290,7 @@ export function NightPage() {
           ) : null}
           {row && s && !evening && !laptop ? (
             <section className="card p-5">
-              <p className="eyebrow text-muted">In the winter test</p>
+              <p className="eyebrow text-muted">How this evening counts in Past days</p>
               <div className="mt-2">
                 <MorningTruth row={row} season={s} />
               </div>
@@ -318,7 +318,7 @@ export function NightPage() {
       ) : season.loading ? (
         <CardSkeleton />
       ) : (
-        <RetryLine message="This evening is not in the winter test." />
+        <RetryLine message="This evening is not among the past days we tested." />
       )
   const runSection = canRun && !evening ? (
         <section className="card p-5" aria-labelledby="run-h">
@@ -371,7 +371,7 @@ export function NightPage() {
           {morning && !evening ? <HeroMorning date={date} place={place} thresholdC={s?.thresholdC ?? null} {...morning} /> : null}
           {shown?.alert && row && s && !evening ? (
             <section className="card p-5">
-              <p className="eyebrow text-muted">In the winter test</p>
+              <p className="eyebrow text-muted">How this evening counts in Past days</p>
               <div className="mt-2">
                 <MorningTruth row={row} season={s} />
               </div>

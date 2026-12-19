@@ -256,7 +256,7 @@ export function SetupPage() {
         <button type="submit" className="btn-primary w-full lg:w-auto lg:px-10" disabled={busy}>
           {busy ? 'Saving…' : 'Start my evening calls'}
         </button>
-        <p className="text-center text-xs text-muted lg:text-left">The voice note is in Hindi. The app is in English.</p>
+        <p className="text-center text-xs text-muted lg:text-left">The voice note is in Hindi. The card can be read in Hindi or English.</p>
       </form>
     </div>
   )

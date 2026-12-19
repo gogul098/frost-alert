@@ -221,6 +221,14 @@ colour and the station's reading on ink. Its numbers come from the season file, 
   one the "Phone view" button on Tonight asks for.
 - **Controls.** Segmented switches and the language switch have the ink outline, with the chosen side on ink; the
   demo-farmer banner has the outline and a standard button.
+- **A page at rest carries no animation.** `.page-in` and the panel are put on only while a section change plays
+  and taken off afterwards; a whole-page screenshot restarts any animation it finds and would catch the page faded.
+- **One set of names.** The tested evenings are "Past days" everywhere (no "winter test", no "score page"). Every
+  action is a `.btn` (no pill buttons): "Play the winter", the wall's buttons, "Back to ..." links on the
+  full-screen pages.
+- **Words per device.** "Click" on a laptop, "Tap" on a phone, for the wall's rows and the squares.
+- **"Still running"** names the station's 08:30 report (or "morning reading" when a fall-back source was used);
+  it never prints `observedAt`, which is when we read the value, not when the station made it.
 - **Tonight on a laptop** is the farmer's card as the page itself (card on the left; "Still running", the replay
   and Past days tiles on the right). The record's counts are not repeated here: they live on Past days. A mustard
   "Phone view" button at the top right puts the framed phone beside the page in a third of the width

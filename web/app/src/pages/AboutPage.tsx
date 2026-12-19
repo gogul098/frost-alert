@@ -118,8 +118,8 @@ function Limits() {
         <li>
           <b>Some winters go badly.</b>{' '}
           {worst
-            ? `In winter ${worst.winter.replace('-', '–')} it caught ${ofText(worst.caught, worst.coldNights)} cold nights across ${worst.towns} towns. That winter is on the score page, not hidden.`
-            : 'The worst winter is on the score page, not hidden.'}{' '}
+            ? `In winter ${worst.winter.replace('-', '–')} it caught ${ofText(worst.caught, worst.coldNights)} cold nights across ${worst.towns} towns. That winter is on the Past days page, not hidden.`
+            : 'The worst winter is on the Past days page, not hidden.'}{' '}
           <Link to="/score" className="link">
             See every call
           </Link>
@@ -144,8 +144,8 @@ export function DiagramPage() {
             <p className="text-h2 font-bold">{cfg.brand.name} on AWS</p>
             <p className="text-sm text-muted">{cfg.brand.promise}</p>
           </div>
-          <Link to="/about" className="link ml-auto text-sm">
-            Back to the app
+          <Link to="/about" className="btn ml-auto min-h-11 bg-surface px-4 text-sm text-ink">
+            Back to How it works
           </Link>
         </div>
         <ArchitectureDiagram wide />

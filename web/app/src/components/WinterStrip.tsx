@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { BAND } from '../lib/bands'
 import { fmtDate } from '../lib/dates'
+import { useWide } from '../lib/useWide'
 import { countCells, describeCell, markFor, type Cell } from '../lib/season'
 import type { Band } from '../types'
 import { HowToRead, stripOutcomeCounts } from './HowToRead'
@@ -59,6 +60,7 @@ export function WinterStrip({
   thresholdC: number
 }) {
   const n = cells.length
+  const wide = useWide()
   const [revealed, setRevealed] = useState(n)
   const [playing, setPlaying] = useState(false)
   const [played, setPlayed] = useState(false)
@@ -119,7 +121,9 @@ export function WinterStrip({
         : null
   const caption = current
     ? describeCell(current, word, dayWithYear)
-    : 'Point at a square, or tab to the grid and use the arrow keys, to read that evening here. Click or tap it, or press Enter, to open its card.'
+    : wide
+      ? 'Point at a square, or tab to the grid and use the arrow keys, to read that evening here. Click it, or press Enter, to open its card.'
+      : 'Tap a square to open that evening’s card.'
   const cold = `station at ${thresholdC}\u00a0°C or below`
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
@@ -155,7 +159,7 @@ export function WinterStrip({
         <button
           type="button"
           onClick={() => (playing ? setPlaying(false) : play())}
-          className="inline-flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-4 text-sm font-semibold text-white shadow-card transition-transform active:scale-95"
+          className="btn-primary min-h-11 shrink-0 whitespace-nowrap px-4 text-sm"
         >
           {playing ? <PauseIcon size={16} /> : played && finished ? <ReplayIcon size={16} strokeWidth={2.4} /> : <PlayIcon size={16} />}
           {label}
@@ -165,7 +169,7 @@ export function WinterStrip({
       <div className="mt-3 rounded-[16px] bg-surface p-3 shadow-card ring-1 ring-line">
         <div
           role="grid"
-          aria-label={`Winter test: ${n} evenings, ${placeLabel}. Arrow keys move between evenings, Enter opens one.`}
+          aria-label={`Past days: ${n} evenings, ${placeLabel}. Arrow keys move between evenings, Enter opens one.`}
           className="grid grid-cols-10 gap-1 min-[400px]:gap-[5px]"
           onKeyDown={onKeyDown}
           onMouseLeave={() => setHoverIdx(null)}

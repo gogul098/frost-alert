@@ -17,12 +17,16 @@ function nextRunText(liveSince: string | undefined, now = new Date()): string {
   return first ? `First scheduled run: ${day}, 4:30 PM India time` : `Next run: ${day}, 4:30 PM India time`
 }
 
-function lastCheck(l: Live): { date: string; checked: number; rows: number; at: string | null } | null {
+/**
+ * The latest night with station readings. `official` says every reading came from the station's own 08:30 report
+ * (SYNOP). `observedAt` is when we read a reading, not when the station made it, so it is never shown as the
+ * report's time.
+ */
+function lastCheck(l: Live): { date: string; checked: number; rows: number; official: boolean } | null {
   for (const n of [...l.liveNights].sort((a, b) => (a.date < b.date ? 1 : -1))) {
     const checked = n.rows.filter((r) => r.observedTminC != null)
     if (checked.length) {
-      const at = checked.map((r) => r.observedAt ?? '').sort().at(-1) || null
-      return { date: n.date, checked: checked.length, rows: n.rows.length, at }
+      return { date: n.date, checked: checked.length, rows: n.rows.length, official: checked.every((r) => r.observedSource === 'synop') }
     }
   }
   return null
@@ -66,7 +70,7 @@ export function Heartbeat() {
         {check ? (
           <li>
             Last station check: night of {fmtDate(check.date)}, {check.checked} of {check.rows} areas checked
-            {check.at ? ` against the ${fmtTimeIst(check.at)} report` : ''}.
+            {check.official ? ' against the station’s 08:30 report' : ' against the station’s morning reading'}.
           </li>
         ) : l ? (
           <li>No morning station check yet.</li>

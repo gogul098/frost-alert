@@ -267,7 +267,8 @@
 /* Laptop: a full-width page changes with a short fade and a mustard line drawn under the top bar. The page ends
    with no transform, so nothing inside it is re-anchored; with reduced motion (rule above) both are instant. */
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.page-in { animation: page-in 420ms 260ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+/* Only while a section change plays (Layout takes the class off afterwards). The wait lets the panel start to leave. */
+.page-in { animation: page-in 420ms 200ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 /* The laptop's screen change: a panel in the section's colour covers the page under the top bar (z-index below the
    header's 30), holds for a moment with the section's name, then slides away to the right. */
 @keyframes curtain-off { 0%, 22% { transform: translateX(0); } 100% { transform: translateX(102%); } }
