@@ -299,6 +299,7 @@ export function TonightPage() {
       {data?.status === 'no_run' || data?.status === 'failed' || lateNoRun ? (data && (afternoon || morningNoRun) ? <HeroTile /> : null) : <HeroTile />}
       <WinterTile />
       <GetApp />
+      <Link to="/home" className="text-base font-semibold text-accent underline">What this app does</Link>
     </div>
   )
   if (!wide) return phone
