@@ -172,6 +172,8 @@ uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python numpy scipy pa
 
 [docs/claims.md](docs/claims.md) maps every sentence with a number to its `report.py` label. The [model card](services/forecast/MODEL_CARD.md) has the method, the tests and the limits.
 
+[SECURITY.md](SECURITY.md) lists what an attacker could try against the public API and the site, what stops each one, and the tests and commands that check it.
+
 ## Limits
 
 - **It measures air, not frost.** The official minimum is read about 1.5 to 2 m above the ground. Frost on leaves is likely on a cold night but is not measured in any of our data.

@@ -1,0 +1,16 @@
+# Weekly update pull requests for what the app ships and what CI runs. Nothing merges on its own:
+# each pull request runs the full CI and waits for a person.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web/app
+    schedule: {interval: weekly}
+    open-pull-requests-limit: 5
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: weekly}
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    open-pull-requests-limit: 5
