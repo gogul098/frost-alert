@@ -1,0 +1,43 @@
+# Android app
+
+The Android app is a thin shell (a Trusted Web Activity) that opens the Frost Alert web app full screen in the
+phone's own Chrome. Every screen, the card with no signal and the dusk push are the web app's; there is no app
+code here. Because it is the real Chrome, a web push and a later Google sign-in work as they do on the website.
+
+**Built on GitHub, not on a laptop and not on AWS.** The workflow [`apk.yml`](../.github/workflows/apk.yml):
+
+- runs on every push that touches `android/`, and by hand from the Actions tab ("apk" → "Run workflow");
+- attaches the APK to the run (Actions → the run → Artifacts);
+- on a tag like `v0.1.0` also attaches it to a GitHub Release as `frost-alert.apk`. The download link is then
+  `https://github.com/<owner>/<repo>/releases/latest/download/frost-alert.apk` (the repository must be public).
+
+To show "Get the Android app" on the website, build the web app with that link: `VITE_APK_URL=<link> npm run build`.
+
+## One-time set-up by the team (not done yet)
+
+Until this is done the workflow signs with a throwaway key and names the file `frost-alert-test.apk`. That build
+installs and works, but it shows Chrome's address bar and cannot be updated in place.
+
+1. Make a keystore once and keep it safe; whoever loses it can never update the app:
+   `keytool -genkeypair -v -keystore frost-alert.jks -alias frost -keyalg RSA -keysize 2048 -validity 10000`
+2. Add four repository secrets (Settings → Secrets and variables → Actions): `ANDROID_KEYSTORE_BASE64`
+   (`base64 -w0 frost-alert.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (`frost`), `ANDROID_KEY_PASSWORD`.
+   Never commit the keystore (`android/.gitignore` refuses `*.jks`).
+3. Run the workflow and copy the `SHA-256` line from its "What was built" step into
+   [`web/app/public/.well-known/assetlinks.json`](../web/app/public/.well-known/assetlinks.json):
+   ```json
+   [{ "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": { "namespace": "android_app", "package_name": "org.frostalert.app",
+                  "sha256_cert_fingerprints": ["AA:BB:…"] } }]
+   ```
+   then redeploy the web app. This is what removes the address bar: it proves the website and the app are the same owner.
+
+## If the web address changes
+
+Change `twaHost` in [`app/build.gradle`](app/build.gradle) and `assetStatements` in
+[`strings.xml`](app/src/main/res/values/strings.xml); the app opens that address and nothing else.
+
+## Not checked
+
+The APK has not been installed on a phone by us. Installing a file from outside the Play Store needs "install
+unknown apps" allowed for the browser that downloaded it.

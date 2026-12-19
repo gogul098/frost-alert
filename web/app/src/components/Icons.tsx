@@ -24,6 +24,12 @@ function Svg({ size = 24, children, ...rest }: P) {
   )
 }
 
+export const DownloadIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+  </Svg>
+)
+
 export const BellIcon = (p: P) => (
   <Svg {...p}>
     <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z" />
@@ -217,18 +223,11 @@ export function CropIcon({ crop, ...p }: P & { crop: string }) {
 export function BrandMark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="fa-dusk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3730A3" />
-          <stop offset="1" stopColor="#1E1B4B" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill="url(#fa-dusk)" />
-      <path d="M41.5 40.8A15.5 15.5 0 0 1 22 21.3a15.5 15.5 0 1 0 19.5 19.5Z" fill="#F5F7FF" />
-      <g stroke="#9FD3E0" strokeWidth="2.6" strokeLinecap="round" transform="translate(43 20)">
-        <path d="M0-7.5v15" />
-        <path d="M0-7.5v15" transform="rotate(60)" />
-        <path d="M0-7.5v15" transform="rotate(120)" />
+      <rect x="2.5" y="2.5" width="59" height="59" rx="15" fill="#FFC93C" stroke="#111111" strokeWidth="5" />
+      <g fill="none" stroke="#111111" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M32 50V30" />
+        <path d="M32 33c0-9-6.5-13.5-15-13.5 0 9 6.5 13.5 15 13.5Z" />
+        <path d="M32 29c0-9 6.5-13.5 15-13.5 0 9-6.5 13.5-15 13.5Z" />
       </g>
     </svg>
   )

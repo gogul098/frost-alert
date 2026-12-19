@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError, getLive, getTonight, postFrostReport } from '../api'
 import { ChevronRight, ClockIcon, GridIcon, PlayIcon, ReplayIcon } from '../components/Icons'
+import { GetApp } from '../components/GetApp'
 import { OfflineBanner } from '../components/OfflineBanner'
 import { PhoneFrame } from '../components/PhoneFrame'
 import { PushOptIn } from '../components/PushOptIn'
@@ -297,6 +298,7 @@ export function TonightPage() {
       {green ? <p className="text-base text-ink-2">A quiet night here. To see what a cold night looks like:</p> : null}
       {data?.status === 'no_run' || data?.status === 'failed' || lateNoRun ? (data && (afternoon || morningNoRun) ? <HeroTile /> : null) : <HeroTile />}
       <WinterTile />
+      <GetApp />
     </div>
   )
   if (!wide) return phone

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Frost Alert</string>
+    <!-- Must name the same host as twaHost in app/build.gradle. -->
+    <string name="assetStatements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://main.dub4s7atuds5q.amplifyapp.com\" } }]</string>
+</resources>
