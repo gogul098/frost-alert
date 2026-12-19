@@ -2,7 +2,7 @@
 
 Winter Hacks 2026 (WeMakeDevs × AWS Builder Center), team **Token Maxxers**.
 Code: https://github.com/gogul098/frost-alert · Live app, no login: https://main.dub4s7atuds5q.amplifyapp.com ·
-The demo video is linked at the top of the [README](../README.md).
+Demo video: https://www.youtube.com/watch?v=X5FtZefcv4E
 
 ## The problem
 

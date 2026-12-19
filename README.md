@@ -4,7 +4,7 @@
 
 At dusk, a potato or mustard farmer in Punjab, Haryana or north Rajasthan gets tonight's frost risk as a chance, and one action, in a short Hindi voice note (Amazon Polly). The next morning, code fetches the weather station's official 08:30 minimum and writes it beside the call, in public. The wall shows every call the model would have made on 6,780 evenings at 20 weather stations over four winters, misses included. <!-- M1 -->
 
-**Demo video:** TODO(team) add the YouTube link · **Live app, no login:** https://main.dub4s7atuds5q.amplifyapp.com · **The wall:** [every call it would have made](https://main.dub4s7atuds5q.amplifyapp.com/#/wall)
+**Demo video:** [watch on YouTube](https://www.youtube.com/watch?v=X5FtZefcv4E) · **Live app, no login:** https://main.dub4s7atuds5q.amplifyapp.com · **The wall:** [every call it would have made](https://main.dub4s7atuds5q.amplifyapp.com/#/wall)
 
 [![The wall: 6,780 evenings at 20 stations over four winters. Each mark is one evening's call: solid when a cold night was caught, a dark tick when it was missed, hollow for a false alarm.](docs/img/wall.png)](https://main.dub4s7atuds5q.amplifyapp.com/#/wall)
 
@@ -224,7 +224,7 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 
 ## Before we submit
 
-- [ ] TODO(team): the demo video link at the top (YouTube, public or unlisted; opens signed out).
+- [x] The demo video link at the top: https://www.youtube.com/watch?v=X5FtZefcv4E (check it opens in a signed-out browser).
 - [ ] Deploy `main` (`scripts/deploy_all.sh`, not 16:15 to 16:45 IST), then `scripts/e2e.sh aws` passes.
 - [ ] If the organisers answer our question about the feasibility scripts run before the event, add their answer under "Before the event".
 - [ ] If we used any AI tool not named under "AI tools", name it.
