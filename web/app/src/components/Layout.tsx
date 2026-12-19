@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { isMock } from '../api'
 import { CROP_LABEL } from '../lib/bands'
@@ -6,19 +6,56 @@ import { useConfig } from '../lib/config'
 import { getFarmerSummary } from '../lib/storage'
 import { useWide } from '../lib/useWide'
 import { FarmTransition } from './FarmTransition'
-import { BrandMark, FlowIcon, GridIcon, InfoIcon, MoonIcon, UserIcon } from './Icons'
+import { BrandMark, FlowIcon, GridIcon, HomeIcon, MoonIcon, UserIcon } from './Icons'
 
-// The phone's two tabs: tonight's card and the past days it was checked on.
+// Home first, on every screen: it is the default address and where the logo leads. Then tonight's card and the
+// past days it was checked on.
 const TABS = [
-  { to: '/', label: 'Tonight', icon: MoonIcon, end: true },
+  { to: '/', label: 'Home', icon: HomeIcon, end: true },
+  { to: '/tonight', label: 'Tonight', icon: MoonIcon, end: false },
   { to: '/score', label: 'Past days', icon: GridIcon, end: false },
 ]
-// The laptop's top bar has room for the two pages that explain: how it is built, and what the app is.
-const DESK_TABS = [
-  ...TABS,
-  { to: '/about', label: 'How it works', icon: FlowIcon, end: false },
-  { to: '/home', label: 'What it does', icon: InfoIcon, end: false },
-]
+// The laptop's top bar has room for the page that explains how it is built.
+const DESK_TABS = [...TABS, { to: '/about', label: 'How it works', icon: FlowIcon, end: false }]
+
+/** A page's section: the part of the address that picks the lit tab and the screen change. */
+export function sectionOf(pathname: string): string {
+  const first = pathname.split('/')[1] || 'home'
+  return first === 'night' ? 'score' : first
+}
+const SECTION: Record<string, { label: string; icon: typeof HomeIcon; tone: string }> = {
+  home: { label: 'Home', icon: HomeIcon, tone: 'mustard' },
+  tonight: { label: 'Tonight', icon: MoonIcon, tone: 'mustard' },
+  score: { label: 'Past days', icon: GridIcon, tone: 'ice' },
+  about: { label: 'How it works', icon: FlowIcon, tone: 'leaf' },
+  setup: { label: 'Set up', icon: UserIcon, tone: 'leaf' },
+}
+
+/**
+ * The laptop's screen change: a full-width panel in the section's colour, with its name, covers the page under the
+ * top bar and slides away. It plays when the section changes, not on the first load, never takes a click and is
+ * removed once it has played. The phone has its own (FarmTransition).
+ */
+function PageCurtain({ section }: { section: string }) {
+  const first = useRef(section)
+  const [playing, setPlaying] = useState<string | null>(null)
+  useEffect(() => {
+    if (first.current === section) return
+    first.current = section
+    setPlaying(section)
+  }, [section])
+  if (playing !== section) return null
+  const s = SECTION[section] ?? SECTION.home
+  const Icon = s.icon
+  return (
+    <div key={section} aria-hidden="true" data-testid="page-curtain" data-tone={s.tone} className="page-curtain" onAnimationEnd={(e) => e.target === e.currentTarget && setPlaying(null)}>
+      <span className="page-curtain-name">
+        <Icon size={44} strokeWidth={2.2} />
+        {s.label}
+      </span>
+    </div>
+  )
+}
 
 /** The app's brand link. `narrow` forces the phone's small promise line (a real phone below 380 px shows it at 10 px). */
 export function BrandLink({ narrow = false }: { narrow?: boolean }) {
@@ -54,7 +91,7 @@ export function SetupLink() {
 export function TabList({ activeTo }: { activeTo?: string }) {
   const loc = useLocation()
   return (
-    <ul className="grid grid-cols-2">
+    <ul className="grid grid-cols-3">
       {TABS.map(({ to, label, icon: Icon, end }) => (
         <li key={to}>
           <NavLink
@@ -77,13 +114,14 @@ export function TabList({ activeTo }: { activeTo?: string }) {
 
 export function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation()
-  // At 1024 px and up every page uses the width (capture modes with ?view= stay phone-shaped for the film).
-  const capture = new URLSearchParams(loc.search).has('view')
+  // At 1024 px and up every page uses the width. Only a film capture asked for by name (`frame=phone`) stays
+  // phone-shaped; a link inside the app never carries it, so a laptop never lands on a phone-shaped page.
+  const capture = new URLSearchParams(loc.search).get('frame') === 'phone'
   const desk = !capture
-  // A full-width page on a laptop changes with a short fade and a line under the top bar. The farming panel that
+  // A full-width page on a laptop changes behind a panel that slides away (PageCurtain). The farming panel that
   // covers a phone's screen (FarmTransition) is kept for the phone column, where it fills the whole screen.
   const calm = useWide() && desk
-  const section = loc.pathname.split('/')[1] || 'tonight'
+  const section = sectionOf(loc.pathname)
   return (
     <div className={`min-h-dvh ${desk ? 'lg:bg-page' : ''}`}>
       <div className={`relative mx-auto flex min-h-dvh max-w-[420px] flex-col bg-page min-[440px]:shadow-phone ${desk ? 'lg:max-w-none lg:shadow-none' : ''}`}>
@@ -121,7 +159,6 @@ export function Layout({ children }: { children: ReactNode }) {
               Mock mode: API answers are sample numbers from /contracts, not results.
             </p>
           ) : null}
-          {calm ? <span key={section} aria-hidden="true" data-testid="page-sweep" className="page-sweep" /> : null}
         </header>
 
         <main id="main" className={`flex-1 px-5 pb-32 pt-5 ${desk ? 'lg:mx-auto lg:w-full lg:max-w-[1240px] lg:px-8 lg:pb-16 lg:pt-8' : ''}`}>
@@ -137,7 +174,7 @@ export function Layout({ children }: { children: ReactNode }) {
         >
           <TabList />
         </nav>
-        {calm ? null : <FarmTransition />}
+        {calm ? <PageCurtain section={section} /> : <FarmTransition />}
       </div>
     </div>
   )

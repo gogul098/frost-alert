@@ -127,7 +127,7 @@ export function HomePage() {
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {wide ? (
-              <Link to="/" className={main}>
+              <Link to="/tonight" className={main}>
                 Open tonight’s card
               </Link>
             ) : null}
@@ -137,7 +137,7 @@ export function HomePage() {
               </a>
             ) : null}
             {wide ? null : (
-              <Link to="/" className={apk ? quiet : main}>
+              <Link to="/tonight" className={apk ? quiet : main}>
                 Open tonight’s card
               </Link>
             )}

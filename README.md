@@ -14,7 +14,7 @@ At dusk, a potato or mustard farmer in Punjab, Haryana or north Rajasthan gets t
 2. **Every call.** [The wall](https://main.dub4s7atuds5q.amplifyapp.com/#/wall): all 80 town-winters, one mark per evening. <!-- P12 --> Press "Show the worst winter".
 3. **The score.** [Past days](https://main.dub4s7atuds5q.amplifyapp.com/#/score): the same record on a phone, what each colour meant, this December, and the live nights.
 4. **How it works.** [How it works](https://main.dub4s7atuds5q.amplifyapp.com/#/about), with the AWS pipeline and the limits, and a [wide architecture view](https://main.dub4s7atuds5q.amplifyapp.com/#/diagram).
-5. **Tonight.** [Tonight](https://main.dub4s7atuds5q.amplifyapp.com/#/): a demo farmer's card from the latest evening run. No sign-up needed.
+5. **Tonight.** [Tonight](https://main.dub4s7atuds5q.amplifyapp.com/#/tonight): a demo farmer's card from the latest evening run. No sign-up needed.
 
 ## Three things you can check
 

@@ -115,7 +115,7 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-btn bg-page p-1 ring-1 ring-line">
+    <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-btn border-[3px] border-ink bg-surface p-1">
       {options.map((o) => {
         const on = o.value === value
         return (
@@ -125,8 +125,8 @@ export function Segmented<T extends string>({
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-[11px] px-3 text-sm font-semibold transition-colors duration-150 ${
-              on ? 'bg-surface text-ink shadow-card' : 'text-muted hover:text-ink'
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] px-3 text-sm font-semibold transition-colors duration-150 ${
+              on ? 'bg-ink text-white' : 'text-ink-2 hover:bg-mustard hover:text-ink'
             }`}
           >
             {o.label}

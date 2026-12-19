@@ -119,7 +119,7 @@ export function WinterStrip({
         : null
   const caption = current
     ? describeCell(current, word, dayWithYear)
-    : 'Point at a square, or tab to the grid and use the arrow keys, to read that evening here. Tap or press Enter to open its card.'
+    : 'Point at a square, or tab to the grid and use the arrow keys, to read that evening here. Click or tap it, or press Enter, to open its card.'
   const cold = `station at ${thresholdC}\u00a0°C or below`
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {

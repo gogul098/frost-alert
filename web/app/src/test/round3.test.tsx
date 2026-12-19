@@ -61,7 +61,7 @@ describe('the no-sign-up link (#/go)', () => {
         <MemoryRouter initialEntries={['/go?town=amritsar&crop=potato&sown=2025-11-01&low=0&lat=31.63&lon=74.87&v=vol-7']}>
           <Routes>
             <Route path="/go" element={<GoPage />} />
-            <Route path="/" element={<p>TONIGHT</p>} />
+            <Route path="/tonight" element={<p>TONIGHT</p>} />
           </Routes>
         </MemoryRouter>
       </ConfigProvider>,

@@ -106,12 +106,14 @@ export default function App() {
               element={
                 <Layout>
                   <Routes>
-                    <Route path="/" element={<TonightPage />} />
+                    {/* Home is the default address; tonight's card has its own. */}
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/tonight" element={<TonightPage />} />
                     <Route path="/night/:date" element={<NightPage />} />
                     <Route path="/score" element={<ScorePage />} />
                     <Route path="/setup" element={<SetupPage />} />
                     <Route path="/about" element={<AboutPage />} />
-                    <Route path="/home" element={<HomePage />} />
+                    <Route path="/home" element={<Navigate to="/" replace />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </Layout>

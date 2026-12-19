@@ -118,7 +118,7 @@ function WallSection({
       ) : null}
       <div>
         <p className="mb-3 min-h-9 text-sm text-ink-2" aria-live="polite">
-          {hover ? stripSummary(hover) : 'Every row is one town through one winter, one bar per evening. Tap a row to open it.'}
+          {hover ? stripSummary(hover) : `Every row is one town through one winter, one bar per evening. ${wide ? 'Click' : 'Tap'} a row to open it.`}
         </p>
         <div ref={ref}>
           <WallSvg

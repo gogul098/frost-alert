@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { Link, MemoryRouter } from 'react-router-dom'
 import { clearCache, getConfig } from '../api'
 import { Layout } from '../components/Layout'
 import { BAND, obsC } from '../lib/bands'
@@ -41,7 +41,7 @@ describe('the home page', () => {
     render(page(await getConfig()))
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/frost risk before dark/)
     expect(screen.getAllByRole('listitem')).toHaveLength(7)
-    expect(screen.getByRole('link', { name: /Open tonight/ }).getAttribute('href')).toBe('/')
+    expect(screen.getByRole('link', { name: /Open tonight/ }).getAttribute('href')).toBe('/tonight')
     expect(screen.queryByTestId('home-apk')).toBeNull()
     expect(screen.queryByTestId('home-install')).toBeNull()
   })
@@ -99,37 +99,65 @@ describe('screen changes', () => {
       <MemoryRouter initialEntries={[path]}>
         <Layout>
           <p>page</p>
+          <Link to="/score">go on</Link>
         </Layout>
       </MemoryRouter>
     </ConfigProvider>
   )
 
-  it('on a laptop a full-width page fades in under a line; the phone’s covering panel is not used', async () => {
+  it('Home is the default address, the first tab and where the logo leads', async () => {
     screenIs(true)
-    render(shell(await getConfig(), '/home'))
-    expect(screen.getByTestId('page-sweep')).toBeTruthy()
+    render(shell(await getConfig(), '/'))
+    // The laptop's top bar: Home first, then the phone's other tabs, then the page that explains the build.
+    const bar = screen.getAllByRole('navigation', { name: 'Main' })[0]
+    expect([...bar.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Home', '/'],
+      ['Tonight', '/tonight'],
+      ['Past days', '/score'],
+      ['How it works', '/about'],
+    ])
+    expect(bar.querySelector('[aria-current="page"]')!.textContent).toBe('Home')
+    expect(screen.getByRole('link', { name: /Frost Alert, home/ }).getAttribute('href')).toBe('/')
+  })
+
+  it('on a laptop a change of page plays a full-width panel with the page’s name, then removes it; the phone’s panel is not used', async () => {
+    screenIs(true)
+    render(shell(await getConfig(), '/'))
     expect(screen.getByText('page').parentElement!.className).toBe('page-in')
     expect(screen.queryByTestId('farm-transition')).toBeNull()
-    expect(screen.getByRole('link', { name: 'What it does' }).getAttribute('href')).toBe('/home')
-    // The laptop's top bar: the phone's two tabs, then the two pages that explain.
-    const bar = screen.getAllByRole('navigation', { name: 'Main' })[0]
-    expect([...bar.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Tonight', 'Past days', 'How it works', 'What it does'])
+    expect(screen.queryByTestId('page-curtain')).toBeNull() // not on the first load
+    fireEvent.click(screen.getByRole('link', { name: 'go on' }))
+    const curtain = screen.getByTestId('page-curtain')
+    expect(curtain.textContent).toBe('Past days')
+    expect(curtain.getAttribute('aria-hidden')).toBe('true')
+    fireEvent.animationEnd(curtain)
+    fireEvent(curtain, new Event('webkitAnimationEnd', { bubbles: true })) // the name React listens for in jsdom
+    expect(screen.queryByTestId('page-curtain')).toBeNull() // gone once it has played
   })
 
-  it('on a phone the farming panel plays as before', async () => {
+  it('on a phone the farming panel plays as before, and the bottom tabs start with Home', async () => {
     screenIs(false)
-    render(shell(await getConfig(), '/home'))
+    render(shell(await getConfig(), '/'))
     expect(screen.getByTestId('farm-transition')).toBeTruthy()
-    expect(screen.queryByTestId('page-sweep')).toBeNull()
-    // The phone's bottom tabs are two: tonight and the past days. "How it works" is for the laptop.
+    expect(screen.queryByTestId('page-curtain')).toBeNull()
+    // "How it works" is for the laptop.
     const tabs = screen.getAllByRole('navigation', { name: 'Main' }).at(-1)!
-    expect([...tabs.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Tonight', 'Past days'])
+    expect([...tabs.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Home', 'Tonight', 'Past days'])
   })
 
-  it('a film capture view (?view=) stays phone-shaped on a laptop and keeps the panel', async () => {
+  it('a link inside the app never makes a laptop page phone-shaped: only a capture asked for by name does', async () => {
     screenIs(true)
-    render(shell(await getConfig(), '/night/2026-01-10?view=morning'))
+    const cfg = await getConfig()
+    // "Replay a real cold night" opens the morning first (?view=morning). On a laptop that is still a laptop page.
+    const first = render(shell(cfg, '/night/2026-01-10?view=morning'))
+    expect(screen.queryByTestId('farm-transition')).toBeNull()
+    expect(screen.getByText('page').parentElement!.className).toBe('page-in')
+    const bar = screen.getAllByRole('navigation', { name: 'Main' })[0]
+    expect([...bar.querySelectorAll('a')].find((a) => a.textContent === 'Past days')!.className).toContain('bg-mustard') // an evening belongs to Past days
+    first.unmount()
+    // The film's capture address keeps the phone shape and the phone's panel.
+    render(shell(cfg, '/night/2026-01-10?view=evening&frame=phone'))
     expect(screen.getByTestId('farm-transition')).toBeTruthy()
-    expect(screen.queryByTestId('page-sweep')).toBeNull()
+    expect(screen.getByText('page').parentElement!.className).not.toContain('page-in')
   })
 })

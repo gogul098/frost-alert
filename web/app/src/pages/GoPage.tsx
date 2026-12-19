@@ -42,7 +42,7 @@ export function GoPage() {
     const v = params.get('v')
     if (v) setVolunteerCode(v)
     if (getFarmerId()) {
-      nav('/', { replace: true })
+      nav('/tonight', { replace: true })
       return
     }
     const req = goRequest(params)
@@ -55,7 +55,7 @@ export function GoPage() {
     signup(req)
       .then((f) => {
         setFarmerId(f.farmerId, { crop: f.crop, village: f.village })
-        nav('/', { replace: true })
+        nav('/tonight', { replace: true })
       })
       .catch(() => setError('We could not set up this phone just now.'))
   }, [params, nav, attempt])

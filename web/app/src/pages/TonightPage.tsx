@@ -302,11 +302,11 @@ export function TonightPage() {
   const call = (
     <>
       {!own ? (
-        <div className="flex items-center gap-3 rounded-btn bg-accent-tint px-4 py-3">
+        <div className="flex items-center gap-3 rounded-btn border-[3px] border-ink bg-accent-tint px-4 py-3">
           <p className="flex-1 text-sm text-ink-2">
             This is the <b className="text-ink">demo farmer’s</b> card. No sign-up needed.
           </p>
-          <Link to="/setup" className="inline-flex min-h-12 shrink-0 items-center rounded-btn bg-accent px-4 text-sm font-semibold text-white">
+          <Link to="/setup" className="btn min-h-11 shrink-0 bg-surface px-4 text-sm text-ink">
             Set up my field
           </Link>
         </div>
@@ -325,15 +325,11 @@ export function TonightPage() {
       <GetApp />
     </>
   )
-  // On a phone the page that says what the app is hangs off the end; a laptop has it in the top bar.
   const phone = (
     <div className="space-y-5">
       {heading}
       {call}
       {more}
-      <Link to="/home" className="link block text-base">
-        What this app does
-      </Link>
     </div>
   )
   if (!wide) return phone

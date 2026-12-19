@@ -65,7 +65,7 @@ const metal = 'linear-gradient(180deg, #6a7380 0%, #2e343d 50%, #6a7380 100%)'
  * The phone. Height: min(820 px, viewport height − header − margin − caption − `offset`); width from a 9:19.5 screen,
  * never narrower than 320 px of screen. Sticky under the page header.
  */
-export function PhoneFrame({ children, label, activeTo = '/', offset = 0 }: { children: ReactNode; label?: string; activeTo?: string; offset?: number }) {
+export function PhoneFrame({ children, label, activeTo = '/tonight', offset = 0 }: { children: ReactNode; label?: string; activeTo?: string; offset?: number }) {
   return (
     <div className="sticky top-[88px] flex flex-col items-center">
       <div className="relative" style={{ height: `min(820px, calc(100dvh - ${152 + offset}px))`, aspectRatio: '378 / 798', minWidth: 338 }}>

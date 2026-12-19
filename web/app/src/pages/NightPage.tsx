@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError, getRun, getSeason, getSeasonCard, getTonight, isMock, postFrostReport, startReplay } from '../api'
 import { HeroMorning } from '../components/HeroMorning'
-import { PhoneFrame } from '../components/PhoneFrame'
 import { BandIcon, ChevronLeft, ChevronRight, CropIcon, FrostMark, PlayIcon } from '../components/Icons'
 import { RunProgress, useRunPoll } from '../components/RunProgress'
 import { ReplayTag, TonightView } from '../components/TonightCard'
 import { CardSkeleton, RetryLine, Segmented, Tag } from '../components/ui'
 import { BAND, CROP_LABEL, degC, isFallback, obsC, townLabel } from '../lib/bands'
 import { useConfig } from '../lib/config'
+import { LangScope } from '../lib/lang'
 import { useWide } from '../lib/useWide'
 import { getVolunteerCode } from '../lib/storage'
 import { fmtDate, fmtTimeIst } from '../lib/dates'
@@ -87,7 +87,9 @@ export function NightPage() {
   const winter = params.get('winter') || cfg.season.winter
   const crop = (params.get('crop') === 'mustard' ? 'mustard' : 'potato') as Crop
   const view = params.get('view')
-  const wide = useWide()
+  // Only a film capture asked for by name keeps the phone shape on a laptop (see Layout).
+  const capture = params.get('frame') === 'phone'
+  const laptop = useWide() && !capture
   const morningFirst = view === 'morning'
   // Evening view (film shot 2): only the card as the farmer saw it that evening, no morning answer, no run button.
   const evening = view === 'evening'
@@ -198,7 +200,7 @@ export function NightPage() {
   const shown: Tonight | null = runCard ?? card.data?.card ?? null
   const place = s?.name ?? townLabel(town)
   const go = (d: string) =>
-    nav(`/night/${d}?${new URLSearchParams({ town, winter, ...(demoTown ? { crop } : {}), ...(view ? { view } : {}) }).toString()}`)
+    nav(`/night/${d}?${new URLSearchParams({ town, winter, ...(demoTown ? { crop } : {}), ...(view ? { view } : {}), ...(capture ? { frame: 'phone' } : {}) }).toString()}`)
 
   // The morning view (U2): the card file's own truth and chance, else the strip row's. Nothing typed in.
   const morning =
@@ -286,7 +288,7 @@ export function NightPage() {
               {row.chancePct}%, {BAND[row.band].word.toLowerCase()}.
             </p>
           ) : null}
-          {row && s && !evening && !(wide && !view) ? (
+          {row && s && !evening && !laptop ? (
             <section className="card p-5">
               <p className="eyebrow text-muted">In the winter test</p>
               <div className="mt-2">
@@ -358,15 +360,16 @@ export function NightPage() {
         </section>
       ) : null
 
-  // Laptop (no capture mode): the morning truth and the evening-before line on the left, the farmer's phone on the right.
-  if (wide && !view) {
+  // Laptop: the page uses the width. The morning's reading and the test result on the left, the card the farmer
+  // got that evening on the right, drawn as a card (no phone picture).
+  if (laptop) {
     return (
-      <div className="grid grid-cols-[minmax(0,1fr)_400px] items-start gap-12">
+      <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-start gap-10 xl:gap-12">
         <div className="min-w-0 space-y-5">
           {navRow}
           {titleBlock}
-          {morning ? <HeroMorning date={date} place={place} thresholdC={s?.thresholdC ?? null} {...morning} /> : null}
-          {shown?.alert && row && s ? (
+          {morning && !evening ? <HeroMorning date={date} place={place} thresholdC={s?.thresholdC ?? null} {...morning} /> : null}
+          {shown?.alert && row && s && !evening ? (
             <section className="card p-5">
               <p className="eyebrow text-muted">In the winter test</p>
               <div className="mt-2">
@@ -376,11 +379,13 @@ export function NightPage() {
           ) : null}
           {runSection}
         </div>
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-4">
+          <h2 className="eyebrow text-muted">What the farmer got that evening</h2>
           {cropSwitch}
-          <PhoneFrame label="What the farmer saw that evening" activeTo="/" offset={68}>
+          {/* As on the laptop's Tonight page: the card opens in English here, and keeps its own switch. */}
+          <LangScope storageKey="frostAlert.lang.laptop" first="en">
             <div className="space-y-5">{cardArea}</div>
-          </PhoneFrame>
+          </LangScope>
         </div>
       </div>
     )

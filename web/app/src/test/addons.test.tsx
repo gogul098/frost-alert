@@ -236,9 +236,9 @@ describe('the Android app link and the screen transitions', () => {
 
   it('each screen has its own farming transition, hidden from screen readers and never in the way of a tap', async () => {
     const { FarmTransition, kindFor } = await import('../components/FarmTransition')
-    expect([kindFor('/'), kindFor('/setup'), kindFor('/score'), kindFor('/night/2026-01-10'), kindFor('/about')]).toEqual(['sickle', 'plough', 'sheaf', 'sheaf', 'sprout'])
+    expect([kindFor('/tonight'), kindFor('/setup'), kindFor('/score'), kindFor('/night/2026-01-10'), kindFor('/about')]).toEqual(['sickle', 'plough', 'sheaf', 'sheaf', 'sprout'])
     render(
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={['/tonight']}>
         <FarmTransition />
       </MemoryRouter>,
     )

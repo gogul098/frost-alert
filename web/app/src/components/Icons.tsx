@@ -169,6 +169,14 @@ export const FlowIcon = (p: P) => (
   </Svg>
 )
 
+export const HomeIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 11.2 12 4.5l8 6.7" />
+    <path d="M6.2 9.8V19.5h11.6V9.8" />
+    <path d="M10 19.5v-5h4v5" />
+  </Svg>
+)
+
 export const InfoIcon = (p: P) => (
   <Svg {...p}>
     <circle cx="12" cy="12" r="8.5" />

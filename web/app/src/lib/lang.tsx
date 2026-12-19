@@ -66,7 +66,7 @@ export function LangSwitch() {
   const { key } = useContext(ScopeContext)
   return (
     <div className="flex justify-end">
-      <div role="group" aria-label={S.langSwitch[lang]} className="inline-flex rounded-full bg-surface p-1 ring-1 ring-line">
+      <div role="group" aria-label={S.langSwitch[lang]} className="inline-flex gap-1 rounded-btn border-[3px] border-ink bg-surface p-1">
         {(['hi', 'en'] as Lang[]).map((l) => (
           <button
             key={l}
@@ -74,8 +74,8 @@ export function LangSwitch() {
             lang={l}
             aria-pressed={lang === l}
             onClick={() => setLang(l, key)}
-            className={`min-h-11 min-w-[84px] rounded-full px-4 text-sm font-semibold transition-colors ${
-              lang === l ? 'bg-ink text-white' : 'text-ink-2 hover:text-ink'
+            className={`min-h-11 min-w-[84px] rounded-[9px] px-4 text-sm font-semibold transition-colors ${
+              lang === l ? 'bg-ink text-white' : 'text-ink-2 hover:bg-mustard hover:text-ink'
             }`}
           >
             {l === 'hi' ? S.langHi.hi : S.langEn.en}

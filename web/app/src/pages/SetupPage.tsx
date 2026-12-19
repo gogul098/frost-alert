@@ -88,7 +88,7 @@ export function SetupPage() {
         language: 'hi',
       })
       setFarmerId(f.farmerId, { crop: f.crop, village: f.village })
-      nav('/', { replace: true })
+      nav('/tonight', { replace: true })
     } catch (err) {
       setError(
         err instanceof ApiError && err.isRateLimited
@@ -122,7 +122,7 @@ export function SetupPage() {
             className="inline-flex min-h-12 shrink-0 items-center rounded-btn px-3 font-semibold text-accent hover:bg-surface"
             onClick={() => {
               clearFarmer()
-              nav('/', { replace: true })
+              nav('/tonight', { replace: true })
             }}
           >
             Use the demo farmer

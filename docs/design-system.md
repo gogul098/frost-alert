@@ -197,20 +197,30 @@ less motion.
 
 ### Screen changes on a laptop (19 Dec, late)
 
-The farming panel covers a phone's whole screen, so it is kept for the phone column (phones, and the film's
-`?view=` capture pages on any screen). A full-width laptop page (every page: Tonight, Past days, How it works,
-What it does, a night, set-up) changes with a 280 ms fade and 10 px rise of the page, and a mustard line drawn under the top bar (`.page-in`,
-`.page-sweep` in `index.css`, chosen in `Layout.tsx`). The loading screen fills a laptop's width.
+The farming panel covers a phone's whole screen, so it is kept for the phone column (phones, and a film capture
+asked for with `frame=phone`). On a laptop a change of section plays `PageCurtain` (`Layout.tsx`, `.page-curtain`
+in `index.css`): a full-width panel in the section's colour (mustard for Home and Tonight, frost blue for Past
+days, leaf green for How it works and set-up) covers the page under the top bar with the section's icon and name,
+then slides away to the right in 720 ms while the page fades up (`.page-in`). It does not play on the first load,
+never takes a click, and "reduce motion" cuts it to nothing. The loading screen fills a laptop's width.
 
-The home page (`HomePage.tsx`, `#/home`, "What it does" in the laptop's top bar) is one column on a phone and a
+The home page (`HomePage.tsx`, the default address `#/`, "Home" in the tabs) is one column on a phone and a
 two-column hero with four- and three-card rows on a laptop. Its cards are white with a numbered chip (mustard for
 "At dusk", frost blue for "Next morning"); the only filled blocks are the hero, the evening's call in its band
 colour and the station's reading on ink. Its numbers come from the season file, never typed in.
 
 ### Pages on a laptop, and the tabs (20 Dec)
 
-- **Names.** The score page's tab is "Past days" (it was "Winter test"). A phone has two bottom tabs, Tonight and
-  Past days; the laptop's top bar adds How it works and What it does.
+- **Names and addresses.** Home is the default address (`#/`), the first tab on every screen and where the logo
+  leads; `#/home` redirects to it. Tonight's card is `#/tonight`. The score page's tab is "Past days" (it was
+  "Winter test"). A phone has three bottom tabs: Home, Tonight, Past days; the laptop's top bar adds How it works.
+- **No phone shape on a laptop unless asked.** A laptop page is phone-shaped only with `frame=phone` in the address
+  (film captures). `view=morning` and `view=evening` only choose what an evening page shows. On a laptop the
+  evening page is two columns: the station's reading, the test result and "Run this evening" on the left, the
+  farmer's card on the right as a card (English first, its own switch). The only phone picture on a laptop is the
+  one the "Phone view" button on Tonight asks for.
+- **Controls.** Segmented switches and the language switch have the ink outline, with the chosen side on ink; the
+  demo-farmer banner has the outline and a standard button.
 - **Tonight on a laptop** is the farmer's card as the page itself (card on the left; "Still running", the replay
   and Past days tiles on the right). The record's counts are not repeated here: they live on Past days. A mustard
   "Phone view" button at the top right puts the framed phone beside the page in a third of the width

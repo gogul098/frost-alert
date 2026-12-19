@@ -267,9 +267,15 @@
 /* Laptop: a full-width page changes with a short fade and a mustard line drawn under the top bar. The page ends
    with no transform, so nothing inside it is re-anchored; with reduced motion (rule above) both are instant. */
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes page-sweep { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-.page-in { animation: page-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-.page-sweep { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--color-mustard); opacity: 0; transform-origin: 0 50%; pointer-events: none; animation: page-sweep 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.page-in { animation: page-in 420ms 260ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+/* The laptop's screen change: a panel in the section's colour covers the page under the top bar (z-index below the
+   header's 30), holds for a moment with the section's name, then slides away to the right. */
+@keyframes curtain-off { 0%, 22% { transform: translateX(0); } 100% { transform: translateX(102%); } }
+@keyframes curtain-name { 0% { opacity: 0; transform: translateY(14px); } 30%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(60px); } }
+.page-curtain { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; pointer-events: none; border-left: 3px solid var(--color-ink); background: var(--color-mustard); transform: translateX(102%); animation: curtain-off 720ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.page-curtain[data-tone="ice"] { background: var(--color-ice); }
+.page-curtain[data-tone="leaf"] { background: var(--color-leaf); }
+.page-curtain-name { display: inline-flex; align-items: center; gap: 16px; font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); animation: curtain-name 720ms ease-out both; }
 
 /* Farming transitions between screens (docs/design/app): a panel covers the screen and is carried off.
    Each panel's resting place is off-screen, so with reduced motion (rule above) nothing is ever left covering. */

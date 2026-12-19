@@ -8,7 +8,7 @@ import { useLocation } from 'react-router-dom'
 type Kind = 'sickle' | 'plough' | 'sheaf' | 'sprout'
 
 export function kindFor(pathname: string): Kind {
-  if (pathname === '/') return 'sickle'
+  if (pathname.startsWith('/tonight')) return 'sickle'
   if (pathname.startsWith('/setup')) return 'plough'
   if (pathname.startsWith('/score') || pathname.startsWith('/night') || pathname.startsWith('/wall')) return 'sheaf'
   return 'sprout'
