@@ -4,6 +4,7 @@ import { isMock } from '../api'
 import { CROP_LABEL } from '../lib/bands'
 import { useConfig } from '../lib/config'
 import { getFarmerSummary } from '../lib/storage'
+import { FarmTransition } from './FarmTransition'
 import { BrandMark, FlowIcon, GridIcon, MoonIcon, UserIcon } from './Icons'
 
 const TABS = [
@@ -54,7 +55,7 @@ export function TabList({ activeTo }: { activeTo?: string }) {
             end={end}
             className={({ isActive }) =>
               `flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors ${
-                (activeTo ? activeTo === to : isActive || (to === '/score' && loc.pathname.startsWith('/night'))) ? 'text-accent' : 'text-muted hover:text-ink'
+                (activeTo ? activeTo === to : isActive || (to === '/score' && loc.pathname.startsWith('/night'))) ? 'bg-ice text-ink' : 'text-muted hover:text-ink'
               }`
             }
           >
@@ -79,7 +80,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-btn focus:bg-surface focus:p-3">
           Skip to content
         </a>
-        <header className="sticky top-0 z-30 border-b border-line/70 bg-page/90 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b-[3px] border-ink bg-page">
           <div className={`flex items-center gap-3 px-5 py-3 ${desk ? 'lg:mx-auto lg:w-full lg:max-w-[1240px] lg:px-8' : ''}`}>
             <BrandLink />
             {desk ? (
@@ -116,11 +117,12 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <nav
           aria-label="Main"
-          className={`fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[420px] border-t border-line bg-surface/95 backdrop-blur-md ${desk ? 'lg:hidden' : ''}`}
+          className={`fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[420px] border-t-[3px] border-ink bg-surface ${desk ? 'lg:hidden' : ''}`}
           style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         >
           <TabList />
         </nav>
+        <FarmTransition />
       </div>
     </div>
   )

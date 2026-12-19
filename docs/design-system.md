@@ -147,3 +147,13 @@ winter table, the town table, the amber-line table), unseen town, or unseen wint
 
 **Pull-back for recording.** 1920×1080, no scrollbars, about 11 s: 1 s still card, the card shrinks into its bar, one zoom
 out, the worst winter held 2 s at the end. `?speed=0.5` plays it at half speed.
+
+## Update, 19 Dec 2026: the app look
+
+Everything above describes the first look and is kept as written. The tokens in `web/app/src/index.css` now follow
+[design/app](design/app): ink `#111111` for text and for every border, page `#F2F4EC`, accent `#14633F` (white text
+on it passes 4.5:1), mustard `#FFC93C`, leaf `#2FA36B`, frost blue `#8ED1FF`, coral `#FF7A66`. Cards and buttons carry
+a 3 px ink outline and a hard offset shadow instead of a soft one. Headings and buttons use Space Grotesk, text Inter.
+The band colours (green, amber, red) and the winter-strip marks are unchanged, so nothing on the wall or the score
+page changes meaning. Screen changes play a farming transition (`FarmTransition.tsx`), removed for people who ask for
+less motion.
