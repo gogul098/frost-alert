@@ -89,8 +89,9 @@ function Glyph({ kind }: { kind: Kind }) {
   }
 }
 
-// Only what the frost-alert stack really deploys (template.yaml): 4 schedules, 1 state machine, 3 functions, 1 HTTP API,
-// DynamoDB tables, 1 bucket, Polly, Amplify Hosting and 1 alarm. Nothing behind a switched-off flag is drawn.
+// Only what the frost-alert stack runs (template.yaml): 4 schedules, 1 state machine, 3 functions, 1 HTTP API,
+// DynamoDB tables, 1 bucket, Polly, Amplify Hosting and 1 alarm. Nothing behind a switched-off flag is drawn; the
+// monthly field retrain (1 schedule, 1 function, 1 alarm) is deployed but off, and the line under the diagram says so.
 const EVENING: Node[] = [
   { id: 'sched', service: 'Amazon EventBridge Scheduler', name: 'frost-nightly-1630-ist', job: 'Starts the run at 4:30 PM India time', kind: 'clock' },
   { id: 'sfn', service: 'AWS Step Functions', name: 'frost-nightly', job: 'LoadAreas, CloseLastNight, then each area three at a time, MarkRunDone', kind: 'flow' },
@@ -285,8 +286,8 @@ export function ArchitectureDiagram({ wide = false }: { wide?: boolean }) {
         </span>
       </div>
       <p className="mt-4 text-xs text-muted">
-        Deployed: 4 schedules · 1 state machine · 3 Lambda functions · 1 HTTP API · DynamoDB tables · 1 S3 bucket · Amazon Polly · AWS Amplify
-        Hosting · 1 CloudWatch alarm.
+        Running: 4 schedules · 1 state machine · 3 Lambda functions · 1 HTTP API · DynamoDB tables · 1 S3 bucket · Amazon Polly · AWS Amplify
+        Hosting · 1 CloudWatch alarm. Also deployed, switched off and not drawn: the monthly field retrain (1 schedule, 1 Lambda function, 1 alarm).
       </p>
     </div>
   )

@@ -98,7 +98,7 @@ flowchart LR
 
 | AWS service | Its job | Where |
 | --- | --- | --- |
-| CloudFormation (AWS SAM) | The whole app is one stack, `frost-alert`, of 32 resources <!-- P1 --> | [template.yaml](template.yaml) |
+| CloudFormation (AWS SAM) | The whole app is one stack, `frost-alert`, of 37 resources <!-- P1 --> | [template.yaml](template.yaml) |
 | EventBridge Scheduler | Four schedules on India time: the 16:30 run, 07:30 close of last night, 09:30 and 11:00 station reading | [template.yaml](template.yaml) |
 | Step Functions | `frost-nightly`: plan, close last night, then score, pick the action and voice each area | [statemachine/nightly.asl.json](statemachine/nightly.asl.json) |
 | Lambda | `frost-forecast-steps` scores each area and reads the station in the morning; `frost-advisory-steps` picks the action and makes the voice note; `frost-api` serves the public API | [forecast/steps.py](services/forecast/forecast/steps.py), [advisory/steps.py](services/advisory/advisory/steps.py), [frostapi/handler.py](web/api/frostapi/handler.py) |
@@ -230,7 +230,6 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 - [ ] TODO(team): the date and time we asked the organisers, and their answer.
 - [ ] TODO(team): any other AI tool used, or delete that sentence.
 - [ ] TODO(team): the running-cost line, from `scripts/cost.sh` (add a row to `docs/claims.md` first).
-- [ ] After the next deploy, count the stack's resources again: "32 resources" was measured before the field-frost Lambda and its schedule were added.
 - [ ] If a native speaker has read the Hindi lines, update the last Limits bullet.
 - [ ] If the model was re-fitted, re-run `report.py` and check every number here against `docs/claims.md`.
 - [ ] Repo public; images and links checked in a signed-out browser.
