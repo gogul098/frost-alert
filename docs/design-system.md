@@ -230,3 +230,11 @@ colour and the station's reading on ink. Its numbers come from the season file, 
   forecast, not at a fixed clock time); the live schedule is 4:30 PM India time. No page says "6 PM" any more.
 - **All winters tab.** The four outcome counts appear once, in the 2 x 2; a single line under it gives the
   evenings and cold nights. The five tiles stay on the full-screen wall (`#/wall`).
+- **Folder tabs on Past days.** The four tabs are spread evenly across the width, each a numbered trapezoid
+  (`.folder-tab` in `index.css`: a tilted outline behind the label). The chosen tab is white and covers the
+  panel's top line, so one white panel (`.folder-panel`) opens out of it and holds the whole tab; the others are
+  grey-green and turn mustard under the pointer. Cards inside the panel are flat (no offset shadow). Each tab
+  ends with "Part n of 4" and a mustard "Next" button, so a visitor is led through all four. On a phone the
+  panel runs edge to edge and the labels sit under their numbers.
+- **The wall on the first tab** reads top to bottom: heading and the two totals, the two buttons, the key, the
+  chart, then which test it is.

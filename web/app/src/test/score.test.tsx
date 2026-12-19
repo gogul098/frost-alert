@@ -59,9 +59,12 @@ describe('score page cards read their figures from the files', () => {
           </MemoryRouter>
         </ConfigProvider>,
       )
-    const selected = () => screen.getByRole('tab', { selected: true }).textContent
+    // A tab reads as its number and its label; the number is decoration, so compare the label.
+    const label = (t: HTMLElement) => t.textContent!.replace(/^\d/, '')
+    const selected = () => label(screen.getByRole('tab', { selected: true }))
     const first = open('/score')
-    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['All winters', 'One winter', 'This winter', 'How accurate'])
+    expect(screen.getAllByRole('tab').map(label)).toEqual(['All winters', 'One winter', 'This winter', 'How accurate'])
+    expect(screen.getAllByRole('tab').map((t) => t.textContent![0])).toEqual(['1', '2', '3', '4'])
     expect(selected()).toBe('All winters')
     await screen.findByRole('button', { name: 'Show the worst winter' })
     // Sections of the other tabs are not on the page.
@@ -73,6 +76,13 @@ describe('score page cards read their figures from the files', () => {
     expect(screen.queryByRole('button', { name: 'Show the worst winter' })).toBeNull()
     fireEvent.click(screen.getByRole('tab', { name: 'How accurate' }))
     expect(screen.getByText('How the score is made')).toBeTruthy()
+    // Each tab ends with the way on to the next, and the last leads back to the first.
+    expect(screen.getByTestId('next-tab').textContent).toBe('Back to the start: All winters')
+    fireEvent.click(screen.getByTestId('next-tab'))
+    expect(selected()).toBe('All winters')
+    expect(screen.getByTestId('next-tab').textContent).toBe('Next: One winter')
+    fireEvent.click(screen.getByTestId('next-tab'))
+    expect(selected()).toBe('One winter')
     first.unmount()
     // A link written for the long page still opens the part it named.
     const byLink: [string, string][] = [
