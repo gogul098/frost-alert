@@ -12,6 +12,7 @@ AWS scripts read the stack's outputs through `source scripts/env.sh`; Region `ap
 | `env.sh` | `source` it: stack outputs (`API_URL`, `WEB_URL`, `BUCKET`, `STATE_MACHINE_ARN`, `AMPLIFY_APP_ID`), Lambda settings, `PYTHONPATH` |
 | `seed.sh [N]` | Demo farmers into the deployed tables (`python -m farmers.seed --per-cell N`), safe to repeat |
 | `export_static.py [--local] [--no-cards]` | Writes `web/app/public/data/` (config, accuracy, season_index, all 80 strips, wall.json checked against the index, december.json when the retro file exists, the demo farmers' cards for the hero winter) and `public/audio/` clips, by running the packages' code |
+| `fetch_apk.sh [RUN_ID]` | Downloads the Android APK from the `apk` workflow (latest successful run on main) into `web/app/public/frost-alert.apk` (not in git). `deploy_web.sh` shows "Get the Android app" on the site only when that file is there |
 | `deploy_web.sh` | Builds `web/app` and publishes it to Amplify as a manual zip deployment; refuses a local export; prints the live link |
 | `run_local.sh` | Static export, `frostapi.local` on :8100 and the Vite dev server on :5173; no AWS |
 | `e2e.sh local\|aws [--upto N]` | The 11 checks of BUILD_PLAN 5.3; stops at the first failure. Run after every merge. Signs up an `f_e2e_` farmer (never counted or listed publicly) and on AWS deletes its farmer, reports and alerts when it ends, pass or fail |

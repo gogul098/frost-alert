@@ -13,7 +13,7 @@ export function GetApp() {
       </span>
       <span>
         <span className="block text-lg font-bold">Get the Android app</span>
-        <span className="block text-sm text-ink-2">The same card, on your home screen, with the dusk alert.</span>
+        <span className="block text-sm text-ink-2">The same card, on your home screen.</span>
       </span>
     </a>
   )

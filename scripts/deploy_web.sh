@@ -14,6 +14,8 @@ exported_api="$("$FROST_PY" -c 'import json, sys; print(json.load(open(sys.argv[
   echo "deploy_web: public/data was exported for $exported_api, not $API_URL; run scripts/export_static.py" >&2
   exit 1
 }
+# The Android app: when scripts/fetch_apk.sh has put the APK in public/ (it is not in git), the site offers it.
+if [[ -z "${VITE_APK_URL:-}" && -f "$APP/public/frost-alert.apk" ]]; then export VITE_APK_URL="./frost-alert.apk"; fi
 (cd "$APP" && npm ci --no-audit --no-fund && npm run build)
 mkdir -p "$(dirname "$ZIP")"
 rm -f "$ZIP"

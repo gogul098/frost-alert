@@ -36,3 +36,6 @@ data/raw/
 
 # scripts/field_retrain.py output
 field_retrain/
+
+# The Android APK the site offers: fetched by scripts/fetch_apk.sh, never committed
+web/app/public/frost-alert.apk

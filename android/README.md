@@ -11,7 +11,10 @@ code here. Because it is the real Chrome, a web push and a later Google sign-in 
 - on a tag like `v0.1.0` also attaches it to a GitHub Release as `frost-alert.apk`. The download link is then
   `https://github.com/<owner>/<repo>/releases/latest/download/frost-alert.apk` (the repository must be public).
 
-To show "Get the Android app" on the website, build the web app with that link: `VITE_APK_URL=<link> npm run build`.
+To show "Get the Android app" on the website, either build the web app with that link
+(`VITE_APK_URL=<link> npm run build`), or serve the file from the website itself, which also works while the
+repository is private: `scripts/fetch_apk.sh` puts the latest APK built on main into `web/app/public/frost-alert.apk`
+(not kept in git) and `scripts/deploy_web.sh` then builds with `VITE_APK_URL=./frost-alert.apk`.
 
 ## One-time set-up by the team (not done yet)
 
