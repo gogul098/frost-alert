@@ -1,13 +1,17 @@
 """Every route answers with its contract sample's shape and the right Cache-Control."""
 
+import re
+
 import pytest
 
 import forecast.api
-from frostkit import contracts, runs
+from frostkit import contracts, ids, runs
 from frostkit.fakes import FAKES
 
 HERO = "2023-01-16"
-FIVE_MINUTES, THIRTY_SECONDS = "public, max-age=300", "public, max-age=30"
+THIRTY_SECONDS = "public, max-age=30"
+PRIVATE_THIRTY_SECONDS = "private, max-age=30"
+PRIVATE_FIVE_MINUTES = "private, max-age=300"  # a reply that holds a farmer's profile never sits in a shared cache
 
 
 def test_ping(api):
@@ -29,11 +33,26 @@ def test_signup_never_lets_the_caller_choose_the_id(api):
     assert api.get("/v1/farmers/f_demo_0001").status == 404
 
 
-def test_signup_keeps_only_an_end_to_end_check_id(api):
-    response = api.post("/v1/signup", {**contracts.load("farmers.create.request"), "farmerId": "f_e2e_0123456789ab"})
-    assert response.status == 201 and response.body["farmerId"] == "f_e2e_0123456789ab"
-    again = api.post("/v1/signup", {**contracts.load("farmers.create.request"), "farmerId": "f_e2e_0123456789ab"})
-    assert again.status == 400
+@pytest.mark.parametrize("asked", ["f_e2e_0123456789ab", "f_e2e_", "f_e2e_x"])
+def test_signup_never_lets_the_caller_choose_an_end_to_end_check_id(api, asked):
+    response = api.post("/v1/signup", {**contracts.load("farmers.create.request"), "farmerId": asked})
+    made = response.body["farmerId"]
+    assert response.status == 201 and made != asked and not ids.is_e2e_farmer(made)
+    assert api.get(f"/v1/farmers/{asked}").status in (400, 404)
+
+
+def test_signup_makes_an_end_to_end_check_id_when_asked(api):
+    body = {**contracts.load("farmers.create.request"), "e2e": True, "farmerId": "f_e2e_0123456789ab"}
+    first, second = api.post("/v1/signup", body), api.post("/v1/signup", body)
+    made = first.body["farmerId"]
+    assert first.status == second.status == 201 and made != "f_e2e_0123456789ab" and made != second.body["farmerId"]
+    assert re.fullmatch(r"f_e2e_[a-z0-9]{12}", made)
+
+
+@pytest.mark.parametrize("flag", ["true", 1, "yes"])
+def test_signup_takes_only_a_json_true_as_the_end_to_end_flag(api, flag):
+    response = api.post("/v1/signup", {**contracts.load("farmers.create.request"), "e2e": flag})
+    assert response.status == 201 and not ids.is_e2e_farmer(response.body["farmerId"])
 
 
 def test_signup_problems_are_a_400(api):
@@ -46,7 +65,7 @@ def test_get_farmer(api, farmer, shape):
     response = api.get(f"/v1/farmers/{farmer['farmerId']}")
     assert response.status == 200 and response.body["farmerId"] == farmer["farmerId"]
     shape(response.body, contracts.load("farmers.create.response"))
-    assert response.cache == FIVE_MINUTES
+    assert response.cache == PRIVATE_FIVE_MINUTES
 
 
 @pytest.mark.parametrize(("farmer_id", "status"), [("f_nobody_here", 404), ("not-an-id", 400)])
@@ -61,7 +80,7 @@ def test_tonight_archived_card(api, farmer, shape):
     assert response.body["truth"] == forecast.api.truth(farmer["cellId"], HERO), "truth passes through unchanged"
     assert (response.body["status"], response.body["date"], response.body["mode"]) == ("ready", HERO, "replay")
     assert response.body["farmer"]["farmerId"] == farmer["farmerId"]
-    assert response.cache == FIVE_MINUTES
+    assert response.cache == PRIVATE_FIVE_MINUTES
 
 
 def test_tonight_shows_the_stage_of_that_night(api, farmer):
@@ -73,7 +92,7 @@ def test_tonight_shows_the_stage_of_that_night(api, farmer):
 def test_tonight_without_a_date_is_tonight_live(api, farmer):
     response = api.get("/v1/tonight", farmerId=farmer["farmerId"])
     assert (response.body["date"], response.body["mode"], response.body["status"]) == ("2026-12-18", "live", "ready")
-    assert response.cache == THIRTY_SECONDS
+    assert response.cache == PRIVATE_THIRTY_SECONDS
 
 
 @pytest.mark.parametrize(
