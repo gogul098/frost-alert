@@ -10,7 +10,7 @@ Each step adds its progress to the run (`alertsWritten`, `cellsDone`). Never cal
 from __future__ import annotations
 
 from advisory import alerts, decide, store, voice
-from frostkit import deps, log, runs
+from frostkit import deps, log, push, runs
 
 
 def handler(event: dict, context: object = None) -> dict:
@@ -65,6 +65,10 @@ def pick_action(event: dict) -> dict:
     by_band = {"green": 0, "amber": 0, "red": 0}
     for item in items:
         by_band[item["band"]] += 1
+    # The dusk push: live nights only, and only where there is something to do (amber or red).
+    pushed = None
+    if mode == "live" and written:
+        pushed = push.notify((i["farmerId"] for i in items if i["band"] != "green"), date)
 
     clips = {m["audioKey"]: m["hi"] for _, m in groups.values() if m["audioKey"]}
     missing = sorted(k for k in clips if not voice.exists(k))
@@ -79,6 +83,7 @@ def pick_action(event: dict) -> dict:
         groups=len(groups),
         skipped=skipped,
         clipsMissing=len(missing),
+        **({"pushed": pushed} if pushed and any(pushed.values()) else {}),
     )
     return {
         "runId": run_id,

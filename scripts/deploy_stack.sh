@@ -47,6 +47,7 @@ overrides=("GitSha=$sha")
 [[ -z "${FROST_AREA_ADJUST:-}" ]] || overrides+=("AreaAdjust=$FROST_AREA_ADJUST")
 [[ -z "${FROST_FIELD_MODEL:-}" ]] || overrides+=("FieldModel=$FROST_FIELD_MODEL")
 [[ -z "${FROST_FIELD_RETRAIN:-}" ]] || overrides+=("FieldRetrainEnabled=$FROST_FIELD_RETRAIN")
+[[ -z "${FROST_PUSH_ALERTS:-}" ]] || overrides+=("PushAlerts=$FROST_PUSH_ALERTS")
 [[ -z "${FROST_VOLUNTEER_CODES:-}" ]] || overrides+=("VolunteerCodes=$FROST_VOLUNTEER_CODES")
 
 echo "deploy: $STACK ($size-byte template, ${overrides[*]//VolunteerCodes=*/VolunteerCodes=***})"

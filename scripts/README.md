@@ -6,7 +6,7 @@ AWS scripts read the stack's outputs through `source scripts/env.sh`; Region `ap
 | Script | Does |
 | --- | --- |
 | `build.sh` | Assembles the one Lambda bundle in `.build/app/` (packages, `emos.py`, `model_data/`, `contracts/demo.json`). |
-| `deploy_stack.sh` | `build.sh` → `sam build` → `sam package` → `aws cloudformation deploy --role-arn …/frost-cfn-exec` (the only deploy path that works in this account). Refuses 16:15–16:45 IST. Keeps parameter values not passed (`SCHEDULES_ENABLED`, `FROST_AREA_ADJUST`, `FROST_FIELD_MODEL`, `FROST_FIELD_RETRAIN`) |
+| `deploy_stack.sh` | `build.sh` → `sam build` → `sam package` → `aws cloudformation deploy --role-arn …/frost-cfn-exec` (the only deploy path that works in this account). Refuses 16:15–16:45 IST. Keeps parameter values not passed (`SCHEDULES_ENABLED`, `FROST_AREA_ADJUST`, `FROST_FIELD_MODEL`, `FROST_FIELD_RETRAIN`, `FROST_PUSH_ALERTS`) |
 | `deploy_all.sh` | Stack → model files to S3 → `seed.sh` → `export_static.py` → `deploy_web.sh` → `e2e.sh aws` |
 | `schedules.sh on\|off\|status` | Arms or disarms the four IST schedules: 16:30 run, 07:30 close, 09:30 and 11:00 truth (re-deploys the current template with `SchedulesEnabled` only) |
 | `env.sh` | `source` it: stack outputs (`API_URL`, `WEB_URL`, `BUCKET`, `STATE_MACHINE_ARN`, `AMPLIFY_APP_ID`), Lambda settings, `PYTHONPATH` |
@@ -22,4 +22,5 @@ AWS scripts read the stack's outputs through `source scripts/env.sh`; Region `ap
 | `add_report.py` | A volunteer's chat answer typed in by a teammate (`source: relayed`) |
 | `field_model.py status\|run\|promote\|rollback\|off` | The field-frost model's versions in `s3://$BUCKET/field/`: what is in use, run a month by hand (same code as the monthly schedule), put a stored version in use, go back one, or switch it off. Only the pointer changes; stored versions and records stay |
 | `field_retrain.py --from --to --test-month` | A dry look: exports the training rows and the fit/test result to local files. Changes nothing in AWS |
+| `cost.sh [YYYY-MM-DD]` | What the AWS project was billed since a day (default 17 Dec 2026), by service, in total and per day, from Cost Explorer, before credits. The only source for a running-cost figure. Reads billing data only; each run costs $0.01 |
 | `pregenerate_messages.py` | Bedrock wording pass, then re-export (SHOULD 2) |
