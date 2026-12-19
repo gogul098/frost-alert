@@ -116,6 +116,8 @@ flowchart LR
 - **Learning from farmers' morning answers** ([forecast README](services/forecast/README.md#field-frost-model-learning-from-farmers-morning-answers), `FieldRetrainEnabled`, `FieldModel`). A monthly job fits a small model on the answers, tests it on the month just ended, and puts it in use, keeps or retires it by a rule written beforehand. Fed only simulated answers so far: there is no result about real farmers.
 - **After the morning tap**, the card shows how the rest of the area answered.
 
+**Running cost.** TODO(team): what the AWS project was billed from 17 Dec, by service and per day, from `scripts/cost.sh` (AWS Cost Explorer, before credits). Add a row to `docs/claims.md` first.
+
 Everything runs in ap-southeast-2, the Region assigned to our AWS project. The schedules use India time whatever the Region.
 
 ## The code decides, not a language model
@@ -186,6 +188,7 @@ uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python numpy scipy pa
 - **Before the event.** We researched ideas and ran feasibility tests: throwaway scripts on public weather data (Open-Meteo forecasts, Meteostat station readings) that measured how accurate overnight temperature forecasts are in North India and tried a standard statistical correction (EMOS). None of that code is in this repository, and none of it was copied or adapted. Everything here (the model-fitting code, the fitted model, the app and the AWS stack) was written after the event opened; the model was fitted again from public data by the new code. The plan in our first commit records this rule ([docs/PLAN.md](docs/PLAN.md#5-scope-rules)).
 - **Organisers' answer.** TODO(team): the date and time we asked the organisers in writing whether this counts as planning and practice, and their answer in their words (or "no answer by the deadline").
 - **AI tools.** Claude Code, with Claude models, wrote most of the code, tests and documentation, under the team's direction. TODO(team): list any other AI tool actually used, or delete this sentence.
+- **AI tools, 18–19 Dec.** Claude, in the Claude app, reviewed the repository at a team member's direction and wrote the field-frost model, the card with no signal, the dusk push and their tests. Those commits are authored as "Claude" in the history.
 
 ## Tried by real people
 
@@ -224,6 +227,8 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 - [ ] TODO(team): the "Tried by real people" row (add a row to `docs/claims.md` first).
 - [ ] TODO(team): the date and time we asked the organisers, and their answer.
 - [ ] TODO(team): any other AI tool used, or delete that sentence.
+- [ ] TODO(team): the running-cost line, from `scripts/cost.sh` (add a row to `docs/claims.md` first).
+- [ ] After the next deploy, count the stack's resources again: "32 resources" was measured before the field-frost Lambda and its schedule were added.
 - [ ] If a native speaker has read the Hindi lines, update the last Limits bullet.
 - [ ] If the model was re-fitted, re-run `report.py` and check every number here against `docs/claims.md`.
 - [ ] Repo public; images and links checked in a signed-out browser.
