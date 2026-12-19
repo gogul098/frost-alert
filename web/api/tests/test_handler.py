@@ -17,7 +17,7 @@ def test_unknown_routes_are_404(api, method, path):
     assert response.status == 404 and response.body["error"]["code"] == "NOT_FOUND"
 
 
-@pytest.mark.parametrize(("method", "path"), [("GET", "/v1/map"), ("POST", "/v1/push/subscribe"), ("POST", "/v1/ask")])
+@pytest.mark.parametrize(("method", "path"), [("GET", "/v1/map"), ("POST", "/v1/ask")])
 def test_cut_features_have_no_routes(api, method, path):
     assert api.request(method, path, body={"farmerId": "f_abc"}).status == 404
 

@@ -109,6 +109,13 @@ flowchart LR
 | Amplify Hosting | The web app, the static wall and score files, the voice clips | [scripts/deploy_web.sh](scripts/deploy_web.sh) |
 | CloudWatch | An alarm when a nightly run fails; two weeks of logs for each function | [template.yaml](template.yaml) |
 
+**Built, tested, and switched off until proven on real phones and real answers** (each has its own switch in [template.yaml](template.yaml); none changes an evening's call):
+
+- **The card with no signal.** A service worker ([sw.js](web/app/public/sw.js)) keeps the last card, its voice note and the app on the phone. The network is always asked first; the saved copy is only used when it does not answer, and the card then says so.
+- **A push at dusk** ([frostkit/push.py](shared/frostkit/push.py), `PushAlerts`). On an amber or red live night, each farmer who asked gets one push. It carries no content: the phone wakes, fetches its card from our API and shows the chance and the action. Each push is authorised by a token signed in AWS KMS, so the signing key never leaves KMS. Only addresses at the known browser push services are ever stored or called. Not yet tried on a real phone.
+- **Learning from farmers' morning answers** ([forecast README](services/forecast/README.md#field-frost-model-learning-from-farmers-morning-answers), `FieldRetrainEnabled`, `FieldModel`). A monthly job fits a small model on the answers, tests it on the month just ended, and puts it in use, keeps or retires it by a rule written beforehand. Fed only simulated answers so far: there is no result about real farmers.
+- **After the morning tap**, the card shows how the rest of the area answered.
+
 Everything runs in ap-southeast-2, the Region assigned to our AWS project. The schedules use India time whatever the Region.
 
 ## The code decides, not a language model

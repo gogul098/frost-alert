@@ -174,7 +174,7 @@ export function getDecember(): Promise<December> {
 }
 
 // ------------------------------------------------------------------ API
-async function apiBase(): Promise<string> {
+export async function getApiBase(): Promise<string> {
   const fromEnv = import.meta.env.VITE_API_URL as string | undefined
   if (fromEnv) return fromEnv.replace(/\/$/, '')
   const cfg = await getConfig()
@@ -194,7 +194,7 @@ async function api<T>(method: 'GET' | 'POST', path: string, body?: unknown): Pro
     const mock = await import('./mock')
     return (await mock.mockApi(method, path, body)) as T
   }
-  const base = await apiBase()
+  const base = await getApiBase()
   const init: RequestInit = { method, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }
   // A 429 on a read is retried quietly (BUILD_PLAN 0: "the app retries a 429 quietly"). Writes are not.
   for (let attempt = 0; ; attempt++) {
@@ -287,4 +287,23 @@ export function startReplay(date: string): Promise<Run> {
 
 export function getRun(p: { date: string; runId?: string }): Promise<Run> {
   return api<Run>('GET', `/v1/runs${qs({ date: p.date, runId: p.runId })}`)
+}
+
+// ------------------------------------------------------------------ dusk push (off until the server says otherwise)
+export interface PushKey {
+  enabled: boolean
+  publicKey: string | null
+}
+
+export function getPushKey(): Promise<PushKey> {
+  if (isMock()) return Promise.resolve({ enabled: false, publicKey: null })
+  return once('push-key', () => api<PushKey>('GET', '/v1/push/key'))
+}
+
+export function pushSubscribe(body: { farmerId: string; subscription: PushSubscriptionJSON; lang: string }): Promise<{ subscribed: boolean }> {
+  return api('POST', '/v1/push/subscribe', body)
+}
+
+export function pushUnsubscribe(farmerId: string): Promise<{ subscribed: boolean }> {
+  return api('POST', '/v1/push/unsubscribe', { farmerId })
 }

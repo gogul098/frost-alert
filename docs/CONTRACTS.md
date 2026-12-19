@@ -38,6 +38,7 @@ executions, so everything that does not change per request is a file.
 | MUST | `POST /v1/replay` | `{"date": "2023-01-16"}` | 202 [replay.response.json](../contracts/replay.response.json); 429 `RATE_LIMITED` |
 | MUST | `GET /v1/runs?date=&runId=` | none | [run.response.json](../contracts/run.response.json) |
 | SHOULD 1 | `POST /v1/push/subscribe` | `{"farmerId", "subscription"}` | `{"ok": true}` |
+| Built 19 Dec, off by default (as built; the row above is the first plan) | `GET /v1/push/key` · `POST /v1/push/subscribe` · `POST /v1/push/unsubscribe` | `{"farmerId", "subscription": {"endpoint"}, "lang"?}` (subscribe); `{"farmerId"}` (unsubscribe) | key: `{"enabled", "publicKey"}`; subscribe: 201 `{"farmerId", "subscribed": true}`. Only addresses at known push services are accepted. The push itself is sent by `pickAction` (live, amber or red), not by a separate Lambda |
 | SHOULD 3 | `GET /v1/map?date=` | none | areas with band, farmers and reports; points as in [reports.by-date.response.json](../contracts/reports.by-date.response.json) |
 | SHOULD 6 | `POST /v1/ask` | [ask.request.json](../contracts/ask.request.json) | [ask.response.json](../contracts/ask.response.json) |
 

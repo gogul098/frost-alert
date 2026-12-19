@@ -24,6 +24,13 @@ function Svg({ size = 24, children, ...rest }: P) {
   )
 }
 
+export const BellIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z" />
+    <path d="M10 20.5a2.2 2.2 0 0 0 4 0" />
+  </Svg>
+)
+
 export const MoonIcon = (p: P) => (
   <Svg {...p}>
     <path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" />
