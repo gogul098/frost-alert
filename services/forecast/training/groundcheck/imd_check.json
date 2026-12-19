@@ -1,0 +1,1353 @@
+{
+ "statements": 52,
+ "matched": [
+  {
+   "morning": "2024-01-10",
+   "night": "2024-01-09",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 0,
+   "calls": {},
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [],
+   "source": "https://internal.imd.gov.in/press_release/20240110_pr_2739.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-01-11",
+   "night": "2024-01-10",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 0,
+   "calls": {},
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [],
+   "source": "https://internal.imd.gov.in/press_release/20240111_pr_2743.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-01-18",
+   "night": "2024-01-17",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 0,
+   "calls": {},
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [],
+   "source": "https://internal.imd.gov.in/press_release/20240118_pr_2758.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-01-19",
+   "night": "2024-01-18",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 0,
+   "calls": {},
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [],
+   "source": "https://internal.imd.gov.in/press_release/20240119_pr_2762.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-01-20",
+   "night": "2024-01-19",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 0,
+   "calls": {},
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [],
+   "source": "https://internal.imd.gov.in/press_release/20240120_pr_2763.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-01-21",
+   "night": "2024-01-20",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0613,
+     "airMinC": 6.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20240121_pr_2764.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-01-25",
+   "night": "2024-01-24",
+   "subdivisions": [
+    "East Madhya Pradesh",
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 2,
+   "stationNightsScored": 2,
+   "calls": {
+    "green": 2
+   },
+   "airMinLe4": 1,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Satna",
+     "band": "green",
+     "prob": 0.0015,
+     "airMinC": 6.5,
+     "satMinC": null
+    },
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0957,
+     "airMinC": 4.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20240125_pr_2772.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-01-26",
+   "night": "2024-01-25",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0056,
+     "airMinC": 6.9,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20240126_pr_2775.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-02-02",
+   "night": "2024-02-01",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.016,
+     "airMinC": 6.4,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20240202_pr_2793.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-02-07",
+   "night": "2024-02-06",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0051,
+     "airMinC": 6.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20240207_pr_2803.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-02-08",
+   "night": "2024-02-07",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0026,
+     "airMinC": 5.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20240208_pr_2804.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-02-11",
+   "night": "2024-02-10",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0003,
+     "airMinC": 8.4,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20240211_pr_2808.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-12-11",
+   "night": "2024-12-10",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0363,
+     "airMinC": 4.8,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20241211_pr_3470.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-12-13",
+   "night": "2024-12-12",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "amber": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "amber",
+     "prob": 0.183,
+     "airMinC": 4.3,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20241213_pr_3473.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-12-16",
+   "night": "2024-12-15",
+   "subdivisions": [
+    "East Madhya Pradesh",
+    "East Rajasthan"
+   ],
+   "stationsInSubdivisions": 3,
+   "stationNightsScored": 3,
+   "calls": {
+    "green": 3
+   },
+   "airMinLe4": 0,
+   "clearView": 1,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Satna",
+     "band": "green",
+     "prob": 0.0194,
+     "airMinC": 6.0,
+     "satMinC": null
+    },
+    {
+     "town": "Ajmer",
+     "band": "green",
+     "prob": 0.0008,
+     "airMinC": 7.3,
+     "satMinC": "8.73"
+    },
+    {
+     "town": "Jaipur",
+     "band": "green",
+     "prob": 0.0014,
+     "airMinC": 7.4,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20241216_pr_3476.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-12-17",
+   "night": "2024-12-16",
+   "subdivisions": [
+    "West Madhya Pradesh"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 1,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Gwalior",
+     "band": "green",
+     "prob": 0.0402,
+     "airMinC": 5.0,
+     "satMinC": "6.23"
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20241217_pr_3477.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-12-20",
+   "night": "2024-12-19",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0394,
+     "airMinC": 5.9,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20241220_pr_3482.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2024-12-21",
+   "night": "2024-12-20",
+   "subdivisions": [
+    "Punjab",
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 4,
+   "stationNightsScored": 4,
+   "calls": {
+    "amber": 2,
+    "green": 2
+   },
+   "airMinLe4": 0,
+   "clearView": 2,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Amritsar",
+     "band": "amber",
+     "prob": 0.4935,
+     "airMinC": 4.7,
+     "satMinC": null
+    },
+    {
+     "town": "Ludhiana",
+     "band": "amber",
+     "prob": 0.2345,
+     "airMinC": 5.6,
+     "satMinC": "8.87"
+    },
+    {
+     "town": "Patiala",
+     "band": "green",
+     "prob": 0.1456,
+     "airMinC": 5.3,
+     "satMinC": "7.03"
+    },
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.1243,
+     "airMinC": 5.6,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20241221_pr_3488.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-01-07",
+   "night": "2025-01-06",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0037,
+     "airMinC": 7.4,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20250107_pr_3531.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-01-08",
+   "night": "2025-01-07",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0103,
+     "airMinC": 8.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20250108_pr_3533.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-01-10",
+   "night": "2025-01-09",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.02,
+     "airMinC": 9.1,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20250110_pr_3543.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-01-11",
+   "night": "2025-01-10",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0255,
+     "airMinC": 7.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20250111_pr_3546.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-02-03",
+   "night": "2025-02-02",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0005,
+     "airMinC": 8.1,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20250203_pr_3694.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-02-06",
+   "night": "2025-02-05",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0023,
+     "airMinC": 6.7,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20250206_pr_3697.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-12-03",
+   "night": "2025-12-02",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0013,
+     "airMinC": 7.6,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20251203_pr_4524.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-12-04",
+   "night": "2025-12-03",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0003,
+     "airMinC": 7.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20251204_pr_4527.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2025-12-05",
+   "night": "2025-12-04",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0003,
+     "airMinC": 7.3,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20251205_pr_4534.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-02",
+   "night": "2026-01-01",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0231,
+     "airMinC": 7.7,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260102_pr_4607.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-05",
+   "night": "2026-01-04",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.1039,
+     "airMinC": 8.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260105_pr_4616.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-06",
+   "night": "2026-01-05",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0173,
+     "airMinC": 6.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260106_pr_4619.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-07",
+   "night": "2026-01-06",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.1291,
+     "airMinC": 5.7,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260107_pr_4622.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-08",
+   "night": "2026-01-07",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "amber": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "amber",
+     "prob": 0.3791,
+     "airMinC": 4.4,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260108_pr_4625.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-09",
+   "night": "2026-01-08",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "amber": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "amber",
+     "prob": 0.1767,
+     "airMinC": 4.6,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260109_pr_4627.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-10",
+   "night": "2026-01-09",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0611,
+     "airMinC": 6.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260110_pr_4629.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-11",
+   "night": "2026-01-10",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0783,
+     "airMinC": 6.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260111_pr_4637.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-12",
+   "night": "2026-01-11",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0318,
+     "airMinC": 4.8,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260112_pr_4639.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-13",
+   "night": "2026-01-12",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0267,
+     "airMinC": 6.5,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260113_pr_4645.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-14",
+   "night": "2026-01-13",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0408,
+     "airMinC": 5.3,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260114_pr_4647.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-15",
+   "night": "2026-01-14",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0417,
+     "airMinC": 4.8,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-16",
+   "night": "2026-01-15",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0103,
+     "airMinC": 5.6,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260116_pr_4655.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-19",
+   "night": "2026-01-18",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0106,
+     "airMinC": 5.9,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260119_pr_4663.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-20",
+   "night": "2026-01-19",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0019,
+     "airMinC": 7.9,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260120_pr_4666.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-21",
+   "night": "2026-01-20",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0027,
+     "airMinC": 7.7,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260121_pr_4669.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-22",
+   "night": "2026-01-21",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0032,
+     "airMinC": 7.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260122_pr_4672.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-01-29",
+   "night": "2026-01-28",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0234,
+     "airMinC": 9.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260129_pr_4692.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-02-04",
+   "night": "2026-02-03",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.002,
+     "airMinC": 8.8,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260204_pr_4710.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-02-05",
+   "night": "2026-02-04",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0013,
+     "airMinC": 9.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260205_pr_4712.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-02-07",
+   "night": "2026-02-06",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0,
+     "airMinC": 9.0,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260207_pr_4717.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-02-08",
+   "night": "2026-02-07",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0001,
+     "airMinC": 9.2,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260208_pr_4719.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-02-11",
+   "night": "2026-02-10",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0,
+     "airMinC": 9.6,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260211_pr_4726.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-02-14",
+   "night": "2026-02-13",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0,
+     "airMinC": 11.6,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260214_pr_4733.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  },
+  {
+   "morning": "2026-02-28",
+   "night": "2026-02-27",
+   "subdivisions": [
+    "Uttarakhand"
+   ],
+   "stationsInSubdivisions": 1,
+   "stationNightsScored": 1,
+   "calls": {
+    "green": 1
+   },
+   "airMinLe4": 0,
+   "clearView": 0,
+   "satelliteLe0": 0,
+   "stations": [
+    {
+     "town": "Dehradun",
+     "band": "green",
+     "prob": 0.0,
+     "airMinC": 12.6,
+     "satMinC": null
+    }
+   ],
+   "source": "https://internal.imd.gov.in/press_release/20260228_pr_4771.pdf",
+   "sourceType": "IMD daily press release, 'Realised weather during past 24 hours till 0830 hours IST'"
+  }
+ ]
+}

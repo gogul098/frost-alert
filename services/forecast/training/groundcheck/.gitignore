@@ -1,0 +1,2 @@
+# Raw satellite downloads stay local (only the tidy result files are committed).
+data/raw/

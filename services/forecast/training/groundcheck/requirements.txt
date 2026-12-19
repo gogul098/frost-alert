@@ -1,0 +1,4 @@
+# groundcheck virtualenv (separate from the training one):
+#   uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+numpy==2.5.5
+rasterio==1.5.2  # only for `fetch_lst.py --check` (compares the range reader with GDAL)
