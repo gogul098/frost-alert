@@ -28,10 +28,19 @@ function ScrollToTop() {
 
 function Splash({ children }: { children?: ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 bg-page px-6 text-center">
-      <BrandMark size={56} />
-      <p className="text-h2 font-bold">Frost Alert</p>
-      <p className="text-sm text-muted">One call at dusk. Scored every morning.</p>
+    <div className="mx-auto flex min-h-dvh max-w-[420px] flex-col items-center justify-center gap-4 bg-mustard px-6 text-center">
+      <BrandMark size={84} />
+      <p className="text-h1 font-bold">Frost Alert</p>
+      <p className="text-base text-ink">One call at dusk. Scored every morning.</p>
+      <div aria-hidden="true" className="flex items-end gap-3 pt-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <svg key={i} className="sprout" style={{ animationDelay: `${i * 0.25}s` }} width="34" height="42" viewBox="0 0 24 30" fill="#2FA36B" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 30V14" />
+            <path d="M12 18c0-6-4-9-9-9 0 6 4 9 9 9Z" />
+            <path d="M12 15c0-6 4-9 9-9 0 6-4 9-9 9Z" />
+          </svg>
+        ))}
+      </div>
       {children}
     </div>
   )

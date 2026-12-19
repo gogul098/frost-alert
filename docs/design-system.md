@@ -184,3 +184,13 @@ archived · Bar colour: our evening call."
 
 **Words to avoid on these blocks.** No statistics terms for the four outcomes (say caught, missed, false alarm, quiet
 night). Never say or imply that frost was seen or that the model beats the simple rule.
+
+## Update, 19 Dec 2026: the app look
+
+Everything above describes the first look and is kept as written. The tokens in `web/app/src/index.css` now follow
+[design/app](design/app): ink `#111111` for text and for every border, page `#F2F4EC`, accent `#14633F` (white text
+on it passes 4.5:1), mustard `#FFC93C`, leaf `#2FA36B`, frost blue `#8ED1FF`, coral `#FF7A66`. Cards and buttons carry
+a 3 px ink outline and a hard offset shadow instead of a soft one. Headings and buttons use Space Grotesk, text Inter.
+The band colours (green, amber, red) and the winter-strip marks are unchanged, so nothing on the wall or the score
+page changes meaning. Screen changes play a farming transition (`FarmTransition.tsx`), removed for people who ask for
+less motion.

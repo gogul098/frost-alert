@@ -6,19 +6,22 @@
   --color-*: initial;
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-ink: #0e1726;
-  --color-ink-2: #334155;
-  --color-muted: #5b6676;
-  --color-line: #e2e7ee;
-  --color-line-strong: #c9d1dc;
-  --color-page: #f3f5f8;
-  --color-surround: #e4e8ee;
+  --color-ink: #111111;
+  --color-ink-2: #2b2f27;
+  --color-muted: #4a5143;
+  --color-line: #111111;
+  --color-line-strong: #111111;
+  --color-page: #f2f4ec;
+  --color-surround: #d9ddd2;
   --color-surface: #ffffff;
 
-  --color-accent: #3730a3;
-  --color-accent-deep: #1e1b4b;
-  --color-accent-tint: #eef0fa;
-  --color-ice: #9fd3e0;
+  --color-accent: #14633f;
+  --color-accent-deep: #0e4a2e;
+  --color-accent-tint: #cfe8c4;
+  --color-ice: #8ed1ff;
+  --color-mustard: #ffc93c;
+  --color-leaf: #2fa36b;
+  --color-coral: #ff7a66;
 
   --color-band-green: #127b8a;
   --color-band-green-ink: #0b6672;
@@ -31,7 +34,7 @@
   --color-band-red-ink: #a51f30;
   --color-band-red-tint: #fbe6e8;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
     "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -53,11 +56,12 @@
   --text-xs: 11px;
   --text-xs--line-height: 1.3;
 
-  --radius-card: 20px;
+  --radius-card: 18px;
   --radius-btn: 14px;
   --radius-sq: 6px;
 
-  --shadow-card: 0 1px 2px rgb(14 23 38 / 6%), 0 8px 24px rgb(14 23 38 / 6%);
+  --shadow-card: 5px 5px 0 #111111;
+  --shadow-btn: 3px 3px 0 #111111;
   --shadow-phone: 0 0 0 1px rgb(14 23 38 / 6%), 0 24px 64px rgb(14 23 38 / 14%);
 
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -96,8 +100,8 @@
   to { background-position: 200px 0; }
 }
 @keyframes flash {
-  0% { box-shadow: 0 0 0 0 rgb(55 48 163 / 45%); }
-  100% { box-shadow: 0 0 0 14px rgb(55 48 163 / 0%); }
+  0% { box-shadow: 0 0 0 0 rgb(20 99 63 / 45%); }
+  100% { box-shadow: 0 0 0 14px rgb(20 99 63 / 0%); }
 }
 
 @layer base {
@@ -107,6 +111,18 @@
   }
   body {
     @apply bg-surround font-sans text-base text-ink antialiased;
+  }
+  h1,
+  h2,
+  .text-display,
+  .btn {
+    font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+  [lang="hi"] h1,
+  [lang="hi"] h2,
+  h1[lang="hi"],
+  h2[lang="hi"] {
+    font-family: inherit;
   }
   :focus-visible {
     outline: 3px solid var(--color-accent);
@@ -136,19 +152,19 @@
 }
 
 @utility card {
-  @apply rounded-card bg-surface shadow-card;
+  @apply rounded-card border-[3px] border-ink bg-surface shadow-card;
 }
 @utility eyebrow {
   @apply text-xs font-semibold uppercase tracking-[0.06em];
 }
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-btn px-5 text-lg font-semibold transition-[background-color,box-shadow,transform] duration-150 ease-out-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-btn border-[3px] border-ink px-5 shadow-btn text-lg font-semibold transition-[background-color,box-shadow,transform] duration-150 ease-out-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
   @apply btn bg-accent text-white hover:bg-accent-deep;
 }
 @utility btn-quiet {
-  @apply btn border border-line bg-surface text-ink hover:border-line-strong;
+  @apply btn bg-surface text-ink;
 }
 @utility link {
   @apply font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent;
@@ -158,7 +174,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #eceff3 0, #f6f7f9 50%, #eceff3 100%);
+  background: linear-gradient(90deg, #e3e7da 0, #f2f4ec 50%, #e3e7da 100%);
   background-size: 400px 100%;
   animation: shimmer 1.2s linear infinite;
 }
@@ -228,3 +244,20 @@
   .mini .sq[data-mark="hollow"][data-band="amber"] { box-shadow: inset 0 0 0 1.5px var(--color-band-amber); }
   .mini .sq[data-mark="hollow"][data-band="red"] { box-shadow: inset 0 0 0 1.5px var(--color-band-red); }
 }
+
+/* Farming transitions between screens (docs/design/app): a panel covers the screen and is carried off.
+   Each panel's resting place is off-screen, so with reduced motion (rule above) nothing is ever left covering. */
+@keyframes farm-right { from { transform: translateX(0); } to { transform: translateX(135%); } }
+@keyframes farm-down { from { transform: translateY(0); } to { transform: translateY(105%); } }
+@keyframes farm-up { from { transform: translateY(0); } to { transform: translateY(-105%); } }
+@keyframes farm-swing { from { transform: rotate(-85deg); } to { transform: rotate(40deg); } }
+@keyframes farm-grow { from { transform: scale(0.2); } to { transform: scale(1); } }
+@keyframes sprout-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.farm-panel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.farm-panel[data-kind="sickle"] { justify-content: flex-start; background: var(--color-mustard); border-left: 3px solid var(--color-ink); transform: translateX(135%); animation: farm-right 0.9s 0.25s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.farm-panel[data-kind="plough"] { background-color: var(--color-leaf); background-image: repeating-linear-gradient(180deg, transparent 0 34px, #111111 34px 38px); border-top: 3px solid var(--color-ink); transform: translateY(105%); animation: farm-down 0.9s 0.3s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.farm-panel[data-kind="sheaf"] { background: var(--color-ice); border-bottom: 3px solid var(--color-ink); transform: translateY(-105%); animation: farm-up 0.9s 0.3s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.farm-panel[data-kind="sprout"] { background: var(--color-leaf); border-bottom: 3px solid var(--color-ink); transform: translateY(-105%); animation: farm-up 0.9s 0.3s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.farm-panel[data-kind="sickle"] .farm-tool { margin-left: -10px; transform: rotate(40deg); transform-origin: 30% 85%; animation: farm-swing 0.75s ease-in-out both; }
+.farm-panel:not([data-kind="sickle"]) .farm-tool { animation: farm-grow 0.5s ease-out both; }
+.sprout { transform-origin: 50% 100%; animation: sprout-grow 0.55s ease-out both; }
