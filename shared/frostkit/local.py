@@ -13,10 +13,13 @@ import os
 from frostkit import aws, tables
 
 LOCAL_BUCKET = "frost-alert-local-data"
+# Not credentials: moto's documented placeholder value. It makes boto3 talk only to the in-memory AWS of this
+# module; real AWS refuses it.
+MOTO_PLACEHOLDER = "testing"
 LOCAL_ENV = {
-    "AWS_ACCESS_KEY_ID": "testing",
-    "AWS_SECRET_ACCESS_KEY": "testing",
-    "AWS_SESSION_TOKEN": "testing",
+    "AWS_ACCESS_KEY_ID": MOTO_PLACEHOLDER,
+    "AWS_SECRET_ACCESS_KEY": MOTO_PLACEHOLDER,
+    "AWS_SESSION_TOKEN": MOTO_PLACEHOLDER,
     "AWS_DEFAULT_REGION": aws.DEFAULT_REGION,
     "AWS_REGION": aws.DEFAULT_REGION,
     "BUCKET": LOCAL_BUCKET,

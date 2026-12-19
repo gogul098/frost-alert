@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import hashlib
 import os
-from xml.sax.saxutils import escape
+
+# Escapes text going into SSML; nothing here parses XML, so bandit B406 does not apply.
+from xml.sax.saxutils import escape  # nosec B406
 
 from botocore.exceptions import BotoCoreError, ClientError
 
@@ -63,7 +65,7 @@ def audio_key(
 ) -> str:
     name = "all" if action_code == NO_ACTION else f"n{int(chance_pct)}"
     if wording_kind == "bedrock":
-        name += "-b" + hashlib.sha1((text_hi or "").encode("utf-8")).hexdigest()[:7]
+        name += "-b" + hashlib.sha1((text_hi or "").encode("utf-8"), usedforsecurity=False).hexdigest()[:7]
     return f"audio/{wording.version()}/hi/{crop}/{stage}/{action_code}/{name}.mp3"
 
 
