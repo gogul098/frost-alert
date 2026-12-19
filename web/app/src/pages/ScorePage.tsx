@@ -78,31 +78,36 @@ function WallSection({
   const layout = useMemo(() => computeWallLayout(wall, { width, worstFirst, wide }), [wall, width, worstFirst, wide])
   const worst = wall.byWinter.find((b) => b.winter === wall.worstWinter)
   return (
-    <section aria-labelledby="wall-h" className="space-y-3">
-      <h2 id="wall-h" className="sr-only">
-        Every town and winter
-      </h2>
-      <TestNote test="both" />
-      {/* Caught, missed, false alarm and quiet night are counted in the 2 × 2 above; this line adds the two totals it lacks. */}
-      <p className="text-base text-ink-2" data-testid="wall-line">
-        <b className="tabular text-ink">{wall.totals.nights.toLocaleString('en-IN')}</b> evenings,{' '}
-        <b className="tabular text-ink">{wall.totals.coldNights.toLocaleString('en-IN')}</b> of them cold nights. An alert is amber or red: a frost risk of{' '}
-        {Math.round(wall.amberLine * 100)}% or more.
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setWorstFirst((v) => !v)}
-          aria-pressed={worstFirst}
-          className={`inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
-            worstFirst ? 'bg-surface text-ink ring-1 ring-line-strong' : 'bg-ink text-white'
-          }`}
-        >
-          {worstFirst ? 'Show in date order' : 'Show the worst winter'}
-        </button>
-        <Link to="/wall" className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-accent">
-          Full screen
-        </Link>
+    <section aria-labelledby="wall-h" className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <h2 id="wall-h" className="text-h2 font-bold">
+            Every town and winter
+          </h2>
+          {/* Caught, missed, false alarm and quiet night are counted in the 2 × 2 above; this line adds the two totals it lacks. */}
+          <p className="mt-1 text-base text-ink-2" data-testid="wall-line">
+            <b className="tabular text-ink">{wall.totals.nights.toLocaleString('en-IN')}</b> evenings,{' '}
+            <b className="tabular text-ink">{wall.totals.coldNights.toLocaleString('en-IN')}</b> of them cold nights. An alert is amber or red: a frost risk of{' '}
+            {Math.round(wall.amberLine * 100)}% or more.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setWorstFirst((v) => !v)}
+            aria-pressed={worstFirst}
+            className={`btn min-h-11 px-4 text-sm ${worstFirst ? 'bg-ink text-white' : 'bg-surface text-ink'}`}
+          >
+            {worstFirst ? 'Show in date order' : 'Show the worst winter'}
+          </button>
+          <Link to="/wall" className="btn min-h-11 bg-surface px-4 text-sm text-ink">
+            Full screen
+          </Link>
+        </div>
+      </div>
+      {/* The key comes before the chart, not after it. */}
+      <div className="rounded-btn bg-page px-4 py-3">
+        <WallLegend big={wide} />
       </div>
       {worstFirst && worst ? (
         <p key="worst" className="animate-rise rounded-btn bg-accent-tint px-4 py-3 text-base text-ink" role="status">
@@ -111,8 +116,8 @@ function WallSection({
           <b className="tabular">{worst.missed}</b>, with {worst.falseAlarms} false {worst.falseAlarms === 1 ? 'alarm' : 'alarms'}. It is at the top.
         </p>
       ) : null}
-      <div className="card p-3">
-        <p className="mb-2 min-h-9 text-xs text-ink-2" aria-live="polite">
+      <div>
+        <p className="mb-3 min-h-9 text-sm text-ink-2" aria-live="polite">
           {hover ? stripSummary(hover) : 'Every row is one town through one winter, one bar per evening. Tap a row to open it.'}
         </p>
         <div ref={ref}>
@@ -127,7 +132,7 @@ function WallSection({
           />
         </div>
       </div>
-      <WallLegend big={wide} />
+      <TestNote test="both" />
     </section>
   )
 }
@@ -893,25 +898,18 @@ function tabFrom(params: URLSearchParams): TabId {
   return params.has('town') || params.has('winter') ? 'winter' : 'wall'
 }
 
+/** Four folder tabs spread across the width. The chosen one is white and opens into the white panel below it. */
 function Tabs({ tab, onPick }: { tab: TabId; onPick: (t: TabId) => void }) {
   return (
-    <div role="tablist" aria-label="Past days" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-      {TAB_LIST.map((t) => {
+    <div role="tablist" aria-label="Past days" id="score-tabs" className="folder-tabs scroll-mt-28">
+      {TAB_LIST.map((t, i) => {
         const on = t.id === tab
         return (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            aria-selected={on}
-            aria-controls="score-panel"
-            onClick={() => onPick(t.id)}
-            className={`inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border-[3px] border-ink px-4 text-base font-semibold transition-colors lg:px-5 ${
-              on ? 'bg-ink text-white' : 'bg-surface text-ink hover:bg-mustard'
-            }`}
-          >
-            {t.label}
+          <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-selected={on} aria-controls="score-panel" onClick={() => onPick(t.id)} className="folder-tab">
+            <span className="folder-num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>{t.label}</span>
           </button>
         )
       })}
@@ -1043,12 +1041,33 @@ export function ScorePage() {
     )
   }
 
+  // The way on: each tab ends with a button to the next, so a visitor is led through all four.
+  const at = TAB_LIST.findIndex((t) => t.id === tab)
+  const next = TAB_LIST[(at + 1) % TAB_LIST.length]
+  const goNext = () => {
+    pickTab(next.id)
+    document.getElementById('score-tabs')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <div className="space-y-6 lg:space-y-8">
       {header}
-      <Tabs tab={tab} onPick={pickTab} />
-      <div role="tabpanel" id="score-panel" aria-labelledby={`tab-${tab}`} key={tab} className="animate-fade">
-        {panel}
+      <div>
+        <Tabs tab={tab} onPick={pickTab} />
+        <div role="tabpanel" id="score-panel" aria-labelledby={`tab-${tab}`} className="folder-panel">
+          <div key={tab} className="animate-fade">
+            {panel}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t-[3px] border-ink pt-5">
+            <p className="text-sm text-muted">
+              Part {at + 1} of {TAB_LIST.length}
+            </p>
+            <button type="button" onClick={goNext} className={`btn ${at === TAB_LIST.length - 1 ? 'bg-surface' : 'bg-mustard'}`} data-testid="next-tab">
+              {at === TAB_LIST.length - 1 ? `Back to the start: ${next.label}` : `Next: ${next.label}`}
+              <ChevronRight size={18} strokeWidth={2.4} />
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   )
