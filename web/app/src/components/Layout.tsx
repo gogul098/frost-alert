@@ -40,8 +40,8 @@ export function SetupLink() {
   return (
     <Link
       to="/setup"
-      className={`ml-auto inline-flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold ${
-        loc.pathname === '/setup' ? 'bg-accent text-white' : 'text-accent hover:bg-accent-tint'
+      className={`ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-btn border-[3px] border-ink px-3 text-sm font-semibold shadow-btn transition-colors ${
+        loc.pathname === '/setup' ? 'bg-ink text-white' : 'bg-surface text-ink hover:bg-mustard'
       }`}
     >
       <UserIcon size={18} strokeWidth={2.1} />
@@ -101,8 +101,10 @@ export function Layout({ children }: { children: ReactNode }) {
                     to={to}
                     end={end}
                     className={({ isActive }) =>
-                      `inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${
-                        isActive || (to === '/score' && loc.pathname.startsWith('/night')) ? 'bg-accent-tint text-accent' : 'text-ink-2 hover:text-ink'
+                      `inline-flex min-h-11 items-center gap-2 rounded-btn border-[3px] px-4 text-sm font-semibold transition-colors ${
+                        isActive || (to === '/score' && loc.pathname.startsWith('/night'))
+                          ? 'border-ink bg-mustard text-ink'
+                          : 'border-transparent text-ink-2 hover:border-ink hover:text-ink'
                       }`
                     }
                   >

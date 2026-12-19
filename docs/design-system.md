@@ -222,3 +222,11 @@ colour and the station's reading on ink. Its numbers come from the season file, 
   On a phone the four tabs are a two-by-two block, so none is hidden off the edge.
 - **Set-up on a laptop** is two columns: what happens next on the left, the form on the right.
 - **The home page** says what the product is: the promise, one real evening, "At dusk", "Next morning". No counts.
+- **Top bar.** The page you are on is a mustard block with the ink outline; "Set up" is an outlined button. The
+  soft green pills of the first look are gone from the bar.
+- **Language on a laptop.** The Tonight page's card opens in English for a visitor reading on a laptop; the phone
+  in "Phone view" stays Hindi first. Each keeps its own switch (`LangScope` in `lib/lang.tsx`).
+- **One name for the time of a call.** Past calls are "that evening's call" (they were made from that day's
+  forecast, not at a fixed clock time); the live schedule is 4:30 PM India time. No page says "6 PM" any more.
+- **All winters tab.** The four outcome counts appear once, in the 2 x 2; a single line under it gives the
+  evenings and cold nights. The five tiles stay on the full-screen wall (`#/wall`).

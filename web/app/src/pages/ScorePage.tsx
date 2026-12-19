@@ -5,7 +5,7 @@ import { HowToRead, WorkedExample, wallOutcomeCounts, wallScope } from '../compo
 import { BandIcon, ChevronRight } from '../components/Icons'
 import { ReliabilityChart } from '../components/ReliabilityChart'
 import { BandBadge, RetryLine, Section, Segmented, Skeleton, Tag } from '../components/ui'
-import { WallLegend, WallSvg, WallTotals, computeWallLayout, stripSummary, useWidth } from '../components/Wall'
+import { WallLegend, WallSvg, computeWallLayout, stripSummary, useWidth } from '../components/Wall'
 import { WinterStrip } from '../components/WinterStrip'
 import { BAND, bandRange, int, isFallback, obsC, stateName, townLabel } from '../lib/bands'
 import { useConfig } from '../lib/config'
@@ -83,7 +83,12 @@ function WallSection({
         Every town and winter
       </h2>
       <TestNote test="both" />
-      <WallTotals wall={wall} testLine={false} size={wide ? 'md' : 'sm'} />
+      {/* Caught, missed, false alarm and quiet night are counted in the 2 × 2 above; this line adds the two totals it lacks. */}
+      <p className="text-base text-ink-2" data-testid="wall-line">
+        <b className="tabular text-ink">{wall.totals.nights.toLocaleString('en-IN')}</b> evenings,{' '}
+        <b className="tabular text-ink">{wall.totals.coldNights.toLocaleString('en-IN')}</b> of them cold nights. An alert is amber or red: a frost risk of{' '}
+        {Math.round(wall.amberLine * 100)}% or more.
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -152,7 +157,7 @@ function StripSection({ town, winter, autoPlay }: { town: string; winter: string
         <h2 id="strip-h" className="text-h2 font-bold">
           One winter, evening by evening
         </h2>
-        <p className="mt-1 text-sm text-muted">Each square is the 6 PM call, made with only that day’s forecast, and the station’s reading next morning.</p>
+        <p className="mt-1 text-sm text-muted">Each square is that evening’s call, made with only that day’s forecast, and the station’s reading next morning.</p>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Select label="Town" value={town} options={towns.map((t) => ({ value: t, label: t === s?.town ? s.name : townLabel(t) }))} onChange={(v) => set('town', v)} />
@@ -946,7 +951,7 @@ export function ScorePage() {
     <div>
       <p className="eyebrow text-accent">Past days</p>
       <h1 className="mt-1 text-h1 font-bold">Every call it would have made, worst winter included</h1>
-      <p className="mt-2 text-base text-ink-2">Each bar is one 6 PM call, checked against the station’s reading the next morning.</p>
+      <p className="mt-2 text-base text-ink-2">Each bar is one evening’s call, checked against the station’s reading the next morning.</p>
     </div>
   )
 

@@ -10,7 +10,7 @@ import { ofText } from '../lib/wall'
 
 const LOOP = [
   { icon: ClockIcon, time: '4:30 PM', text: 'The pipeline scores every area with that evening’s forecast.' },
-  { icon: SpeakerIcon, time: '6 PM', text: 'One card and a short Hindi voice note: protect the crop tonight, or sleep.' },
+  { icon: SpeakerIcon, time: 'By dusk', text: 'One card and a short Hindi voice note: protect the crop tonight, or sleep.' },
   { icon: SunriseIcon, time: 'Morning', text: '“Did frost hit your field?” One tap. At 9:30 AM the station’s 08:30 report checks the call.' },
   { icon: GridIcon, time: 'Every day', text: 'Every call is scored in public against the station’s 08:30 reading: hits, misses and false alarms.' },
 ]

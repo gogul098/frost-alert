@@ -13,6 +13,7 @@ import { BandBadge, CardSkeleton, RetryLine } from '../components/ui'
 import { BAND, actionHeadline } from '../lib/bands'
 import { callMadeFor } from '../lib/callMade'
 import { useConfig } from '../lib/config'
+import { LangScope } from '../lib/lang'
 import { addDays, fmtDate, istParts } from '../lib/dates'
 import { getFarmerId, getVolunteerCode } from '../lib/storage'
 import { useAsync } from '../lib/useAsync'
@@ -353,18 +354,23 @@ export function TonightPage() {
         </button>
       </div>
       <div className={phoneOn ? 'grid grid-cols-[minmax(0,1fr)_minmax(360px,30%)] items-start gap-10' : undefined}>
-        <div className={`grid items-start gap-8 ${phoneOn ? 'xl:grid-cols-2' : 'grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-10'}`}>
-          <div className="min-w-0 space-y-5">{call}</div>
-          <div className="min-w-0 space-y-5">
-            <Heartbeat />
-            {more}
+        {/* The page opens in English for a visitor on a laptop; the farmer's phone beside it stays Hindi first. */}
+        <LangScope storageKey="frostAlert.lang.laptop" first="en">
+          <div className={`grid items-start gap-8 ${phoneOn ? 'xl:grid-cols-2' : 'grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-10'}`}>
+            <div className="min-w-0 space-y-5">{call}</div>
+            <div className="min-w-0 space-y-5">
+              <Heartbeat />
+              {more}
+            </div>
           </div>
-        </div>
+        </LangScope>
         {phoneOn ? (
           <aside aria-label="Phone view" data-testid="phone-panel">
-            <PhoneFrame label="What the farmer sees on the phone" offset={72}>
-              {phone}
-            </PhoneFrame>
+            <LangScope>
+              <PhoneFrame label="What the farmer sees on the phone" offset={72}>
+                {phone}
+              </PhoneFrame>
+            </LangScope>
           </aside>
         ) : null}
       </div>

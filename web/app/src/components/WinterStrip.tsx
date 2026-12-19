@@ -36,7 +36,7 @@ const dayWithYear = (d: string) => fmtDate(d, { year: true })
 
 /**
  * THE WINTER TEST. One square per evening in date order, read left to right, laid out from the real rows.
- * Square colour = our 6 PM call; shape = what the next morning showed (hits solid, misses ringed, false alarms
+ * Square colour = our evening call; shape = what the next morning showed (hits solid, misses ringed, false alarms
  * hollow, quiet nights pale); a frost mark on every cold morning. "Play" draws the winter evening by
  * evening while the counters run.
  */
@@ -223,7 +223,7 @@ export function WinterStrip({
 
       <div className="mt-3 space-y-2 text-xs text-ink-2">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span className="font-semibold text-ink">Our 6 PM call:</span>
+          <span className="font-semibold text-ink">Our evening call:</span>
           {(['green', 'amber', 'red'] as Band[]).map((b) => (
             <span key={b} className="inline-flex items-center gap-1">
               <span className="inline-block size-3.5 rounded-[4px]" style={{ background: BAND[b].hex }} aria-hidden="true" />

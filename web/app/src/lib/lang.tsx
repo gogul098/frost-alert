@@ -1,25 +1,40 @@
-import { useContext, useSyncExternalStore } from 'react'
+import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from 'react'
 import { ConfigContext } from './config'
 import { S, type Lang } from './strings'
 
 // The card's language: Hindi first when config.features.hindiFirst is on; one tap switches to English and the choice is
 // kept on this phone. The score page and the rest of the app stay in English.
+//
+// A part of the screen can keep its own choice (LangScope). The laptop's Tonight page uses this: the page itself opens
+// in English for a visitor reading on a laptop, while the farmer's phone beside it stays Hindi first.
 
 const KEY = 'frostAlert.lang'
 const listeners = new Set<() => void>()
 
-function read(): Lang | null {
+interface Scope {
+  key: string
+  first: Lang | null
+}
+const ScopeContext = createContext<Scope>({ key: KEY, first: null })
+
+/** Everything inside keeps its own language choice under `storageKey`, and opens in `first` until one is made. */
+export function LangScope({ storageKey = KEY, first = null, children }: { storageKey?: string; first?: Lang | null; children: ReactNode }) {
+  const value = useMemo(() => ({ key: storageKey, first }), [storageKey, first])
+  return <ScopeContext.Provider value={value}>{children}</ScopeContext.Provider>
+}
+
+function read(key: string): Lang | null {
   try {
-    const v = localStorage.getItem(KEY)
+    const v = localStorage.getItem(key)
     return v === 'hi' || v === 'en' ? v : null
   } catch {
     return null
   }
 }
 
-export function setLang(lang: Lang): void {
+export function setLang(lang: Lang, key: string = KEY): void {
   try {
-    localStorage.setItem(KEY, lang)
+    localStorage.setItem(key, lang)
   } catch {
     // ignore: the switch still works for this page view
   }
@@ -29,7 +44,7 @@ export function setLang(lang: Lang): void {
 function subscribe(f: () => void) {
   listeners.add(f)
   const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) f()
+    if (e.key?.startsWith(KEY)) f()
   }
   window.addEventListener('storage', onStorage)
   return () => {
@@ -40,13 +55,15 @@ function subscribe(f: () => void) {
 
 export function useLang(): Lang {
   const cfg = useContext(ConfigContext)
-  const stored = useSyncExternalStore(subscribe, read, () => null)
-  return stored ?? (cfg?.features.hindiFirst ? 'hi' : 'en')
+  const scope = useContext(ScopeContext)
+  const stored = useSyncExternalStore(subscribe, () => read(scope.key), () => null)
+  return stored ?? scope.first ?? (cfg?.features.hindiFirst ? 'hi' : 'en')
 }
 
 /** One tap: हिन्दी | English. */
 export function LangSwitch() {
   const lang = useLang()
+  const { key } = useContext(ScopeContext)
   return (
     <div className="flex justify-end">
       <div role="group" aria-label={S.langSwitch[lang]} className="inline-flex rounded-full bg-surface p-1 ring-1 ring-line">
@@ -56,7 +73,7 @@ export function LangSwitch() {
             type="button"
             lang={l}
             aria-pressed={lang === l}
-            onClick={() => setLang(l)}
+            onClick={() => setLang(l, key)}
             className={`min-h-11 min-w-[84px] rounded-full px-4 text-sm font-semibold transition-colors ${
               lang === l ? 'bg-ink text-white' : 'text-ink-2 hover:text-ink'
             }`}
