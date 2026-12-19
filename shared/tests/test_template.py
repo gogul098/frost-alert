@@ -77,3 +77,54 @@ def test_a_throttled_step_waits_up_to_about_ten_tries_but_other_errors_keep_thei
         assert retry["IntervalSeconds"] == 2  # a healthy run, never throttled, is no slower
     in_map = next(s for s in definition["States"].values() if s["Type"] == "Map")["ItemProcessor"]["States"]
     assert all(s["Catch"][0]["Next"] == "AreaFailed" for s in in_map.values() if s["Type"] == "Task")
+
+
+class _TaggedLoader(yaml.SafeLoader):
+    """Keeps CloudFormation short-form tags as {"!Tag": value}, to read conditions."""
+
+
+def _tagged(loader, suffix, node):
+    if isinstance(node, yaml.SequenceNode):
+        value = loader.construct_sequence(node, deep=True)
+    elif isinstance(node, yaml.MappingNode):
+        value = loader.construct_mapping(node, deep=True)
+    else:
+        value = loader.construct_scalar(node)
+    return {"!" + suffix: value}
+
+
+_TaggedLoader.add_multi_constructor("!", _tagged)
+
+
+def _site_headers(resources) -> dict:
+    rules = yaml.safe_load(resources["AmplifyApp"]["Properties"]["CustomHeaders"])["customHeaders"]
+    assert [rule["pattern"] for rule in rules] == ["**"], "one rule for every file the site serves"
+    return {header["key"]: header["value"] for header in rules[0]["headers"]}
+
+
+def test_the_site_sends_its_security_headers(resources):
+    headers = _site_headers(resources)
+    assert headers["X-Content-Type-Options"] == "nosniff" and headers["X-Frame-Options"] == "DENY"
+    assert headers["Strict-Transport-Security"].startswith("max-age=31536000")
+    assert headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert "camera=()" in headers["Permissions-Policy"] and "microphone=()" in headers["Permissions-Policy"]
+    csp = dict(
+        (part.split()[0], part.split()[1:]) for part in headers["Content-Security-Policy"].split(";") if part.strip()
+    )
+    assert csp["default-src"] == ["'self'"] and csp["script-src"] == ["'self'"], "only the site's own scripts run"
+    assert csp["frame-ancestors"] == ["'none'"] and csp["object-src"] == ["'none'"] and csp["base-uri"] == ["'self'"]
+    for directive, sources in csp.items():
+        assert "*" not in sources and "'unsafe-eval'" not in sources, f"{directive} is open"
+        assert all(s.startswith(("'", "https://", "data:", "blob:")) for s in sources), f"{directive} allows http"
+    assert "https://*.execute-api.ap-southeast-2.amazonaws.com" in csp["connect-src"], "the app must reach its API"
+
+
+def test_the_api_answers_only_the_site_unless_local_development_is_switched_on():
+    template = yaml.load((ROOT / "template.yaml").read_text(), Loader=_TaggedLoader)
+    assert template["Parameters"]["LocalDevOrigins"]["Default"] == "off"
+    origins = template["Resources"]["HttpApi"]["Properties"]["CorsConfiguration"]["AllowOrigins"]["!If"]
+    condition, when_on, when_off = origins
+    assert condition == "LocalDev"
+    assert template["Conditions"]["LocalDev"] == {"!Equals": [{"!Ref": "LocalDevOrigins"}, "on"]}
+    assert when_off == [{"!Sub": "https://main.${AmplifyApp.DefaultDomain}"}], "by default only the Amplify site"
+    assert all("localhost" not in str(origin) for origin in when_off) and any("localhost" in str(o) for o in when_on)
