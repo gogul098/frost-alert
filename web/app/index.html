@@ -6,6 +6,11 @@
     <title>Frost Alert · One call at dusk. Scored every morning.</title>
     <meta name="description" content="Frost Alert tells a potato or mustard farmer at dusk whether to protect the crop tonight, in a short Hindi voice note. Every morning it checks itself, and the score is public." />
     <meta name="theme-color" content="#FFC93C" />
+    <!-- Added to a phone's Home screen, the page opens full screen with no address bar (Android and iPhone). -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Frost Alert" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta property="og:title" content="Frost Alert" />
     <meta property="og:description" content="One call at dusk. Scored every morning." />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -25,6 +30,8 @@
       .boot .row svg { transform-origin: 50% 100%; animation: boot-grow 0.55s ease-out both; }
       @keyframes boot-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
       @media (prefers-reduced-motion: reduce) { .boot .row svg { animation: none; } }
+      /* A laptop gets the loading screen edge to edge, not a phone-wide strip. */
+      @media (min-width: 1024px) { .boot { max-width: none; } }
     </style>
   </head>
   <body>

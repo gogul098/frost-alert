@@ -37,10 +37,17 @@ installs and works, but it shows Chrome's address bar and cannot be updated in p
 
 ## Full screen today (19 Dec)
 
-`assetlinks.json` lists the key of the one test-signed APK the website serves (workflow run 50483771453), so that
-file opens full screen. Every run without the team's keystore signs with a new throwaway key: `scripts/fetch_apk.sh`
-prints the key of the file it fetched and warns when `assetlinks.json` does not list it. The team keystore above
-makes the key the same on every build.
+`assetlinks.json` lists the key of every test-signed APK the workflow has built so far (the website serves the one
+from run 50483771453), so any of them opens full screen. Every run without the team's keystore signs with a new
+throwaway key, and a push that touches `android/` starts a run: add that run's `SHA-256` line to `assetlinks.json`
+and redeploy the web app. `scripts/fetch_apk.sh` prints the key of the file it fetched and warns when
+`assetlinks.json` does not list it. The team keystore above makes the key the same on every build.
+
+If the address bar still shows: the phone must be online the first time the app opens, Chrome must be the phone's
+browser (another default browser may show its own bar), and an older install should be removed and installed again.
+
+Without the APK: in Chrome on Android the website's "add it to your Home screen" line installs the same app full
+screen, with nothing to download and no key to match (`web/app/src/lib/install.ts`).
 
 ## If the web address changes
 
