@@ -3,6 +3,7 @@ import { BAND } from '../lib/bands'
 import { fmtDate } from '../lib/dates'
 import { countCells, describeCell, markFor, type Cell } from '../lib/season'
 import type { Band } from '../types'
+import { HowToRead, stripOutcomeCounts } from './HowToRead'
 import { BandIcon, FrostMark, PauseIcon, PlayIcon, ReplayIcon } from './Icons'
 
 const COLS = 10
@@ -12,18 +13,20 @@ function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
 }
 
-function Swatch({ mark, band }: { mark: string; band?: Band }) {
-  return <span className="sq inline-block size-3.5 shrink-0" data-mark={mark} data-band={band} aria-hidden="true" />
+function Swatch({ mark, band, className = '' }: { mark: string; band?: Band; className?: string }) {
+  return <span className={`sq inline-block size-3.5 shrink-0 ${className}`} data-mark={mark} data-band={band} aria-hidden="true" />
 }
 
-function Counter({ value, label, glyph }: { value: number; label: string; glyph: ReactNode }) {
+/** One tile: the number, its name with its mark, and a one-line caption saying what it counts. */
+function Counter({ value, label, caption, glyph }: { value: number; label: string; caption: string; glyph: ReactNode }) {
   return (
-    <div className="rounded-btn bg-surface px-2.5 py-2.5 ring-1 ring-line">
+    <div className="rounded-btn bg-surface px-2.5 py-2.5 ring-1 ring-line" data-counter={label}>
       <p className="text-[26px] font-bold leading-none tracking-[-0.02em] tabular">{value}</p>
       <p className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold leading-tight text-ink-2">
         <span className="mt-px shrink-0">{glyph}</span>
         {label}
       </p>
+      <p className="mt-1 text-xs leading-tight text-muted">{caption}</p>
     </div>
   )
 }
@@ -44,6 +47,7 @@ export function WinterStrip({
   autoPlay = false,
   placeLabel,
   missing = 0,
+  thresholdC,
 }: {
   cells: Cell[]
   selected?: string | null
@@ -51,6 +55,8 @@ export function WinterStrip({
   autoPlay?: boolean
   placeLabel: string
   missing?: number
+  /** The cold-night line from the season file (°C), for the tile caption and the 2 × 2 key under the grid. */
+  thresholdC: number
 }) {
   const n = cells.length
   const [revealed, setRevealed] = useState(n)
@@ -58,6 +64,7 @@ export function WinterStrip({
   const [played, setPlayed] = useState(false)
   const [focusIdx, setFocusIdx] = useState(() => Math.max(0, cells.findIndex((c) => c.date === selected)))
   const [hoverIdx, setHoverIdx] = useState<number | null>(null)
+  const [gridFocused, setGridFocused] = useState(false)
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 
   // A new winter (or the reports switch) shows whole, unless autoplay was asked for.
@@ -102,8 +109,18 @@ export function WinterStrip({
 
   const counters = useMemo(() => countCells(cells, revealed), [cells, revealed])
   const finished = revealed >= n
-  const current = !finished ? cells[Math.max(0, revealed - 1)] : hoverIdx != null ? cells[hoverIdx] : null
-  const caption = current ? describeCell(current, word, dayWithYear) : 'Tap a square to open that evening’s card.'
+  // The sentence under the grid: the evening being played, else the one under the pointer, else the one with keyboard focus.
+  const current = !finished
+    ? cells[Math.max(0, revealed - 1)]
+    : hoverIdx != null
+      ? cells[hoverIdx]
+      : gridFocused
+        ? cells[focusIdx]
+        : null
+  const caption = current
+    ? describeCell(current, word, dayWithYear)
+    : 'Point at a square, or tab to the grid and use the arrow keys, to read that evening here. Tap or press Enter to open its card.'
+  const cold = `station at ${thresholdC}\u00a0°C or below`
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const step: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: COLS, ArrowUp: -COLS }
@@ -125,10 +142,10 @@ export function WinterStrip({
   return (
     <div>
       <div className="grid grid-cols-4 gap-2" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
-        <Counter value={counters.frostMornings} label="Cold mornings" glyph={<FrostMark size={12} />} />
-        <Counter value={counters.hits} label="Caught" glyph={<Swatch mark="solid" band="red" />} />
-        <Counter value={counters.misses} label="Missed" glyph={<Swatch mark="ring" />} />
-        <Counter value={counters.falseAlarms} label="False alarms" glyph={<Swatch mark="hollow" band="red" />} />
+        <Counter value={counters.frostMornings} label="Cold mornings" caption={cold} glyph={<FrostMark size={12} />} />
+        <Counter value={counters.hits} label="Caught" caption="we had warned" glyph={<Swatch mark="solid" band="red" />} />
+        <Counter value={counters.misses} label="Missed" caption="we had said nothing to do" glyph={<Swatch mark="ring" className="mx-[3px]" />} />
+        <Counter value={counters.falseAlarms} label="False alarms" caption="we warned, it stayed milder" glyph={<Swatch mark="hollow" band="red" />} />
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
@@ -152,6 +169,10 @@ export function WinterStrip({
           className="grid grid-cols-10 gap-1 min-[400px]:gap-[5px]"
           onKeyDown={onKeyDown}
           onMouseLeave={() => setHoverIdx(null)}
+          onFocus={() => setGridFocused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setGridFocused(false)
+          }}
         >
           {cells.map((c, i) => {
             const hidden = i >= revealed
@@ -184,10 +205,21 @@ export function WinterStrip({
             )
           })}
         </div>
-        <p className="mt-3 min-h-10 text-sm text-ink-2" aria-hidden={playing ? 'true' : undefined}>
+        <p className="mt-3 min-h-10 text-sm text-ink-2" aria-hidden={playing ? 'true' : undefined} data-caption>
           {caption}
         </p>
       </div>
+
+      <HowToRead
+        compact
+        marks="strip"
+        headingLevel={3}
+        title="How to read the squares"
+        counts={stripOutcomeCounts(counters)}
+        thresholdC={thresholdC}
+        scope={!finished ? `${placeLabel}, evenings so far` : placeLabel}
+        className="mt-4"
+      />
 
       <div className="mt-3 space-y-2 text-xs text-ink-2">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -200,22 +232,8 @@ export function WinterStrip({
             </span>
           ))}
         </p>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span className="inline-flex items-center gap-1">
-            <Swatch mark="solid" band="amber" /> solid: caught
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Swatch mark="ring" /> ringed: missed
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Swatch mark="hollow" band="amber" /> hollow: false alarm
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Swatch mark="quiet" /> pale: quiet night
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <FrostMark size={12} /> station at 4 °C or below
-          </span>
+        <p className="flex items-center gap-1">
+          <FrostMark size={12} /> on a square: the station read {thresholdC} °C or below
         </p>
         {first && last ? (
           <p className="text-muted">

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getSeason, getSeasonCard, getWall } from '../api'
 import { HeroMorning } from '../components/HeroMorning'
+import { HowToRead, wallOutcomeCounts, wallScope } from '../components/HowToRead'
 import { BrandMark, ReplayIcon } from '../components/Icons'
 import { RetryLine } from '../components/ui'
 import { WallLegend, WallSvg, WallTotals, cellBox, computeWallLayout, findRow, stripSummary, useWidth, type WallLayout } from '../components/Wall'
@@ -44,7 +45,19 @@ export function WallPage() {
         </header>
         {wall.data && layout ? (
           <>
-            <WallTotals wall={wall.data} wide />
+            <div className="flex flex-wrap items-start gap-x-10 gap-y-4">
+              <div className="min-w-0 flex-1 basis-[640px]">
+                <WallTotals wall={wall.data} wide />
+              </div>
+              <HowToRead
+                compact
+                marks="wall"
+                counts={wallOutcomeCounts(wall.data)}
+                thresholdC={wall.data.thresholdC}
+                scope={wallScope(wall.data)}
+                className="w-full max-w-[460px] shrink-0"
+              />
+            </div>
             {worstFirst && worst ? (
               <p className="mt-4 animate-rise text-xl text-ink">
                 <b>Worst winter: {worst.winter.replace('-', '–')}.</b> Caught <b className="text-accent">{ofText(worst.caught, worst.coldNights)}</b> cold

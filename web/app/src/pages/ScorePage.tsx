@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { getAccuracy, getDecember, getLive, getSeason, getSeasonIndex, getWall } from '../api'
+import { HowToRead, WorkedExample, wallOutcomeCounts, wallScope } from '../components/HowToRead'
 import { BandIcon, ChevronRight } from '../components/Icons'
 import { ReliabilityChart } from '../components/ReliabilityChart'
 import { BandBadge, RetryLine, Section, Segmented, Skeleton, Tag } from '../components/ui'
@@ -169,6 +170,7 @@ function StripSection({ town, winter, autoPlay }: { town: string; winter: string
             autoPlay={autoPlay}
             placeLabel={`${place}, ${s.winter.replace('-', '–')}`}
             missing={missing}
+            thresholdC={s.thresholdC}
           />
           <div className="rounded-btn bg-accent-tint p-4">
             <p className="text-base text-ink">
@@ -180,6 +182,7 @@ function StripSection({ town, winter, autoPlay }: { town: string; winter: string
             </p>
             <p className="mt-2 text-sm font-semibold text-accent">This winter and this station were not used to fit the model that made these calls.</p>
           </div>
+          <WorkedExample cells={cells} thresholdC={s.thresholdC} />
           <WinterMisses season={s} cells={cells} />
         </>
       ) : null}
@@ -890,6 +893,10 @@ export function ScorePage() {
       <p className="mt-2 text-base text-ink-2">Each bar is one 6 PM call, checked against the station’s reading the next morning.</p>
     </div>
   )
+  // Directly above the first counts on the page: what caught, missed, false alarm and quiet night mean, with the wall's own counts.
+  const howTo = wall.data ? (
+    <HowToRead counts={wallOutcomeCounts(wall.data)} thresholdC={wall.data.thresholdC} marks="wall" scope={wallScope(wall.data)} />
+  ) : null
   const wallBlock = wall.data ? (
     <WallSection
       wall={wall.data}
@@ -927,6 +934,7 @@ export function ScorePage() {
     return (
       <div className="space-y-8">
         {header}
+        {howTo}
         {wallBlock}
         <div className="grid grid-cols-2 items-start gap-6">
           <div className="min-w-0 space-y-6">
@@ -952,6 +960,7 @@ export function ScorePage() {
   return (
     <div className="space-y-6">
       {header}
+      {howTo}
       {wallBlock}
       {strip}
       {truth}

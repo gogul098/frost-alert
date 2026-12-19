@@ -46,7 +46,9 @@ Band lines come from `emos.band_for` (15% and 50% since the re-fit on the offici
   - The strip is laid out from the real rows, ten to a line, in date order. Nights missing from the forecast
     archive are never padded in; a line under the strip says how many are missing.
 - Counters double as the legend. Each counter shows its shape next to its number.
-- Every square has an accessible name, for example "Sat 10 Jan 2026: we said 87%, high frost risk. Station 3.2 °C. Caught."
+- Every square has an accessible name that always ends with the outcome word, for example "Sat 10 Jan 2026: we said 87%,
+  high frost risk. Next morning the station read 3.2 °C. Caught." The same sentence shows under the grid for the square
+  under the pointer or with keyboard focus (one tab stop, arrow keys move).
 
 ## Type
 
@@ -147,3 +149,38 @@ winter table, the town table, the amber-line table), unseen town, or unseen wint
 
 **Pull-back for recording.** 1920×1080, no scrollbars, about 11 s: 1 s still card, the card shrinks into its bar, one zoom
 out, the worst winter held 2 s at the end. `?speed=0.5` plays it at half speed.
+
+## Round 5 additions: making the score readable
+
+**How to read this** (`components/HowToRead.tsx`). The four outcomes as a 2 × 2, placed where the words caught, missed and
+false alarm first appear:
+
+| | Station at 4 °C or below next morning | Station above 4 °C |
+| --- | --- | --- |
+| **We warned (amber or red)** | Caught | False alarm |
+| **We said nothing to do (green)** | Missed | Quiet night |
+
+- Each cell shows the real mark of the grid it explains (wall bars on the wall, strip squares beside the strip), its name and
+  its count. Counts come from the data on screen: `wall.totals` for the wall (quiet nights are the evenings left over), the
+  strip's own counters beside the strip, so the 2 × 2 and the tiles always agree, also while the strip plays.
+- The 4 °C in the headers comes from `thresholdC` in the data file, never typed in.
+- Full block, once, at the top of `#/score`: "A cold night is a night when the weather station's lowest air temperature
+  was 4 °C or below." and the limit, said plainly: "These counts compare our evening call with the station's thermometer.
+  They do not say whether frost formed on any field."
+- Compact key (no sentences, the 2 × 2 only): beside the evening-by-evening grid ("How to read the squares"), next to the
+  totals on `#/wall`, and under the small wall on the laptop landing page. Not on `#/pullback` or `?view=` captures.
+- It is a real table (row and column headers), so a screen reader reads each count with its row and column. Below 512 px of
+  width the cells stack the mark, name and count; at 360 px it still fits without sideways scrolling.
+
+**Tile captions.** Each strip tile has one short line under its name: "Cold mornings: station at 4 °C or below",
+"Caught: we had warned", "Missed: we had said nothing to do", "False alarms: we warned, it stayed milder".
+
+**Worked example.** Under the strip, the first caught and the first missed evening of the selected winter, in the square's
+own sentence, then one line saying why it counts that way ("We had warned (some frost risk is amber) and the station was at
+4 °C or below, so it counts as caught."). If the winter has no caught or no missed night, only what exists is shown.
+
+**Wall legend.** "caught: solid · missed: dark tick · false alarm: hollow · quiet night: pale row · gap: no forecast
+archived · Bar colour: our evening call."
+
+**Words to avoid on these blocks.** No statistics terms for the four outcomes (say caught, missed, false alarm, quiet
+night). Never say or imply that frost was seen or that the model beats the simple rule.
