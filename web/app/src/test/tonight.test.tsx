@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import configSample from '@contracts/config.response.json'
@@ -132,12 +132,22 @@ describe('Tonight at any hour (fixed clock, mocked API)', () => {
     expect(screen.getByText('Do not read this as safe.')).toBeTruthy()
   })
 
-  it('on a laptop the card sits in a phone: its own scroll region and the India time in the status bar', async () => {
+  it('on a laptop the card is the page; "Phone view" puts the farmer’s phone beside it, with the India time in its status bar', async () => {
     at('2026-12-20T17:00:00+05:30')
     vi.stubGlobal('matchMedia', vi.fn((q: string) => ({ matches: q.includes('min-width: 1024px'), media: q, addEventListener() {}, removeEventListener() {} })))
     tonightMock.mockImplementation(async ({ date }) => card(date ?? '2026-12-20', { checked: false }))
     liveMock.mockResolvedValue(live([{ date: '2026-12-20', issuedAt: '2026-12-20T16:31:00+05:30', trigger: 'schedule' }]))
     renderAt('2026-12-18')
+    // The card and the "Still running" block are on the page itself, and there is no phone until it is asked for.
+    expect(await screen.findByRole('article', { name: /frost risk$/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Still running' })).toBeTruthy()
+    expect(screen.queryByRole('region', { name: 'Phone screen' })).toBeNull()
+    const toggle = screen.getByRole('button', { name: 'Phone view' })
+    expect(toggle.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(toggle)
+    expect(screen.getByRole('button', { name: 'Hide phone view' }).getAttribute('aria-pressed')).toBe('true')
+    // A third of the width, never narrower than the phone itself.
+    expect(screen.getByTestId('phone-panel').parentElement!.className).toContain('minmax(360px,30%)')
     const screenRegion = await screen.findByRole('region', { name: 'Phone screen' })
     expect(await within(screenRegion).findByRole('article', { name: /frost risk$/ })).toBeTruthy()
     expect(screenRegion.className).toContain('overflow-y-auto')

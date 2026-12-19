@@ -12,7 +12,7 @@ At dusk, a potato or mustard farmer in Punjab, Haryana or north Rajasthan gets t
 
 1. **One night, call and check.** [Amritsar, evening of 10 Jan 2026](https://main.dub4s7atuds5q.amplifyapp.com/#/night/2026-01-10?town=amritsar&winter=2025-26&crop=potato&view=morning): the call was 87%, red; the station read 3.2 °C the next morning. <!-- M11 --> Scroll down for the Hindi card and its voice note. "Run this evening" runs the real AWS pipeline again for that date.
 2. **Every call.** [The wall](https://main.dub4s7atuds5q.amplifyapp.com/#/wall): all 80 town-winters, one mark per evening. <!-- P12 --> Press "Show the worst winter".
-3. **The score.** [Winter test](https://main.dub4s7atuds5q.amplifyapp.com/#/score): the same record on a phone, what each colour meant, this December, and the live nights.
+3. **The score.** [Past days](https://main.dub4s7atuds5q.amplifyapp.com/#/score): the same record on a phone, what each colour meant, this December, and the live nights.
 4. **How it works.** [How it works](https://main.dub4s7atuds5q.amplifyapp.com/#/about), with the AWS pipeline and the limits, and a [wide architecture view](https://main.dub4s7atuds5q.amplifyapp.com/#/diagram).
 5. **Tonight.** [Tonight](https://main.dub4s7atuds5q.amplifyapp.com/#/): a demo farmer's card from the latest evening run. No sign-up needed.
 

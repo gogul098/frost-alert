@@ -224,7 +224,7 @@ export function NightPage() {
       <div className="flex items-center justify-between gap-2">
         <Link to={`/score?town=${town}&winter=${winter}`} className="inline-flex min-h-12 items-center gap-1 text-sm font-semibold text-accent">
           <ChevronLeft size={18} strokeWidth={2.4} />
-          Winter test
+          Past days
         </Link>
         <div className="flex gap-1">
           <button

@@ -30,6 +30,13 @@ export const DownloadIcon = (p: P) => (
   </Svg>
 )
 
+export const PhoneIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" />
+    <path d="M10.5 18h3" />
+  </Svg>
+)
+
 export const BellIcon = (p: P) => (
   <Svg {...p}>
     <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z" />

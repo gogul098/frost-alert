@@ -867,13 +867,61 @@ function Method({ acc }: { acc: Accuracy | null }) {
   )
 }
 
+// The page is four short tabs, not one long scroll. The tab is in the address (?tab=), so a link can open any of them.
+const TAB_LIST = [
+  { id: 'wall', label: 'All winters' },
+  { id: 'winter', label: 'One winter' },
+  { id: 'now', label: 'This winter' },
+  { id: 'accuracy', label: 'How accurate' },
+] as const
+type TabId = (typeof TAB_LIST)[number]['id']
+// Older links name a section of the long page; each section now lives on one tab.
+const SECTION_TAB: Record<string, TabId> = { strip: 'winter', 'so-far': 'now', live: 'now', reports: 'now' }
+
+function tabFrom(params: URLSearchParams): TabId {
+  const asked = params.get('tab')
+  const known = TAB_LIST.find((t) => t.id === asked)
+  if (known) return known.id
+  const section = params.get('section')
+  if (section && SECTION_TAB[section]) return SECTION_TAB[section]
+  // A link that names a town or a winter (from a night's page, from the wall) means that winter's strip.
+  return params.has('town') || params.has('winter') ? 'winter' : 'wall'
+}
+
+function Tabs({ tab, onPick }: { tab: TabId; onPick: (t: TabId) => void }) {
+  return (
+    <div role="tablist" aria-label="Past days" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      {TAB_LIST.map((t) => {
+        const on = t.id === tab
+        return (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-selected={on}
+            aria-controls="score-panel"
+            onClick={() => onPick(t.id)}
+            className={`inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border-[3px] border-ink px-4 text-base font-semibold transition-colors lg:px-5 ${
+              on ? 'bg-ink text-white' : 'bg-surface text-ink hover:bg-mustard'
+            }`}
+          >
+            {t.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 export function ScorePage() {
   const cfg = useConfig()
   const nav = useNavigate()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const town = params.get('town') || cfg.season.town
   const winter = params.get('winter') || cfg.season.winter
   const section = params.get('section')
+  const tab = tabFrom(params)
   const wall = useAsync(getWall, 'wall')
   const index = useAsync(getSeasonIndex, 'season-index')
   const acc = useAsync(getAccuracy, 'accuracy')
@@ -886,93 +934,117 @@ export function ScorePage() {
     return () => clearTimeout(t)
   }, [section, live.data, wall.data])
 
+  const pickTab = (t: TabId) =>
+    setParams((p) => {
+      p.set('tab', t)
+      p.delete('section')
+      p.delete('play')
+      return p
+    })
+
   const header = (
     <div>
-      <p className="eyebrow text-accent">The full record</p>
+      <p className="eyebrow text-accent">Past days</p>
       <h1 className="mt-1 text-h1 font-bold">Every call it would have made, worst winter included</h1>
       <p className="mt-2 text-base text-ink-2">Each bar is one 6 PM call, checked against the station’s reading the next morning.</p>
     </div>
   )
-  // Directly above the first counts on the page: what caught, missed, false alarm and quiet night mean, with the wall's own counts.
-  const howTo = wall.data ? (
-    <HowToRead counts={wallOutcomeCounts(wall.data)} thresholdC={wall.data.thresholdC} marks="wall" scope={wallScope(wall.data)} />
-  ) : null
-  const wallBlock = wall.data ? (
-    <WallSection
-      wall={wall.data}
-      current={{ town, winter }}
-      wide={wide}
-      onPick={(t, w) => {
-        nav(`/score?town=${t}&winter=${w}&section=strip`)
-      }}
-    />
-  ) : wall.error ? (
-    <RetryLine message="Could not load the wall." onRetry={wall.reload} />
-  ) : (
-    <Skeleton className="h-[480px]" />
-  )
-  const strip = <StripSection town={town} winter={winter} autoPlay={params.get('play') === '1'} />
-  const truth = acc.data ? <TruthCard acc={acc.data} /> : null
-  const byWinter = index.data ? <ByWinterTable index={index.data} /> : null
-  const rules = acc.data ? <RuleAndLines acc={acc.data} /> : null
-  const towns = index.data ? <TownWinterTable index={index.data} /> : null
-  const chance = acc.data ? (
-    <ChanceChecked acc={acc.data} />
-  ) : acc.error ? (
-    <RetryLine message="Could not load the score for all stations." onRetry={acc.reload} />
-  ) : (
-    <Skeleton className="h-64" />
-  )
-  const soFar = <ThisWinter live={live} />
-  const selfCorrection = acc.data ? <SelfCorrection acc={acc.data} /> : null
-  const liveNights = <LiveSections live={live} />
-  const stations = acc.data ? <StationTable acc={acc.data} /> : null
-  const method = <Method acc={acc.data} />
 
-  if (wide) {
-    // Laptop: the wall at full width (2 × 2 by winter, as on #/wall), then two columns.
-    return (
-      <div className="space-y-8">
-        {header}
-        {howTo}
-        {wallBlock}
-        <div className="grid grid-cols-2 items-start gap-6">
-          <div className="min-w-0 space-y-6">
-            {strip}
-            {byWinter}
-            {towns}
-            {chance}
-            {stations}
-          </div>
-          <div className="min-w-0 space-y-6">
-            {truth}
-            {selfCorrection}
-            {rules}
-            {soFar}
-            {liveNights}
-            {method}
-          </div>
-        </div>
+  let panel: React.ReactNode
+  if (tab === 'wall') {
+    // What caught, missed, false alarm and quiet night mean, with the wall's own counts, directly above the wall.
+    panel = (
+      <div className="space-y-6 lg:space-y-8">
+        {wall.data ? <HowToRead counts={wallOutcomeCounts(wall.data)} thresholdC={wall.data.thresholdC} marks="wall" scope={wallScope(wall.data)} /> : null}
+        {wall.data ? (
+          <WallSection
+            wall={wall.data}
+            current={{ town, winter }}
+            wide={wide}
+            onPick={(t, w) => {
+              nav(`/score?town=${t}&winter=${w}&tab=winter&section=strip`)
+            }}
+          />
+        ) : wall.error ? (
+          <RetryLine message="Could not load the wall." onRetry={wall.reload} />
+        ) : (
+          <Skeleton className="h-[480px]" />
+        )}
+      </div>
+    )
+  } else if (tab === 'winter') {
+    const strip = <StripSection town={town} winter={winter} autoPlay={params.get('play') === '1'} />
+    const tables = (
+      <>
+        {index.data ? <ByWinterTable index={index.data} /> : index.error ? <RetryLine message="Could not load the winter-by-winter counts." onRetry={index.reload} /> : <Skeleton className="h-64" />}
+        {index.data ? <TownWinterTable index={index.data} /> : null}
+      </>
+    )
+    panel = wide ? (
+      <div className="grid grid-cols-2 items-start gap-6">
+        <div className="min-w-0 space-y-6">{strip}</div>
+        <div className="min-w-0 space-y-6">{tables}</div>
+      </div>
+    ) : (
+      <div className="space-y-6">
+        {strip}
+        {tables}
+      </div>
+    )
+  } else if (tab === 'now') {
+    const soFar = <ThisWinter live={live} />
+    const liveNights = <LiveSections live={live} />
+    panel = wide ? (
+      <div className="grid grid-cols-2 items-start gap-6">
+        <div className="min-w-0 space-y-6">{soFar}</div>
+        <div className="min-w-0 space-y-6">{liveNights}</div>
+      </div>
+    ) : (
+      <div className="space-y-6">
+        {soFar}
+        {liveNights}
+      </div>
+    )
+  } else {
+    const a = acc.data
+    const first = a ? (
+      <>
+        <TruthCard acc={a} />
+        <ChanceChecked acc={a} />
+        <StationTable acc={a} />
+      </>
+    ) : acc.error ? (
+      <RetryLine message="Could not load the score for all stations." onRetry={acc.reload} />
+    ) : (
+      <Skeleton className="h-64" />
+    )
+    const second = (
+      <>
+        {a ? <RuleAndLines acc={a} /> : null}
+        {a ? <SelfCorrection acc={a} /> : null}
+        <Method acc={a} />
+      </>
+    )
+    panel = wide ? (
+      <div className="grid grid-cols-2 items-start gap-6">
+        <div className="min-w-0 space-y-6">{first}</div>
+        <div className="min-w-0 space-y-6">{second}</div>
+      </div>
+    ) : (
+      <div className="space-y-6">
+        {first}
+        {second}
       </div>
     )
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:space-y-8">
       {header}
-      {howTo}
-      {wallBlock}
-      {strip}
-      {truth}
-      {byWinter}
-      {rules}
-      {towns}
-      {chance}
-      {soFar}
-      {selfCorrection}
-      {liveNights}
-      {stations}
-      {method}
+      <Tabs tab={tab} onPick={pickTab} />
+      <div role="tabpanel" id="score-panel" aria-labelledby={`tab-${tab}`} key={tab} className="animate-fade">
+        {panel}
+      </div>
     </div>
   )
 }

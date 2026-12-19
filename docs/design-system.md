@@ -197,12 +197,28 @@ less motion.
 
 ### Screen changes on a laptop (19 Dec, late)
 
-The farming panel covers a phone's whole screen, so it is kept for the phone column (phones, and the phone-shaped
-set-up page on any screen). A full-width laptop page (Tonight, Winter test, How it works, What it does, a night)
-changes with a 280 ms fade and 10 px rise of the page, and a mustard line drawn under the top bar (`.page-in`,
+The farming panel covers a phone's whole screen, so it is kept for the phone column (phones, and the film's
+`?view=` capture pages on any screen). A full-width laptop page (every page: Tonight, Past days, How it works,
+What it does, a night, set-up) changes with a 280 ms fade and 10 px rise of the page, and a mustard line drawn under the top bar (`.page-in`,
 `.page-sweep` in `index.css`, chosen in `Layout.tsx`). The loading screen fills a laptop's width.
 
 The home page (`HomePage.tsx`, `#/home`, "What it does" in the laptop's top bar) is one column on a phone and a
 two-column hero with four- and three-card rows on a laptop. Its cards are white with a numbered chip (mustard for
 "At dusk", frost blue for "Next morning"); the only filled blocks are the hero, the evening's call in its band
-colour and the station's reading on ink. Its numbers come from the season file and the wall, never typed in.
+colour and the station's reading on ink. Its numbers come from the season file, never typed in.
+
+### Pages on a laptop, and the tabs (20 Dec)
+
+- **Names.** The score page's tab is "Past days" (it was "Winter test"). A phone has two bottom tabs, Tonight and
+  Past days; the laptop's top bar adds How it works and What it does.
+- **Tonight on a laptop** is the farmer's card as the page itself (card on the left; "Still running", the replay
+  and Past days tiles on the right). The record's counts are not repeated here: they live on Past days. A mustard
+  "Phone view" button at the top right puts the framed phone beside the page in a third of the width
+  (`minmax(360px, 30%)`); the choice is remembered on that computer.
+- **Past days** is four tabs, not one long page: All winters (how to read it, the wall), One winter (the strip,
+  winter by winter, town by town), This winter (so far, live nights, morning answers), How accurate (the truth
+  check, chance checked, stations, the simple rule, self-correction, method). The tab is in the address
+  (`?tab=`); links written for the long page (`?section=`, `?town=`) open the tab that holds what they named.
+  On a phone the four tabs are a two-by-two block, so none is hidden off the edge.
+- **Set-up on a laptop** is two columns: what happens next on the left, the form on the right.
+- **The home page** says what the product is: the promise, one real evening, "At dusk", "Next morning". No counts.

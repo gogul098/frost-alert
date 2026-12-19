@@ -8,13 +8,17 @@ import { useWide } from '../lib/useWide'
 import { FarmTransition } from './FarmTransition'
 import { BrandMark, FlowIcon, GridIcon, InfoIcon, MoonIcon, UserIcon } from './Icons'
 
+// The phone's two tabs: tonight's card and the past days it was checked on.
 const TABS = [
   { to: '/', label: 'Tonight', icon: MoonIcon, end: true },
-  { to: '/score', label: 'Winter test', icon: GridIcon, end: false },
-  { to: '/about', label: 'How it works', icon: FlowIcon, end: false },
+  { to: '/score', label: 'Past days', icon: GridIcon, end: false },
 ]
-// The laptop's top bar has room for one more: the page that says what the app does.
-const DESK_TABS = [...TABS, { to: '/home', label: 'What it does', icon: InfoIcon, end: false }]
+// The laptop's top bar has room for the two pages that explain: how it is built, and what the app is.
+const DESK_TABS = [
+  ...TABS,
+  { to: '/about', label: 'How it works', icon: FlowIcon, end: false },
+  { to: '/home', label: 'What it does', icon: InfoIcon, end: false },
+]
 
 /** The app's brand link. `narrow` forces the phone's small promise line (a real phone below 380 px shows it at 10 px). */
 export function BrandLink({ narrow = false }: { narrow?: boolean }) {
@@ -50,7 +54,7 @@ export function SetupLink() {
 export function TabList({ activeTo }: { activeTo?: string }) {
   const loc = useLocation()
   return (
-    <ul className="grid grid-cols-3">
+    <ul className="grid grid-cols-2">
       {TABS.map(({ to, label, icon: Icon, end }) => (
         <li key={to}>
           <NavLink
@@ -73,15 +77,9 @@ export function TabList({ activeTo }: { activeTo?: string }) {
 
 export function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation()
-  // At 1024 px and up these routes use the width (capture modes with ?view= stay phone-shaped for the film).
+  // At 1024 px and up every page uses the width (capture modes with ?view= stay phone-shaped for the film).
   const capture = new URLSearchParams(loc.search).has('view')
-  const desk =
-    !capture &&
-    (loc.pathname === '/' ||
-      loc.pathname.startsWith('/score') ||
-      loc.pathname.startsWith('/about') ||
-      loc.pathname.startsWith('/night') ||
-      loc.pathname.startsWith('/home'))
+  const desk = !capture
   // A full-width page on a laptop changes with a short fade and a line under the top bar. The farming panel that
   // covers a phone's screen (FarmTransition) is kept for the phone column, where it fills the whole screen.
   const calm = useWide() && desk

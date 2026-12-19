@@ -111,6 +111,9 @@ describe('screen changes', () => {
     expect(screen.getByText('page').parentElement!.className).toBe('page-in')
     expect(screen.queryByTestId('farm-transition')).toBeNull()
     expect(screen.getByRole('link', { name: 'What it does' }).getAttribute('href')).toBe('/home')
+    // The laptop's top bar: the phone's two tabs, then the two pages that explain.
+    const bar = screen.getAllByRole('navigation', { name: 'Main' })[0]
+    expect([...bar.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Tonight', 'Past days', 'How it works', 'What it does'])
   })
 
   it('on a phone the farming panel plays as before', async () => {
@@ -118,11 +121,14 @@ describe('screen changes', () => {
     render(shell(await getConfig(), '/home'))
     expect(screen.getByTestId('farm-transition')).toBeTruthy()
     expect(screen.queryByTestId('page-sweep')).toBeNull()
+    // The phone's bottom tabs are two: tonight and the past days. "How it works" is for the laptop.
+    const tabs = screen.getAllByRole('navigation', { name: 'Main' }).at(-1)!
+    expect([...tabs.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Tonight', 'Past days'])
   })
 
-  it('a laptop page that stays phone-shaped (set-up) keeps the panel', async () => {
+  it('a film capture view (?view=) stays phone-shaped on a laptop and keeps the panel', async () => {
     screenIs(true)
-    render(shell(await getConfig(), '/setup'))
+    render(shell(await getConfig(), '/night/2026-01-10?view=morning'))
     expect(screen.getByTestId('farm-transition')).toBeTruthy()
     expect(screen.queryByTestId('page-sweep')).toBeNull()
   })

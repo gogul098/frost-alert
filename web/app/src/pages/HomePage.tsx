@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
-import { getSeason, getWall } from '../api'
+import { getSeason } from '../api'
 import { BandIcon, BrandMark, ChevronRight, DownloadIcon, SunriseIcon } from '../components/Icons'
 import { Skeleton } from '../components/ui'
-import { WallTotals } from '../components/Wall'
 import { BAND, obsC } from '../lib/bands'
 import { useConfig } from '../lib/config'
 import { addDays, fmtDate } from '../lib/dates'
@@ -12,8 +11,9 @@ import { useAsync } from '../lib/useAsync'
 import { useWide } from '../lib/useWide'
 
 /**
- * What the app does and the way in. A phone reads it as one column; a laptop gets the same blocks side by side.
- * The numbers on this page come from the data files (the hero night's row, the wall's totals), never typed here.
+ * What the product is, and the way in: the promise, one real evening as the example, then what happens at dusk and
+ * the next morning. The record's counts live on the Past days page, not here. A phone reads it as one column; a
+ * laptop gets the same blocks side by side. The example's numbers come from that night's row, never typed here.
  */
 type Use = { title: string; hi: string; text: string }
 
@@ -107,7 +107,6 @@ export function HomePage() {
   const apk = isStandalone() ? undefined : (import.meta.env.VITE_APK_URL as string | undefined)
   const install = useInstall()
   const wide = useWide()
-  const wall = useAsync(getWall, 'wall')
   // On a phone the way in is the app; on a laptop it is tonight's card.
   const main = 'btn bg-accent text-white hover:bg-accent-deep'
   const quiet = 'btn bg-surface'
@@ -172,24 +171,13 @@ export function HomePage() {
         cols="sm:grid-cols-2 lg:grid-cols-3"
       />
 
-      <section aria-labelledby="record-h" className="card flex flex-col gap-4 p-5 lg:gap-6 lg:p-10">
-        <div>
-          <h2 id="record-h" className="text-h1 font-bold">
-            The record, misses included
-          </h2>
-          <p className="mt-2 max-w-[62ch] text-base text-ink-2 lg:text-lg">
-            Every call it would have made is on the wall, each one checked against the station’s reading the next morning.
-          </p>
-        </div>
-        {wall.data ? <WallTotals wall={wall.data} size={wide ? 'lg' : 'sm'} /> : wall.loading ? <Skeleton className="h-24 w-full" /> : null}
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Link to="/wall" className={quiet}>
-            Every call, on the wall
-          </Link>
-          <Link to="/score" className={quiet}>
-            How the score is counted
-          </Link>
-        </div>
+      <section aria-label="Where to go next" className="flex flex-col gap-3 sm:flex-row">
+        <Link to="/setup" className={quiet}>
+          Set up my field
+        </Link>
+        <Link to="/score" className={quiet}>
+          See the past days
+        </Link>
       </section>
     </div>
   )

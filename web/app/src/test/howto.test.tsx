@@ -69,15 +69,18 @@ describe('the 2 × 2 counts come from the data', () => {
     expect(screen.getByText(/These counts compare our evening call with the station’s thermometer\. They do not say whether frost formed on any field\./)).toBeTruthy()
   })
 
-  it('on #/score the top 2 × 2 equals the wall tiles, and the strip 2 × 2 equals the strip tiles', async () => {
+  it('on #/score the top 2 × 2 equals the wall tiles, and on the "One winter" tab the strip 2 × 2 equals the strip tiles', async () => {
     const cfg = await getConfig()
-    const { container } = render(
-      <ConfigProvider value={cfg}>
-        <MemoryRouter initialEntries={['/score']}>
-          <ScorePage />
-        </MemoryRouter>
-      </ConfigProvider>,
-    )
+    const page = (path: string) =>
+      render(
+        <ConfigProvider value={cfg}>
+          <MemoryRouter initialEntries={[path]}>
+            <ScorePage />
+          </MemoryRouter>
+        </ConfigProvider>,
+      )
+    const first = page('/score')
+    let container = first.container
     await screen.findByRole('button', { name: 'Show the worst winter' })
     const top = container.querySelector<HTMLElement>('[data-howto="full"]')!
     const tiles = [...container.querySelectorAll('dl dd')].map((d) => d.textContent)
@@ -93,6 +96,8 @@ describe('the 2 × 2 counts come from the data', () => {
     const firstCounts = container.querySelector('dl')!
     expect(top.compareDocumentPosition(firstCounts) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
+    first.unmount()
+    container = page('/score?tab=winter').container
     const strip = await screen.findByRole('region', { name: 'How to read the squares' })
     const tile = (label: string) => container.querySelector(`[data-counter="${label}"] p`)!.textContent
     const s = shown(strip)
