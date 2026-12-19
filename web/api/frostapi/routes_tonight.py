@@ -42,7 +42,8 @@ def tonight(req: Request) -> dict:
         "report": forecast.report_status(farmer["cellId"], night, farmer_id),
         "run": run_summary(run),
     }
-    return http.reply(200, card, max_age=_max_age(status, archived))
+    # the card holds the farmer's profile: private, so it never sits in a shared cache
+    return http.reply(200, card, max_age=_max_age(status, archived), private=True)
 
 
 def _night(req: Request, run_id: str | None) -> str:

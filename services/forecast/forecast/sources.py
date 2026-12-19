@@ -281,7 +281,10 @@ def area_label(cell_id: str) -> str:
 
 # ---------------------------------------------------------------- live
 def _http_get(url: str, timeout: float) -> bytes:
-    with urllib.request.urlopen(url, timeout=timeout) as response:
+    if not url.startswith("https://"):
+        raise ValueError(f"only https addresses are fetched, not {url[:40]}")
+    # Only https, to a fixed host, so bandit B310 (file:// or custom schemes) does not apply.
+    with urllib.request.urlopen(url, timeout=timeout) as response:  # noqa: S310  # nosec B310
         return response.read()
 
 

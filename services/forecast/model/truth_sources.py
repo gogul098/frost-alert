@@ -71,8 +71,11 @@ class FetchError(Exception):
 
 # ---------------------------------------------------------------- HTTP (polite, cached)
 def _http_get(url: str, timeout: float = TIMEOUT_S) -> str:
+    if not url.startswith("https://"):
+        raise ValueError(f"only https addresses are fetched, not {url[:40]}")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    # Only https, to a fixed host, so bandit B310 (file:// or custom schemes) does not apply.
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310  # nosec B310
         return r.read().decode("utf-8", "replace")
 
 

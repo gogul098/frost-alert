@@ -56,8 +56,11 @@ def parse_synop_min(text: str, morning: str | None = None) -> float | None:
 
 
 def _get(url: str) -> str:
+    if not url.startswith("https://"):
+        raise ValueError(f"only https addresses are fetched, not {url[:40]}")
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
+    # Only https, to a fixed host, so bandit B310 (file:// or custom schemes) does not apply.
+    with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:  # noqa: S310  # nosec B310
         return response.read().decode("utf-8", "replace")
 
 
