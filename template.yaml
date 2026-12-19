@@ -274,7 +274,9 @@ Resources:
   FrostAppRole:
     Type: AWS::IAM::Role
     Properties:
-      Description: Shared by frost-api, frost-forecast-steps, frost-advisory-steps and frost-field-retrain.
+      # Also used by frost-field-retrain. The wording below is left as first deployed: the deploy role
+      # (frost-cfn-exec) may not change a role's description, and an edit here fails the stack update.
+      Description: Shared by frost-api, frost-forecast-steps and frost-advisory-steps.
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
         Statement:
