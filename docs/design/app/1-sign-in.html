@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Frost Alert app design · Sign in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#111;text-decoration:none}a:hover{color:#111}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes cut{from{transform:translateY(0)}to{transform:translateY(-105%)}}
+@keyframes swing{from{transform:scale(.2)}to{transform:scale(1)}}
+.tr{animation:cut .9s .3s cubic-bezier(.7,0,.2,1) both}.sk{animation:swing .5s ease-out both}
+@media (prefers-reduced-motion: reduce){.tr,.sk,.g{animation:none}}
+</style>
+<style>html{background:#D9DDD2}body{display:flex;justify-content:center;padding:24px 0}</style>
+</head>
+<body>
+<!-- Design mockup, 390 x 844. Sample numbers only, not results. Not the shipped app. -->
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F2F4EC; color: #111111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="position: relative; height: 372px; background: #FFC93C; border-bottom: 3px solid #111111; padding: 28px 24px 0; box-sizing: border-box; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 40px; height: 40px; border: 3px solid #111111; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111111">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Frost Alert</div>
+    </div>
+    <h1 style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.02; letter-spacing: -0.02em">One call at dusk for your field.</h1>
+    <svg role="img" aria-label="A moon over rows of young crops" width="390" height="170" viewBox="0 20 390 170" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 0; bottom: 0">
+      <circle cx="322" cy="56" r="24" fill="#FFFFFF"/>
+      <path d="M-10 190C60 120 150 110 200 190M90 190c50-60 140-70 200-0M190 190c50-50 130-60 210 0"/>
+      <path d="M40 150v-22M40 136c0-9-7-13-15-13 0 9 7 13 15 13ZM40 132c0-9 7-13 15-13 0 9-7 13-15 13Z" fill="#2FA36B"/><path d="M150 128v-22M150 114c0-9-7-13-15-13 0 9 7 13 15 13ZM150 110c0-9 7-13 15-13 0 9-7 13-15 13Z" fill="#2FA36B"/><path d="M250 132v-22M250 118c0-9-7-13-15-13 0 9 7 13 15 13ZM250 114c0-9 7-13 15-13 0 9-7 13-15 13Z" fill="#2FA36B"/><path d="M340 150v-22M340 136c0-9-7-13-15-13 0 9 7 13 15 13ZM340 132c0-9 7-13 15-13 0 9-7 13-15 13Z" fill="#2FA36B"/>
+    </svg>
+  </div>
+  <div style="flex: 1; padding: 20px 24px 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em">1 · CHOOSE YOUR LANGUAGE <span style="font-family: 'Noto Sans Devanagari', sans-serif; letter-spacing: 0; font-size: 13px">· भाषा चुनें</span></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      
+        <button aria-pressed="true" style="height: 60px; border: 3px solid #111111; border-radius: 16px; background: #2FA36B; box-shadow: 4px 4px 0 #111111; font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 700; font-size: 20px">हिन्दी</button>
+      
+        <button aria-pressed="false" style="height: 60px; border: 3px solid #111111; border-radius: 16px; background: #FFFFFF; box-shadow: none; font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 700; font-size: 20px">English</button>
+      
+    </div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; margin-top: 6px">2 · SIGN IN <span style="font-family: 'Noto Sans Devanagari', sans-serif; letter-spacing: 0; font-size: 13px">· अंदर आएँ</span></div>
+    <a href="2-set-up.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 62px; border: 3px solid #111111; border-radius: 16px; background: #FFFFFF; box-shadow: 6px 6px 0 #111111; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">
+      <span aria-hidden="true" style="width: 30px; height: 30px; border: 3px solid #111111; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; background: #8ED1FF">G</span>
+      Continue with Google
+    </a>
+    <p style="margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: #3D4438">One tap, no password to remember. We keep your name, your field’s place and your crops, and you can delete them at any time.</p>
+    <a href="4-tonight.html" style="margin-top: auto; min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 15px; text-decoration: underline">Look at a demo field first</a>
+  </div>
+  <div class="tr" aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; pointer-events: none; display: flex; align-items: center; justify-content: center; background: #2FA36B; border-bottom: 3px solid #111111; transform: translateY(-105%)"><svg class="sk" width="170" height="170" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform: scale(1)"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg></div>
+</div>
+</body>
+</html>

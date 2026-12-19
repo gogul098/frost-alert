@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Frost Alert app design · First-time set-up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#111;text-decoration:none}a:hover{color:#111}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes cut{from{transform:translateY(0)}to{transform:translateY(-105%)}}
+@keyframes swing{from{transform:scale(.2)}to{transform:scale(1)}}
+.tr{animation:cut .9s .3s cubic-bezier(.7,0,.2,1) both}.sk{animation:swing .5s ease-out both}
+@media (prefers-reduced-motion: reduce){.tr,.sk,.g{animation:none}}
+</style>
+<style>html{background:#D9DDD2}body{display:flex;justify-content:center;padding:24px 0}</style>
+</head>
+<body>
+<!-- Design mockup, 390 x 844. Sample numbers only, not results. Not the shipped app. -->
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F2F4EC; color: #111111; font-family: Inter, system-ui, sans-serif; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 40px; height: 40px; border: 3px solid #111111; border-radius: 12px; background: #FFC93C; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111111">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Frost Alert</div>
+    </div>
+  <h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.05">Welcome, Gurpreet.</h1>
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div><div style="font-size: 16px">Three small steps and you are set.</div><div style="font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 500; font-size: 15px">तीन छोटे कदम, बस।</div></div>
+    <div role="img" aria-label="0 of 3 steps done" style="display: flex; gap: 2px"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg></div>
+  </div>
+  <div style="border: 3px solid #111111; border-radius: 18px; background: #FFFFFF; box-shadow: 5px 5px 0 #111111; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div style="flex: none; width: 52px; height: 52px; border: 3px solid #111111; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5c0 5.3 7 11.5 7 11.5Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      </div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.2">Share your location</div>
+        <div style="font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 500; font-size: 14px">अपनी जगह बताएँ</div>
+        <div style="font-size: 12.5px; line-height: 1.35; color: #2B2A1F; margin-top: 2px">So we read the forecast for your square of land.</div>
+      </div>
+      <button style="flex: none; min-width: 78px; height: 48px; border: 3px solid #111111; border-radius: 12px; background: #8ED1FF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">Allow</button>
+    </div>
+  <div style="border: 3px solid #111111; border-radius: 18px; background: #FFFFFF; box-shadow: 5px 5px 0 #111111; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div style="flex: none; width: 52px; height: 52px; border: 3px solid #111111; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>
+      </div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.2">Get the dusk alert</div>
+        <div style="font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 500; font-size: 14px">शाम की सूचना पाएँ</div>
+        <div style="font-size: 12.5px; line-height: 1.35; color: #2B2A1F; margin-top: 2px">One alert on evenings with frost risk.</div>
+      </div>
+      <button style="flex: none; min-width: 78px; height: 48px; border: 3px solid #111111; border-radius: 12px; background: #8ED1FF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">Allow</button>
+    </div>
+  <div style="border: 3px solid #111111; border-radius: 18px; background: #FFFFFF; box-shadow: 5px 5px 0 #111111; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div style="flex: none; width: 52px; height: 52px; border: 3px solid #111111; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l7-3 9 4-2 10-9 2-5-4Z"/><path d="M8 10h8M7.5 13.5h8"/></svg>
+      </div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.2">Mark your field and crop</div>
+        <div style="font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 500; font-size: 14px">खेत और फसल चुनें</div>
+        <div style="font-size: 12.5px; line-height: 1.35; color: #2B2A1F; margin-top: 2px">Draw the field on a map and pick what you sowed.</div>
+      </div>
+      <a href="3-my-field.html" style="flex: none; min-width: 72px; height: 48px; border: 3px solid #111111; border-radius: 12px; background: #FFC93C; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">Start</a>
+    </div>
+  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; margin-top: 4px">PHONE NUMBER (OPTIONAL)
+    <input type="tel" placeholder="98765 43210" style="height: 52px; box-sizing: border-box; border: 3px solid #111111; border-radius: 14px; background: #FFFFFF; padding: 0 12px; font: 600 16px Inter, sans-serif; color: #111111; letter-spacing: 0">
+  </label>
+  <div style="font-size: 12.5px; line-height: 1.4; color: #3D4438">Only kept so a village volunteer can reach you. It is not checked yet.</div>
+  <a href="4-tonight.html" style="margin-top: auto; min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 15px; text-decoration: underline">Skip for now</a>
+  <div class="tr" aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; pointer-events: none; display: flex; align-items: center; justify-content: center; background: #2FA36B; border-bottom: 3px solid #111111; transform: translateY(-105%)"><svg class="sk" width="170" height="170" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform: scale(1)"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg></div>
+</div>
+</body>
+</html>
