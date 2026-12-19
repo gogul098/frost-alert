@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Frost Alert app design · Tonight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#111;text-decoration:none}a:hover{color:#111}
+button{font:inherit;color:inherit;cursor:pointer}
+@keyframes cut{from{transform:translateX(0)}to{transform:translateX(135%)}}
+@keyframes swing{from{transform:rotate(-85deg)}to{transform:rotate(40deg)}}
+.tr{animation:cut .9s .25s cubic-bezier(.7,0,.2,1) both}.sk{animation:swing .75s ease-in-out both}
+@media (prefers-reduced-motion: reduce){.tr,.sk,.g{animation:none}}
+</style>
+<style>html{background:#D9DDD2}body{display:flex;justify-content:center;padding:24px 0}</style>
+</head>
+<body>
+<!-- Design mockup, 390 x 844. Sample numbers only, not results. Not the shipped app. -->
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F2F4EC; color: #111111; font-family: Inter, system-ui, sans-serif; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 40px; height: 40px; border: 3px solid #111111; border-radius: 12px; background: #FFC93C; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111111">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Frost Alert</div>
+    </div>
+    <button aria-label="Switch language" style="height: 44px; padding: 0 14px; border: 3px solid #111111; border-radius: 999px; background: #FFFFFF; font-weight: 600; font-size: 14px; font-family: 'Noto Sans Devanagari', Inter, sans-serif">हिन्दी · EN</button>
+  </div>
+
+  <a href="3-my-field.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 3px solid #111111; border-radius: 14px; background: #FFFFFF">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3-4 6-4 9 0 3-4 6-4 9 0"/><path d="M3 14c3-4 6-4 9 0 3-4 6-4 9 0"/></svg>
+    <span style="font-weight: 600; font-size: 15px; flex: 1">North field · Potato · day 62</span>
+    <span style="font-size: 13px; color: #3D4438">Change</span>
+  </a>
+
+  <div style="position: relative; border: 3px solid #111111; border-radius: 18px; background: #FF7A66; box-shadow: 6px 6px 0 #111111; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 4px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em">TONIGHT · SAT 19 DEC</div>
+    <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 104px; line-height: 0.95; letter-spacing: -0.04em">71%</div>
+    <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">High frost risk</div>
+    <div style="font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 500; font-size: 16px">पाले का ज़्यादा खतरा</div>
+    <svg aria-hidden="true" width="92" height="92" viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 14px; top: 14px"><path d="M24 4v40M6.7 14l34.6 20M41.3 14 6.7 34"/><path d="m19 8 5 5 5-5M19 40l5-5 5 5M8 20l7-1-2-7M40 28l-7 1 2 7M40 20l-7-1 2-7M8 28l7 1-2 7"/></svg>
+  </div>
+
+  <div style="border: 3px solid #111111; border-radius: 18px; background: #FFC93C; box-shadow: 6px 6px 0 #111111; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em">WHAT TO DO</div>
+      <div style="font-size: 13px; font-weight: 600; padding: 4px 10px; border: 2px solid #111111; border-radius: 999px; background: #FFFFFF">Before 8 PM</div>
+    </div>
+    <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.2">Move your next potato watering to this evening. Keep it light.</div>
+    <div style="font-size: 13px; color: #2B2A1F">Source: PAU advisory. Never an extra watering.</div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; border: 3px solid #111111; border-radius: 18px; background: #FFFFFF; padding: 10px 14px">
+    <button aria-label="Play the voice note in Hindi" style="width: 48px; height: 48px; border: 3px solid #111111; border-radius: 50%; background: #2FA36B; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111111; padding: 0">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#111111"><path d="M8 5v14l11-7Z"/></svg>
+    </button>
+    <div style="flex: 1">
+      <div style="font-weight: 600; font-size: 15px">Voice note · Hindi</div>
+      <div style="font-size: 13px; color: #3D4438">15 seconds</div>
+    </div>
+    <svg aria-hidden="true" width="70" height="28" viewBox="0 0 70 28" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"><path d="M3 14v0M11 9v10M19 4v20M27 10v8M35 6v16M43 11v6M51 3v22M59 9v10M67 13v2"/></svg>
+  </div>
+
+  <a href="5-season.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; font-size: 14px; text-decoration: underline">Last night: we said 12%, the station read 6.8 °C<span aria-hidden="true">→</span></a>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; border-top: 3px solid #111111; background: #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="4-tonight.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 600; font-size: 13px; background: #8ED1FF; border-right: 3px solid #111111">Tonight</a>
+    <a href="3-my-field.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 600; font-size: 13px; border-right: 3px solid #111111">My field</a>
+    <a href="5-season.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 600; font-size: 13px">Season</a>
+  </div>
+  <div class="tr" aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; pointer-events: none; display: flex; align-items: center; justify-content: center; justify-content: flex-start; background: #FFC93C; border-left: 3px solid #111111; transform: translateX(135%)"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; inset: 0"><defs><g id="w"><path d="M0 0v-300"/><path d="M0-300c-14-10-14-30 0-44 14 14 14 34 0 44ZM0-262c-22-4-30-22-24-40 18 4 28 20 24 40ZM0-262c22-4 30-22 24-40-18 4-28 20-24 40ZM0-222c-22-4-30-22-24-40 18 4 28 20 24 40ZM0-222c22-4 30-22 24-40-18 4-28 20-24 40Z" fill="#FFFFFF"/></g></defs><use href="#w" x="70" y="844"/><use href="#w" x="150" y="800"/><use href="#w" x="230" y="844"/><use href="#w" x="310" y="790"/><use href="#w" x="110" y="470"/><use href="#w" x="270" y="440"/></svg><svg class="sk" width="190" height="190" viewBox="0 0 64 64" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="position: relative; margin-left: -60px; transform: rotate(40deg); transform-origin: 30% 85%"><path d="M22 46C14 26 28 8 50 8 36 14 28 28 30 44Z" fill="#FFFFFF"/><path d="M26 45 16 60" stroke-width="7"/></svg></div>
+</div>
+</body>
+</html>
