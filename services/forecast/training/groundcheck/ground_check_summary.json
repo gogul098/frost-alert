@@ -1,0 +1,392 @@
+{
+ "nights": 6780,
+ "coldNights": 248,
+ "filesPresent": {
+  "both": 6596,
+  "terraOnly": 44,
+  "aquaOnly": 100,
+  "neither": 40
+ },
+ "T1_byBand": {
+  "green": {
+   "nights": 6300,
+   "clearView": 1619,
+   "groundLe0": 0,
+   "share": 0.0
+  },
+  "amber": {
+   "nights": 384,
+   "clearView": 102,
+   "groundLe0": 0,
+   "share": 0.0
+  },
+  "red": {
+   "nights": 96,
+   "clearView": 31,
+   "groundLe0": 0,
+   "share": 0.0
+  }
+ },
+ "T2_byAirMin": {
+  "airMinLe4": {
+   "nights": 248,
+   "clearView": 47,
+   "groundLe0": 0,
+   "share": 0.0
+  },
+  "airMinAbove4": {
+   "nights": 6532,
+   "clearView": 1705,
+   "groundLe0": 0,
+   "share": 0.0
+  }
+ },
+ "T3_clearView": {
+  "all": {
+   "nights": 6780,
+   "clearView": 1752,
+   "groundLe0": 0,
+   "share": 0.0
+  },
+  "cold": {
+   "nights": 248,
+   "clearView": 47,
+   "groundLe0": 0,
+   "share": 0.0
+  },
+  "other": {
+   "nights": 6532,
+   "clearView": 1705,
+   "groundLe0": 0,
+   "share": 0.0
+  }
+ },
+ "T4_byWinter": {
+  "2022-23": {
+   "byBand": {
+    "green": {
+     "nights": 1554,
+     "clearView": 415,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "amber": {
+     "nights": 178,
+     "clearView": 49,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "red": {
+     "nights": 68,
+     "clearView": 22,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   },
+   "byAirMin": {
+    "airMinLe4": {
+     "nights": 122,
+     "clearView": 29,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "airMinAbove4": {
+     "nights": 1678,
+     "clearView": 457,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   }
+  },
+  "2023-24": {
+   "byBand": {
+    "green": {
+     "nights": 1364,
+     "clearView": 327,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "amber": {
+     "nights": 16,
+     "clearView": 3,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "red": {
+     "nights": 0,
+     "clearView": 0,
+     "groundLe0": 0,
+     "share": null
+    }
+   },
+   "byAirMin": {
+    "airMinLe4": {
+     "nights": 27,
+     "clearView": 4,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "airMinAbove4": {
+     "nights": 1353,
+     "clearView": 326,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   }
+  },
+  "2024-25": {
+   "byBand": {
+    "green": {
+     "nights": 1696,
+     "clearView": 454,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "amber": {
+     "nights": 98,
+     "clearView": 33,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "red": {
+     "nights": 6,
+     "clearView": 1,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   },
+   "byAirMin": {
+    "airMinLe4": {
+     "nights": 37,
+     "clearView": 3,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "airMinAbove4": {
+     "nights": 1763,
+     "clearView": 485,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   }
+  },
+  "2025-26": {
+   "byBand": {
+    "green": {
+     "nights": 1686,
+     "clearView": 423,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "amber": {
+     "nights": 92,
+     "clearView": 17,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "red": {
+     "nights": 22,
+     "clearView": 8,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   },
+   "byAirMin": {
+    "airMinLe4": {
+     "nights": 62,
+     "clearView": 11,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "airMinAbove4": {
+     "nights": 1738,
+     "clearView": 437,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   }
+  }
+ },
+ "T5_gap": {
+  "all": {
+   "n": 1752,
+   "median": -1.55,
+   "q1": -2.95,
+   "q3": -0.29
+  },
+  "cold": {
+   "n": 47,
+   "median": -2.11,
+   "q1": -3.85,
+   "q3": -1.29
+  }
+ },
+ "T6": {
+  "groundLe0Nights": 0,
+  "calledAmberOrRed": 0,
+  "calledRed": 0,
+  "airMinLe4": 0,
+  "clearViewAmberOrRedCalls": 133,
+  "withGroundLe0": 0
+ },
+ "secondary": {
+  "s1LeMinus1": {
+   "byBand": {
+    "green": {
+     "nights": 6300,
+     "clearView": 1619,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "amber": {
+     "nights": 384,
+     "clearView": 102,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "red": {
+     "nights": 96,
+     "clearView": 31,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   },
+   "byAirMin": {
+    "airMinLe4": {
+     "nights": 248,
+     "clearView": 47,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "airMinAbove4": {
+     "nights": 6532,
+     "clearView": 1705,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   }
+  },
+  "s2Med3x3Le0": {
+   "byBand": {
+    "green": {
+     "nights": 6300,
+     "clearView": 1472,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "amber": {
+     "nights": 384,
+     "clearView": 99,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "red": {
+     "nights": 96,
+     "clearView": 31,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   },
+   "byAirMin": {
+    "airMinLe4": {
+     "nights": 248,
+     "clearView": 46,
+     "groundLe0": 0,
+     "share": 0.0
+    },
+    "airMinAbove4": {
+     "nights": 6532,
+     "clearView": 1556,
+     "groundLe0": 0,
+     "share": 0.0
+    }
+   }
+  },
+  "s3RelaxedLe0": {
+   "byBand": {
+    "green": {
+     "nights": 6300,
+     "clearView": 4716,
+     "groundLe0": 15,
+     "share": 0.0032
+    },
+    "amber": {
+     "nights": 384,
+     "clearView": 256,
+     "groundLe0": 9,
+     "share": 0.0352
+    },
+    "red": {
+     "nights": 96,
+     "clearView": 76,
+     "groundLe0": 5,
+     "share": 0.0658
+    }
+   },
+   "byAirMin": {
+    "airMinLe4": {
+     "nights": 248,
+     "clearView": 211,
+     "groundLe0": 21,
+     "share": 0.0995
+    },
+    "airMinAbove4": {
+     "nights": 6532,
+     "clearView": 4837,
+     "groundLe0": 8,
+     "share": 0.0017
+    }
+   }
+  }
+ },
+ "viewTimeLocalSolarHours": {
+  "aqua_2022-23": {
+   "n": 28,
+   "median": 1.65,
+   "q1": 1.5,
+   "q3": 2.6
+  },
+  "aqua_2023-24": {
+   "n": 37,
+   "median": 2.3,
+   "q1": 2.05,
+   "q3": 2.55
+  },
+  "aqua_2024-25": {
+   "n": 48,
+   "median": 2.65,
+   "q1": 2.32,
+   "q3": 2.9
+  },
+  "aqua_2025-26": {
+   "n": 27,
+   "median": 3.5,
+   "q1": 3.0,
+   "q3": 3.7
+  },
+  "terra_2022-23": {
+   "n": 55,
+   "median": 21.9,
+   "q1": 21.4,
+   "q3": 22.2
+  },
+  "terra_2023-24": {
+   "n": 55,
+   "median": 21.7,
+   "q1": 21.5,
+   "q3": 21.8
+  },
+  "terra_2024-25": {
+   "n": 64,
+   "median": 21.3,
+   "q1": 20.92,
+   "q3": 21.67
+  },
+  "terra_2025-26": {
+   "n": 48,
+   "median": 20.9,
+   "q1": 20.5,
+   "q3": 21.28
+  }
+ }
+}

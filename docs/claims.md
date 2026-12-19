@@ -46,6 +46,21 @@ made the call. To print one, run from `services/forecast/training`:
 | X5 | Winter 2023-24: the wall says 2 of 27, the held-out-winter table says 1 of 27 | `strips.all.2023-24` (wall); `lowoTable.2023-24` (table) | Two different tests. The wall's strips hold out the town **and** the winter (each strip has its own fit). The table holds out only the winter (one fit for all 20 towns). They give different calls on a few nights. Quote each with its own test, and never mix them. |
 | X4 | December: 5 mornings within ±0.5 °C of the line (2 cold) | `retro.2026-12.nearLine` | Three cold mornings are too few to judge the model either way. |
 
+### Ground check (second check against the ground; see `services/forecast/GROUND_CHECK.md`)
+
+Numbers come from `services/forecast/training/groundcheck/ground_check_summary.json` and `imd_check.json`.
+Print them with: `python3 -c "import json;t=json.load(open('services/forecast/training/groundcheck/ground_check_summary.json'));print(t['T3_clearView'],t['T1_byBand'],t['T2_byAirMin'],t['T5_gap'])"`
+
+| # | Sentence as it may be said | Number | Source |
+|---|---|---|---|
+| G1 | "Free satellite night temperatures of the ground cover all 20 stations, but the passes are around 10 pm and 2 to 3 am, and they see the ground clearly on only about one night in four." | Clear view on 1,752 of 6,780 station-nights; 47 of 248 cold nights | `T3_clearView` |
+| G2 | "On the 1,752 nights the satellite saw clearly, the ground was never at or below 0 °C at those hours, on red nights or any other. So this check can neither confirm nor rule out frost." | Ground at or below 0 °C: red 0 of 31, amber 0 of 102, green 0 of 1,619; lowest good reading 1.6 °C; satellite read 1.55 °C warmer than the station's dawn air minimum at the median (2.11 °C on cold nights) | `T1_byBand`, `T2_byAirMin`, `T5_gap` |
+| G3 | "IMD reported observed ground frost on 52 mornings for regions that contain our stations, almost all in Uttarakhand's hills. On the four that named plains regions, none of our stations there was at 4 °C or below." | 52 mornings: 48 name only Uttarakhand, 4 name plains subdivisions, none in 2022-23; station minima on those four mornings 4.7 to 7.4 °C; our calls 2 amber, 6 green | `imd_check.json` |
+
+Do not say: that the satellite observed, confirmed or ruled out frost; that any of this validates the 4 °C
+line; and never quote the looser-quality ordering (red 5 of 76, amber 9 of 256, green 15 of 4,716) as a
+result: 26 of its 29 hits are at one station.
+
 ### Never say
 
 - That it **beats the 5 °C rule at catching cold nights**. At equal alerts it catches about the same (M9).
