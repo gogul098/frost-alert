@@ -69,7 +69,7 @@ describe('the 2 × 2 counts come from the data', () => {
     expect(screen.getByText(/These counts compare our evening call with the station’s thermometer\. They do not say whether frost formed on any field\./)).toBeTruthy()
   })
 
-  it('on #/score the top 2 × 2 equals the wall tiles, and on the "One winter" tab the strip 2 × 2 equals the strip tiles', async () => {
+  it('on #/score the top 2 × 2 holds the wall’s own counts once, and on the "One winter" tab the strip 2 × 2 equals the strip tiles', async () => {
     const cfg = await getConfig()
     const page = (path: string) =>
       render(
@@ -83,18 +83,21 @@ describe('the 2 × 2 counts come from the data', () => {
     let container = first.container
     await screen.findByRole('button', { name: 'Show the worst winter' })
     const top = container.querySelector<HTMLElement>('[data-howto="full"]')!
-    const tiles = [...container.querySelectorAll('dl dd')].map((d) => d.textContent)
     const w = clone<Wall>(wallSample)
-    // WallTotals order: evenings, cold nights, caught, missed, false alarms.
+    const n = (x: number) => x.toLocaleString('en-IN')
     expect(shown(top)).toEqual({
-      hit: tiles[2],
-      miss: tiles[3],
-      falseAlarm: tiles[4],
-      quiet: (w.totals.nights - w.totals.caught - w.totals.missed - w.totals.falseAlarms).toLocaleString('en-IN'),
+      hit: n(w.totals.caught),
+      miss: n(w.totals.missed),
+      falseAlarm: n(w.totals.falseAlarms),
+      quiet: n(w.totals.nights - w.totals.caught - w.totals.missed - w.totals.falseAlarms),
     })
-    // The block sits above the first counts on the page.
-    const firstCounts = container.querySelector('dl')!
-    expect(top.compareDocumentPosition(firstCounts) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // The four counts are not repeated as tiles on this tab; one line adds the two totals the 2 × 2 lacks.
+    expect(container.querySelector('dl')).toBeNull()
+    const line = screen.getByTestId('wall-line')
+    expect(line.textContent).toContain(`${n(w.totals.nights)} evenings, ${n(w.totals.coldNights)} of them cold nights.`)
+    expect(line.textContent).toContain(`a frost risk of ${Math.round(w.amberLine * 100)}% or more`)
+    // The block sits above the line and the wall.
+    expect(top.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
     first.unmount()
     container = page('/score?tab=winter').container

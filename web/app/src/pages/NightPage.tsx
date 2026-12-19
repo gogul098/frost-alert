@@ -23,7 +23,7 @@ function StationCall({ row, season }: { row: SeasonNight; season: Season }) {
     <article className="card overflow-hidden">
       <div className={`${b.fill} px-5 pb-5 pt-4`}>
         <p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90">
-          The 6 PM call for {season.name} · {fmtDate(row.date, { year: true })}
+          The evening call for {season.name} · {fmtDate(row.date, { year: true })}
         </p>
         <div className="mt-4 flex items-center gap-2">
           <BandIcon band={row.band} size={24} strokeWidth={2.2} />
@@ -89,7 +89,7 @@ export function NightPage() {
   const view = params.get('view')
   const wide = useWide()
   const morningFirst = view === 'morning'
-  // Evening view (film shot 2): only the card as the farmer saw it at 6 PM, no morning answer, no run button.
+  // Evening view (film shot 2): only the card as the farmer saw it that evening, no morning answer, no run button.
   const evening = view === 'evening'
   const demoTown = town === cfg.season.town && winter === cfg.season.winter
   const farmerId = cfg.season.farmerIds[crop]
@@ -251,7 +251,7 @@ export function NightPage() {
   const titleBlock = (
       <div>
         <ReplayTag date={date} />
-        <h1 className="mt-3 text-h1 font-bold">{fmtDate(date, { year: true })}, 6 PM</h1>
+        <h1 className="mt-3 text-h1 font-bold">{fmtDate(date, { year: true })}, evening</h1>
         <p className="mt-1 text-base text-ink-2">{place}. The call made with only that day’s forecast, and what the station saw next morning.</p>
       </div>
   )

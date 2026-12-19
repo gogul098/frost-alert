@@ -46,9 +46,9 @@ function at(iso: string) {
   vi.setSystemTime(new Date(iso))
 }
 
-function renderAt(liveSince: string) {
+function renderAt(liveSince: string, hindiFirst = false) {
   const cfg = clone<Config>(configSample)
-  cfg.features.hindiFirst = false
+  cfg.features.hindiFirst = hindiFirst
   cfg.liveSince = liveSince
   return render(
     <ConfigProvider value={cfg}>
@@ -153,6 +153,34 @@ describe('Tonight at any hour (fixed clock, mocked API)', () => {
     expect(screenRegion.className).toContain('overflow-y-auto')
     expect(screenRegion.className).toContain('overscroll-contain')
     expect(screen.getByTestId('phone-time').textContent).toBe('5:00')
+    vi.unstubAllGlobals()
+  })
+
+  it('with Hindi first, a laptop’s page opens in English and the phone beside it in Hindi; each keeps its own switch', async () => {
+    at('2026-12-20T17:00:00+05:30')
+    vi.stubGlobal('matchMedia', vi.fn((q: string) => ({ matches: q.includes('min-width: 1024px'), media: q, addEventListener() {}, removeEventListener() {} })))
+    tonightMock.mockImplementation(async ({ date }) => card(date ?? '2026-12-20', { checked: false }))
+    liveMock.mockResolvedValue(live([{ date: '2026-12-20', issuedAt: '2026-12-20T16:31:00+05:30', trigger: 'schedule' }]))
+    renderAt('2026-12-18', true)
+    await screen.findByRole('article', { name: /frost risk$/ })
+    // Which language a card is in shows on its own switch.
+    const pressed = (root: HTMLElement) => within(root).getAllByRole('button', { pressed: true }).map((x) => x.textContent)
+    const page = screen.getByRole('group', { name: /language|भाषा/i }).parentElement!
+    expect(pressed(page)).toEqual(['English'])
+    fireEvent.click(screen.getByRole('button', { name: 'Phone view' }))
+    const phone = await screen.findByRole('region', { name: 'Phone screen' })
+    expect(pressed(phone)).toEqual(['हिन्दी'])
+    expect(pressed(page)).toEqual(['English'])
+    // Switching the phone to English leaves the page's own choice alone.
+    fireEvent.click(within(phone).getByRole('button', { name: 'English' }))
+    expect(pressed(phone)).toEqual(['English'])
+    expect(localStorage.getItem('frostAlert.lang')).toBe('en')
+    expect(localStorage.getItem('frostAlert.lang.laptop')).toBeNull()
+    // And the page's switch is kept under its own name.
+    fireEvent.click(within(page).getByRole('button', { name: 'हिन्दी' }))
+    expect(pressed(page)).toEqual(['हिन्दी'])
+    expect(localStorage.getItem('frostAlert.lang.laptop')).toBe('hi')
+    expect(localStorage.getItem('frostAlert.lang')).toBe('en')
     vi.unstubAllGlobals()
   })
 })
