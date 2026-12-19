@@ -142,7 +142,8 @@ def subscription(farmer_id: str) -> dict | None:
 def _post(endpoint: str, headers: dict) -> int:
     request = urllib.request.Request(endpoint, data=b"", method="POST", headers=headers)  # noqa: S310 - https, known host
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:  # noqa: S310
+        # endpoint_problem() has passed this address, so bandit B310 (file:// or custom schemes) does not apply.
+        with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:  # noqa: S310  # nosec B310
             return response.status
     except urllib.error.HTTPError as err:
         return err.code

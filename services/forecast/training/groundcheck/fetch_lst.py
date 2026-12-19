@@ -106,7 +106,8 @@ def fetch(url: str, data: bytes | None = None, headers: dict | None = None, trie
         N_REQ[0] += 1
         try:
             req = urllib.request.Request(url, data=data, headers=hdr)
-            with urllib.request.urlopen(req, timeout=60) as r:
+            # Fixed https STAC and SAS hosts, so bandit B310 (file:// or custom schemes) does not apply.
+            with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310  # nosec B310
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 404):
