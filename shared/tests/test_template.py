@@ -122,9 +122,15 @@ def test_the_site_sends_its_security_headers(resources):
 def test_the_api_answers_only_the_site_unless_local_development_is_switched_on():
     template = yaml.load((ROOT / "template.yaml").read_text(), Loader=_TaggedLoader)
     assert template["Parameters"]["LocalDevOrigins"]["Default"] == "off"
-    origins = template["Resources"]["HttpApi"]["Properties"]["CorsConfiguration"]["AllowOrigins"]["!If"]
-    condition, when_on, when_off = origins
-    assert condition == "LocalDev"
     assert template["Conditions"]["LocalDev"] == {"!Equals": [{"!Ref": "LocalDevOrigins"}, "on"]}
-    assert when_off == [{"!Sub": "https://main.${AmplifyApp.DefaultDomain}"}], "by default only the Amplify site"
-    assert all("localhost" not in str(origin) for origin in when_off) and any("localhost" in str(o) for o in when_on)
+    # A list with one !If per local address. An !If around the whole list does not deploy: SAM makes it the
+    # CORS block itself and API Gateway refuses the import.
+    origins = template["Resources"]["HttpApi"]["Properties"]["CorsConfiguration"]["AllowOrigins"]
+    assert isinstance(origins, list), "one !If per address, never one around the list"
+    always = [o for o in origins if "!If" not in o]
+    assert always == [{"!Sub": "https://main.${AmplifyApp.DefaultDomain}"}], "by default only the Amplify site"
+    switched = [o["!If"] for o in origins if "!If" in o]
+    assert switched, "the local addresses are behind the switch"
+    for condition, when_on, when_off in switched:
+        assert condition == "LocalDev" and when_on.startswith("http://localhost:")
+        assert when_off == {"!Ref": "AWS::NoValue"}, "switched off, the address is not in the list at all"

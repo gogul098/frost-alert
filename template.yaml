@@ -105,10 +105,12 @@ Resources:
         ThrottlingRateLimit: 5
         ThrottlingBurstLimit: 5  # with rate 5, leaves the pipeline its 3 of the account's 10 executions
       CorsConfiguration:
-        AllowOrigins: !If
-          - LocalDev
-          - [!Sub "https://main.${AmplifyApp.DefaultDomain}", http://localhost:5173, http://localhost:5187]
-          - [!Sub "https://main.${AmplifyApp.DefaultDomain}"]
+        # One !If per address, not one around the list: SAM turns an !If around the whole list into the CORS
+        # block itself, and API Gateway then refuses the import ("CORS Scheme is malformed").
+        AllowOrigins:
+          - !Sub "https://main.${AmplifyApp.DefaultDomain}"
+          - !If [LocalDev, "http://localhost:5173", !Ref "AWS::NoValue"]
+          - !If [LocalDev, "http://localhost:5187", !Ref "AWS::NoValue"]
         AllowMethods: [GET, POST, OPTIONS]
         AllowHeaders: [content-type]
         MaxAge: 600
