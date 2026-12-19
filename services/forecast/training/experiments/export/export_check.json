@@ -1,0 +1,18 @@
+{
+ "maxAbsDiff": {
+  "frostProb": 5.551115123125783e-16,
+  "tminC": 3.552713678800501e-15,
+  "sdC": 2.220446049250313e-16,
+  "frostProbViaModelEmosPy": 5.551115123125783e-16
+ },
+ "nightsChecked": 6780,
+ "tolerance": 1e-06,
+ "msPerArea": 0.003662541974335909,
+ "areasTimed": 1000,
+ "fileLoadMs": 0.09012495866045356,
+ "limitMsPerArea": 50.0,
+ "fileBytes": 3766,
+ "standardLibraryOnly": true,
+ "parameters": 22,
+ "pass": true
+}

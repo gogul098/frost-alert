@@ -1,0 +1,6344 @@
+{
+ "protocol": {
+  "file": "services/forecast/RESEARCH.md",
+  "commit": "4fb89fe3561b183c43fbb9f09a1b4cefdbb35ed6",
+  "registered": "2026-12-18T19:31:56+05:30"
+ },
+ "run": {
+  "started": "2026-12-18T19:44:44+05:30",
+  "finished": "2026-12-18T19:47:45+05:30",
+  "seconds": 180.2,
+  "headCommit": "4fb89fe3561b183c43fbb9f09a1b4cefdbb35ed6",
+  "workingTree": "uncommitted: this experiments/ folder and the two benchmark test files",
+  "seed": 20261218,
+  "bootstrapResamples": 10000,
+  "fullRuns": 1,
+  "python": "3.12.16",
+  "packages": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scipy": "1.18.1",
+   "lightgbm": "4.7.0"
+  }
+ },
+ "data": {
+  "rows": 6780,
+  "prevMissing": 186,
+  "prevMissingSourceSubset": 92,
+  "prevObsMissingSynop": 86,
+  "prevForecastMissing": 100,
+  "coldNights": 248,
+  "sourceSubsetNights": 4420,
+  "sourceSubsetCold": 119
+ },
+ "baselineReproduction": {
+  "ok": true,
+  "rows": [
+   {
+    "design": "LOSO",
+    "subset": "all",
+    "nights": 6780,
+    "cold": 248,
+    "brierSkill": 0.21897986382769918,
+    "publishedBrierSkill": 0.219,
+    "equalAlerts": 152,
+    "caught": 73,
+    "ruleCaught": 68,
+    "publishedEqualAlerts": 152,
+    "publishedCaught": 73,
+    "publishedRuleCaught": 68,
+    "caughtAt15": 140,
+    "alertsAt15": 426,
+    "match": true
+   },
+   {
+    "design": "LOSO",
+    "subset": "source",
+    "nights": 4420,
+    "cold": 119,
+    "brierSkill": 0.24098457215000968,
+    "publishedBrierSkill": 0.241,
+    "equalAlerts": 117,
+    "caught": 47,
+    "ruleCaught": 49,
+    "publishedEqualAlerts": 117,
+    "publishedCaught": 47,
+    "publishedRuleCaught": 49,
+    "caughtAt15": 69,
+    "alertsAt15": 206,
+    "match": true
+   },
+   {
+    "design": "LOWO",
+    "subset": "all",
+    "nights": 6780,
+    "cold": 248,
+    "brierSkill": 0.23463888587829396,
+    "publishedBrierSkill": 0.2346,
+    "equalAlerts": 152,
+    "caught": 72,
+    "ruleCaught": 68,
+    "publishedEqualAlerts": 152,
+    "publishedCaught": 72,
+    "publishedRuleCaught": 68,
+    "caughtAt15": 152,
+    "alertsAt15": 482,
+    "match": true
+   },
+   {
+    "design": "LOWO",
+    "subset": "source",
+    "nights": 4420,
+    "cold": 119,
+    "brierSkill": 0.2552139596508549,
+    "publishedBrierSkill": 0.2552,
+    "equalAlerts": 117,
+    "caught": 55,
+    "ruleCaught": 49,
+    "publishedEqualAlerts": 117,
+    "publishedCaught": 55,
+    "publishedRuleCaught": 49,
+    "caughtAt15": 77,
+    "alertsAt15": 235,
+    "match": true
+   },
+   {
+    "design": "LOSAW",
+    "subset": "all",
+    "nights": 6780,
+    "cold": 248,
+    "brierSkill": 0.2198110024163462,
+    "publishedBrierSkill": 0.2198,
+    "equalAlerts": 152,
+    "caught": 71,
+    "ruleCaught": 68,
+    "publishedEqualAlerts": 152,
+    "publishedCaught": 71,
+    "publishedRuleCaught": 68,
+    "caughtAt15": 145,
+    "alertsAt15": 480,
+    "match": true
+   },
+   {
+    "design": "LOSAW",
+    "subset": "source",
+    "nights": 4420,
+    "cold": 119,
+    "brierSkill": 0.24034697548003747,
+    "publishedBrierSkill": null,
+    "equalAlerts": 117,
+    "caught": 51,
+    "ruleCaught": 49,
+    "publishedEqualAlerts": 117,
+    "publishedCaught": 51,
+    "publishedRuleCaught": 49,
+    "caughtAt15": 72,
+    "alertsAt15": 231,
+    "match": true
+   }
+  ],
+  "wallAt15": {
+   "caught": 145,
+   "cold": 248,
+   "alerts": 480,
+   "publishedCaught": 145,
+   "publishedCold": 248,
+   "publishedAlerts": 480,
+   "match": true
+  },
+  "tolerance": "Brier skill within 0.0005 of accuracy.json (4 decimals); counts exact"
+ },
+ "candidates": [
+  {
+   "id": "emos-v1",
+   "role": "production model (reference)",
+   "status": "run",
+   "settings": "fit_emos.Emos: 12 mean inputs, 3 spread inputs, min CRPS, L2 0.005"
+  },
+  {
+   "id": "rule-5C",
+   "role": "reference",
+   "status": "run",
+   "settings": "alert if forecast minimum <= 5 C (0/1)"
+  },
+  {
+   "id": "climatology",
+   "role": "reference",
+   "status": "run",
+   "settings": "training-fold cold-night rate"
+  },
+  {
+   "id": "C0",
+   "role": "reference (not a candidate)",
+   "status": "run",
+   "settings": "logistic on forecast minimum alone, 2 parameters, maximum likelihood"
+  },
+  {
+   "id": "C1",
+   "role": "candidate",
+   "status": "run",
+   "settings": "EMOS as emos-v1 plus mean inputs t20, prev_obs, prev_err, prev_missing; spread also on dpd20 = t20 - dew20; min CRPS, L2 0.005"
+  },
+  {
+   "id": "C2",
+   "role": "candidate",
+   "status": "run",
+   "settings": "emos-v1 inputs, threshold-weighted CRPS with weight 1{z <= 8 C}, L2 0.005"
+  },
+  {
+   "id": "C3",
+   "role": "candidate",
+   "status": "run",
+   "settings": "extended logistic regression, thresholds 2,3,4,5,6 C pooled, threshold term (q - 4), C1 mean inputs, L2 0.005 on input slopes"
+  },
+  {
+   "id": "C4-platt",
+   "role": "candidate",
+   "status": "run",
+   "settings": "emos-v1 then Platt scaling (2 parameters) fitted on out-of-fold training predictions (same design applied inside the training fold)"
+  },
+  {
+   "id": "C4-isotonic",
+   "role": "candidate (C4 variant)",
+   "status": "run",
+   "settings": "emos-v1 then isotonic regression (PAV) on the same out-of-fold predictions, merged to at most 12 steps"
+  },
+  {
+   "id": "C5",
+   "role": "candidate",
+   "status": "run",
+   "settings": "LightGBM, binary log loss at 4 C, depth 2 (4 leaves), 150 trees, learning rate 0.05, >= 40 nights per leaf, row subsample 0.7 every tree, monotone: chance non-increasing in tmin_fc, dew20, wind_night; C1 inputs plus dpd20 (coordinates already in); seed 20261218"
+  },
+  {
+   "id": "C5-platt",
+   "role": "candidate (C5 variant)",
+   "status": "run",
+   "settings": "C5 then Platt scaling on out-of-fold training predictions"
+  },
+  {
+   "id": "C6",
+   "role": "candidate",
+   "status": "not run",
+   "reason": "Not run. (1) Time box: GEFS 2 m temperature for 4 winters x ~90 days x 21 members needs on the order of 20,000 byte-range GRIB2 requests plus a GRIB2 decoder (eccodes) in the training virtualenv; the brief says to mark it not run rather than rush it. (2) As written it would use the 12 UTC run on D, initialised 17:30 IST, which is after the protocol's own 16:30 IST cut-off; a conforming version needs the 00 or 06 UTC run. (3) No live GEFS feed exists, so even a gain would be research only. Its gate (C1 not worse than emos-v1 on LOWO) is recorded in c6Gate."
+  },
+  {
+   "id": "BMA",
+   "role": "not tested (protocol)",
+   "status": "not run",
+   "reason": "Bayesian model averaging needs several comparable ensemble members; we have one forecast."
+  },
+  {
+   "id": "neural-distributional",
+   "role": "not tested (protocol)",
+   "status": "not run",
+   "reason": "A distributional neural network needs far more rows than 6,780 nights and 248 events."
+  },
+  {
+   "id": "QRF",
+   "role": "not tested (protocol)",
+   "status": "not run",
+   "reason": "Quantile regression forest leaves hold too few cold nights to estimate a 3.7% event."
+  },
+  {
+   "id": "analog",
+   "role": "not tested (protocol)",
+   "status": "not run",
+   "reason": "Analog methods need a long reforecast archive."
+  },
+  {
+   "id": "station-partial-pooling",
+   "role": "not tested (protocol)",
+   "status": "not run",
+   "reason": "Every design holds the station out, so a station effect can never be estimated for it."
+  }
+ ],
+ "parameters": {
+  "emos-v1": 17,
+  "C0": 2,
+  "C1": 22,
+  "C2": 17,
+  "C3": 18,
+  "C4-platt": 19,
+  "C4-isotonic": 41,
+  "C5": 1485,
+  "C5-platt": 1487,
+  "rule-5C": 1,
+  "climatology": 1,
+  "C6": null
+ },
+ "records": [
+  {
+   "model": "emos-v1",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.027707555068204482,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.21897986382769918,
+     "gainVsEmos": 0.0,
+     "auc": 0.9124446891729056,
+     "alertsAt15": 426,
+     "caughtAt15": 140,
+     "falseAlarmsPerTownWinterAt15": 3.575,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 73,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 345,
+       "said": 0.2727952133609951,
+       "happened": 0.2782608695652174,
+       "gap": 0.005465656204222291
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 81,
+       "said": 0.6706660359053184,
+       "happened": 0.5432098765432098,
+       "gap": 0.12745615936210852
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 202,
+       "said": 0.4987662388276027,
+       "happened": 0.4306930693069307,
+       "gap": 0.068073169520672
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -20.0,
+        "p05": -13.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -20.0,
+        "p05": -13.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.3692182814451441
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.020100408388049943,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.24098457215000968,
+     "gainVsEmos": 0.0,
+     "auc": 0.9308740003790402,
+     "alertsAt15": 206,
+     "caughtAt15": 69,
+     "falseAlarmsPerTownWinterAt15": 2.283333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 47,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 180,
+       "said": 0.2645759049591089,
+       "happened": 0.29444444444444445,
+       "gap": 0.029868539485335577
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 26,
+       "said": 0.6756556478663232,
+       "happened": 0.6153846153846154,
+       "gap": 0.06027103248170773
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 82,
+       "said": 0.4784972405689895,
+       "happened": 0.4634146341463415,
+       "gap": 0.015082606422648026
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -15.0,
+        "p05": -11.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -14.0,
+        "p05": -10.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.2661732208547973
+    }
+   },
+   "trainSkillMeanOverFolds": 0.2420751822213168,
+   "folds": 20
+  },
+  {
+   "model": "rule-5C",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.03893805309734513,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": -0.0975852419137142,
+     "gainVsEmos": -0.3165651057414134,
+     "auc": 0.630666890543824,
+     "alertsAt15": 152,
+     "caughtAt15": 68,
+     "falseAlarmsPerTownWinterAt15": 1.05,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 68,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -5,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 152,
+       "said": 1.0,
+       "happened": 0.4473684210526316,
+       "gap": 0.5526315789473684
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 152,
+       "said": 1.0,
+       "happened": 0.4473684210526316,
+       "gap": 0.5526315789473684
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.4828016015569892,
+        "p05": -0.4265004161309199,
+        "p95": -0.2308251223475478,
+        "median": -0.3165321357206139
+       },
+       "equalAlertDiff": {
+        "p01": -30.0,
+        "p05": -23.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.4187608868357572,
+        "p05": -0.38747230061019117,
+        "p95": -0.24955622871338098,
+        "median": -0.3155606796553917
+       },
+       "equalAlertDiff": {
+        "p01": -36.0,
+        "p05": -26.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.031221719457013575,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": -0.17896941665952815,
+     "gainVsEmos": -0.4199539888095378,
+     "auc": 0.6979772146012555,
+     "alertsAt15": 117,
+     "caughtAt15": 49,
+     "falseAlarmsPerTownWinterAt15": 1.1333333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 49,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 117,
+       "said": 1.0,
+       "happened": 0.4188034188034188,
+       "gap": 0.5811965811965811
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 117,
+       "said": 1.0,
+       "happened": 0.4188034188034188,
+       "gap": 0.5811965811965811
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.7940057282405762,
+        "p05": -0.6630935047607135,
+        "p95": -0.25533780332188827,
+        "median": -0.42254221161529326
+       },
+       "equalAlertDiff": {
+        "p01": -12.0,
+        "p05": -7.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.6452052912569632,
+        "p05": -0.5661882800958855,
+        "p95": -0.3028790998060162,
+        "median": -0.4179007246467422
+       },
+       "equalAlertDiff": {
+        "p01": -11.0,
+        "p05": -7.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": -0.10599619507215303,
+   "folds": 20
+  },
+  {
+   "model": "climatology",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.0354761084701303,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.0,
+     "gainVsEmos": -0.21897986382769918,
+     "auc": null,
+     "alertsAt15": 0,
+     "caughtAt15": 0,
+     "falseAlarmsPerTownWinterAt15": 0.0,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 0,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -73,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.2900877380492087,
+        "p05": -0.2699546903102501,
+        "p95": -0.1629289818597975,
+        "median": -0.21892227691126226
+       },
+       "equalAlertDiff": {
+        "p01": -114.0,
+        "p05": -102.0,
+        "p95": -51.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.3120454400184039,
+        "p05": -0.28520280291977557,
+        "p95": -0.1439795142252973,
+        "median": -0.2171232179485218
+       },
+       "equalAlertDiff": {
+        "p01": -127.0,
+        "p05": -110.0,
+        "p95": -47.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.026482213207427097,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.0,
+     "gainVsEmos": -0.24098457215000968,
+     "auc": null,
+     "alertsAt15": 0,
+     "caughtAt15": 0,
+     "falseAlarmsPerTownWinterAt15": 0.0,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 0,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -49,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.34219636367286993,
+        "p05": -0.3112646407435027,
+        "p95": -0.162291857187705,
+        "median": -0.23990336387113848
+       },
+       "equalAlertDiff": {
+        "p01": -87.0,
+        "p05": -75.0,
+        "p95": -28.950000000000728
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.33475461719180805,
+        "p05": -0.3089746547262619,
+        "p95": -0.15720035442485997,
+        "median": -0.23963443536068935
+       },
+       "equalAlertDiff": {
+        "p01": -82.0,
+        "p05": -72.0,
+        "p95": -31.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.0,
+   "folds": 20
+  },
+  {
+   "model": "C0",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02967739265461797,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.16345411223428452,
+     "gainVsEmos": -0.05552575159341466,
+     "auc": 0.8361432180036742,
+     "alertsAt15": 389,
+     "caughtAt15": 111,
+     "falseAlarmsPerTownWinterAt15": 3.475,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 66,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -7,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 370,
+       "said": 0.24407365980822618,
+       "happened": 0.2594594594594595,
+       "gap": 0.015385799651233295
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 19,
+       "said": 0.6000511920172634,
+       "happened": 0.7894736842105263,
+       "gap": 0.1894224921932629
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 95,
+       "said": 0.42374887702707775,
+       "happened": 0.5578947368421052,
+       "gap": 0.13414585981502747
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.11681528869920937,
+        "p05": -0.09967681958537544,
+        "p95": -0.005025179138147107,
+        "median": -0.05605777075379371
+       },
+       "equalAlertDiff": {
+        "p01": -31.0,
+        "p05": -24.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.11040816526897305,
+        "p05": -0.09422276147790348,
+        "p95": -0.015582602112585836,
+        "median": -0.054519947896808404
+       },
+       "equalAlertDiff": {
+        "p01": -37.0,
+        "p05": -28.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.020932442917203045,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.20956595458069893,
+     "gainVsEmos": -0.03141861756931075,
+     "auc": 0.9215806759811574,
+     "alertsAt15": 305,
+     "caughtAt15": 74,
+     "falseAlarmsPerTownWinterAt15": 3.85,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 48,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -1,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 289,
+       "said": 0.24338427542713081,
+       "happened": 0.20761245674740483,
+       "gap": 0.03577181867972598
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 16,
+       "said": 0.6040628254140861,
+       "happened": 0.875,
+       "gap": 0.27093717458591393
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 77,
+       "said": 0.4255795716314757,
+       "happened": 0.5324675324675324,
+       "gap": 0.10688796083605673
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.11491251391115802,
+        "p05": -0.0856696861804106,
+        "p95": 0.005508433223019642,
+        "median": -0.032207560265807816
+       },
+       "equalAlertDiff": {
+        "p01": -13.0,
+        "p05": -9.0,
+        "p95": 2.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.06876786491879801,
+        "p05": -0.05692602009264908,
+        "p95": -0.006545496891859139,
+        "median": -0.03168888899273731
+       },
+       "equalAlertDiff": {
+        "p01": -12.0,
+        "p05": -8.0,
+        "p95": 1.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.170904427464585,
+   "folds": 20
+  },
+  {
+   "model": "C1",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.021704803190696564,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.3881853414398233,
+     "gainVsEmos": 0.16920547761212412,
+     "auc": 0.9596335904628331,
+     "alertsAt15": 418,
+     "caughtAt15": 178,
+     "falseAlarmsPerTownWinterAt15": 3.0,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 98,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 25,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 295,
+       "said": 0.2758687568354371,
+       "happened": 0.3050847457627119,
+       "gap": 0.029215988927274783
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 123,
+       "said": 0.7279238996244807,
+       "happened": 0.7154471544715447,
+       "gap": 0.012476745152935953
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 237,
+       "said": 0.5596751214124976,
+       "happened": 0.5864978902953587,
+       "gap": 0.02682276888286106
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.08374774216954711,
+        "p05": 0.10820738076725152,
+        "p95": 0.22300174253710112,
+        "median": 0.16776802032288254
+       },
+       "equalAlertDiff": {
+        "p01": -8.0,
+        "p05": 0.0,
+        "p95": 50.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.11240607702613017,
+        "p05": 0.12944287225580173,
+        "p95": 0.21146526313433986,
+        "median": 0.16901495018484222
+       },
+       "equalAlertDiff": {
+        "p01": -2.0,
+        "p05": 5.0,
+        "p95": 39.0
+       }
+      }
+     },
+     "maeC": 1.0865395553958084
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.017086456303839027,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.35479500259264485,
+     "gainVsEmos": 0.11381043044263517,
+     "auc": 0.9585204925960153,
+     "alertsAt15": 223,
+     "caughtAt15": 85,
+     "falseAlarmsPerTownWinterAt15": 2.3,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 66,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 17,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 161,
+       "said": 0.26966434807714407,
+       "happened": 0.2795031055900621,
+       "gap": 0.009838757512918017
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 62,
+       "said": 0.6976359034084408,
+       "happened": 0.6451612903225806,
+       "gap": 0.05247461308586021
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 119,
+       "said": 0.5484175310653893,
+       "happened": 0.5714285714285714,
+       "gap": 0.023011040363182134
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.005782165159757963,
+        "p05": 0.0344690470274384,
+        "p95": 0.18295907498718825,
+        "median": 0.11026758266043801
+       },
+       "equalAlertDiff": {
+        "p01": 0.0,
+        "p05": 4.0,
+        "p95": 28.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.046369078842922205,
+        "p05": 0.06697088106302254,
+        "p95": 0.164138601015052,
+        "median": 0.11356526931876437
+       },
+       "equalAlertDiff": {
+        "p01": 1.0,
+        "p05": 5.0,
+        "p95": 28.0
+       }
+      }
+     },
+     "maeC": 1.0484383076467954
+    }
+   },
+   "trainSkillMeanOverFolds": 0.40354963677001693,
+   "folds": 20
+  },
+  {
+   "model": "C2",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.027880215328129166,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.21411291907613328,
+     "gainVsEmos": -0.004866944751565905,
+     "auc": 0.914123150544219,
+     "alertsAt15": 325,
+     "caughtAt15": 116,
+     "falseAlarmsPerTownWinterAt15": 2.6125,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 73,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 276,
+       "said": 0.25907214086595437,
+       "happened": 0.29347826086956524,
+       "gap": 0.034406120003610874
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 49,
+       "said": 0.6426418058055716,
+       "happened": 0.7142857142857143,
+       "gap": 0.07164390848014268
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 130,
+       "said": 0.47706118388679,
+       "happened": 0.49230769230769234,
+       "gap": 0.01524650842090236
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.031412297798943424,
+        "p05": -0.024534127250301088,
+        "p95": 0.02082493678358077,
+        "median": -0.005304247191730007
+       },
+       "equalAlertDiff": {
+        "p01": -22.0,
+        "p05": -14.0,
+        "p95": 5.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.027872241683827348,
+        "p05": -0.021256530385557738,
+        "p95": 0.014292162102110272,
+        "median": -0.0048784444616564795
+       },
+       "equalAlertDiff": {
+        "p01": -19.0,
+        "p05": -13.0,
+        "p95": 4.0
+       }
+      }
+     },
+     "maeC": 1.5707764246834097
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.02081108954364379,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.21414840290587212,
+     "gainVsEmos": -0.026836169244137564,
+     "auc": 0.9312882093083688,
+     "alertsAt15": 128,
+     "caughtAt15": 50,
+     "falseAlarmsPerTownWinterAt15": 1.3,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 46,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -3,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 112,
+       "said": 0.24335229347381185,
+       "happened": 0.3392857142857143,
+       "gap": 0.09593342081190245
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 16,
+       "said": 0.6438291428017325,
+       "happened": 0.75,
+       "gap": 0.10617085719826747
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 40,
+       "said": 0.47361158238241624,
+       "happened": 0.575,
+       "gap": 0.10138841761758371
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.054028542584832875,
+        "p05": -0.0474129859967785,
+        "p95": 0.0034775944318067038,
+        "median": -0.026654237584065037
+       },
+       "equalAlertDiff": {
+        "p01": -13.0,
+        "p05": -10.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.05755792419533276,
+        "p05": -0.049568374385689874,
+        "p95": 0.004643460514019404,
+        "median": -0.02700837283582256
+       },
+       "equalAlertDiff": {
+        "p01": -14.0,
+        "p05": -11.0,
+        "p95": 1.0
+       }
+      }
+     },
+     "maeC": 1.5002446614559493
+    }
+   },
+   "trainSkillMeanOverFolds": 0.24316447819807369,
+   "folds": 20
+  },
+  {
+   "model": "C3",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.022744652805713184,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.3588740764826722,
+     "gainVsEmos": 0.13989421265497304,
+     "auc": 0.9585483624044406,
+     "alertsAt15": 441,
+     "caughtAt15": 182,
+     "falseAlarmsPerTownWinterAt15": 3.2375,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 99,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 26,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 377,
+       "said": 0.2598684397558351,
+       "happened": 0.3421750663129973,
+       "gap": 0.0823066265571622
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 64,
+       "said": 0.6882266638603685,
+       "happened": 0.828125,
+       "gap": 0.13989833613963154
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 171,
+       "said": 0.4944495959422065,
+       "happened": 0.6491228070175439,
+       "gap": 0.15467321107533738
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.06363790587074312,
+        "p05": 0.08449029249805372,
+        "p95": 0.1895145484432941,
+        "median": 0.138247379946503
+       },
+       "equalAlertDiff": {
+        "p01": -8.0,
+        "p05": 0.0,
+        "p95": 53.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.08228668623457554,
+        "p05": 0.09887203139176341,
+        "p95": 0.18473563485610955,
+        "median": 0.13989127944403573
+       },
+       "equalAlertDiff": {
+        "p01": 1.0,
+        "p05": 7.0,
+        "p95": 39.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.018231436622341987,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.3115591782476522,
+     "gainVsEmos": 0.07057460609764254,
+     "auc": 0.9569867472680772,
+     "alertsAt15": 222,
+     "caughtAt15": 85,
+     "falseAlarmsPerTownWinterAt15": 2.283333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 62,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 13,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 202,
+       "said": 0.25598779112716913,
+       "happened": 0.3415841584158416,
+       "gap": 0.08559636728867248
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 20,
+       "said": 0.6205229400632281,
+       "happened": 0.8,
+       "gap": 0.179477059936772
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 78,
+       "said": 0.4361089886141124,
+       "happened": 0.6538461538461539,
+       "gap": 0.21773716523204145
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.002707839461180608,
+        "p05": 0.018805074134117944,
+        "p95": 0.1154791822925372,
+        "median": 0.06956012427625693
+       },
+       "equalAlertDiff": {
+        "p01": -2.0,
+        "p05": 1.0,
+        "p95": 23.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.010151565923670298,
+        "p05": 0.02738506527744339,
+        "p95": 0.11935317129037518,
+        "median": 0.07037976808328893
+       },
+       "equalAlertDiff": {
+        "p01": -3.0,
+        "p05": 1.0,
+        "p95": 24.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.386077282084626,
+   "folds": 20
+  },
+  {
+   "model": "C4-platt",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.027769107828243492,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.21724481557428565,
+     "gainVsEmos": -0.0017350482534135292,
+     "auc": 0.908335267566126,
+     "alertsAt15": 481,
+     "caughtAt15": 146,
+     "falseAlarmsPerTownWinterAt15": 4.1875,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 71,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 448,
+       "said": 0.25376932563201293,
+       "happened": 0.26339285714285715,
+       "gap": 0.009623531510844219
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 33,
+       "said": 0.6293441185741477,
+       "happened": 0.8484848484848485,
+       "gap": 0.21914072991070077
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 152,
+       "said": 0.4324801453142167,
+       "happened": 0.46710526315789475,
+       "gap": 0.034625117843678055
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.01939704277780857,
+        "p05": -0.014133270344669994,
+        "p95": 0.011896053324359598,
+        "median": -0.0020141039071933505
+       },
+       "equalAlertDiff": {
+        "p01": -21.0,
+        "p05": -14.049999999999955,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.020060830005138187,
+        "p05": -0.015131141505519908,
+        "p95": 0.013436141722300059,
+        "median": -0.0020357168298640194
+       },
+       "equalAlertDiff": {
+        "p01": -20.0,
+        "p05": -14.0,
+        "p95": -1.0
+       }
+      }
+     },
+     "maeC": 1.3692182814451441
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.02048747330364935,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.22636853864224926,
+     "gainVsEmos": -0.014616033507760418,
+     "auc": 0.9276287124940653,
+     "alertsAt15": 235,
+     "caughtAt15": 71,
+     "falseAlarmsPerTownWinterAt15": 2.7333333333333334,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 47,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 222,
+       "said": 0.23831387422415004,
+       "happened": 0.2702702702702703,
+       "gap": 0.031956396046120245
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 13,
+       "said": 0.6212819482439103,
+       "happened": 0.8461538461538461,
+       "gap": 0.2248718979099359
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 58,
+       "said": 0.42258569689438186,
+       "happened": 0.5172413793103449,
+       "gap": 0.094655682415963
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.035748940436416805,
+        "p05": -0.029154033605983284,
+        "p95": -0.0006509859631100188,
+        "median": -0.014679673344866364
+       },
+       "equalAlertDiff": {
+        "p01": -15.0,
+        "p05": -11.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.03421166066850542,
+        "p05": -0.02913389529093084,
+        "p95": 0.0029296647868511986,
+        "median": -0.014722916949259778
+       },
+       "equalAlertDiff": {
+        "p01": -14.0,
+        "p05": -10.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.2661732208547973
+    }
+   },
+   "trainSkillMeanOverFolds": 0.2383913648810883,
+   "folds": 20
+  },
+  {
+   "model": "C4-isotonic",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02770671399527534,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.21900357197849174,
+     "gainVsEmos": 2.3708150792556282e-05,
+     "auc": 0.8921494429409557,
+     "alertsAt15": 385,
+     "caughtAt15": 138,
+     "falseAlarmsPerTownWinterAt15": 3.0875,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 69,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -4,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 352,
+       "said": 0.30592144768705415,
+       "happened": 0.3181818181818182,
+       "gap": 0.012260370494764028
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 33,
+       "said": 0.8303486267222046,
+       "happened": 0.7878787878787878,
+       "gap": 0.04246983884341671
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 204,
+       "said": 0.4448722502477369,
+       "happened": 0.4166666666666667,
+       "gap": 0.028205583581070226
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.018412247035116822,
+        "p05": -0.012978945245628292,
+        "p95": 0.013578262802668165,
+        "median": -0.00018798242219016678
+       },
+       "equalAlertDiff": {
+        "p01": -26.0,
+        "p05": -19.0,
+        "p95": 5.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.013547787487199562,
+        "p05": -0.009526020452889493,
+        "p95": 0.009460400204233678,
+        "median": -0.00015665174322038864
+       },
+       "equalAlertDiff": {
+        "p01": -20.0,
+        "p05": -15.0,
+        "p95": 1.0
+       }
+      }
+     },
+     "maeC": 1.3692182814451441
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.020281897978173473,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.23413130846309738,
+     "gainVsEmos": -0.006853263686912303,
+     "auc": 0.913796674214908,
+     "alertsAt15": 179,
+     "caughtAt15": 67,
+     "falseAlarmsPerTownWinterAt15": 1.8666666666666667,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 45,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -4,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 168,
+       "said": 0.2963138410348123,
+       "happened": 0.34523809523809523,
+       "gap": 0.048924254203282946
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 11,
+       "said": 0.8575348663839713,
+       "happened": 0.8181818181818182,
+       "gap": 0.03935304820215302
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 85,
+       "said": 0.4285439220629755,
+       "happened": 0.43529411764705883,
+       "gap": 0.006750195584083352
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.030132948614318023,
+        "p05": -0.022119505163925208,
+        "p95": 0.007357218652049396,
+        "median": -0.006789427624427044
+       },
+       "equalAlertDiff": {
+        "p01": -19.0,
+        "p05": -15.0,
+        "p95": 3.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.023673718164647476,
+        "p05": -0.018944280095917372,
+        "p95": 0.00596820395311892,
+        "median": -0.006912434323931517
+       },
+       "equalAlertDiff": {
+        "p01": -18.0,
+        "p05": -14.0,
+        "p95": 3.0
+       }
+      }
+     },
+     "maeC": 1.2661732208547973
+    }
+   },
+   "trainSkillMeanOverFolds": 0.2515451979365752,
+   "folds": 20
+  },
+  {
+   "model": "C5",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02253848231243016,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.3646856071768184,
+     "gainVsEmos": 0.14570574334911923,
+     "auc": 0.9550574837524446,
+     "alertsAt15": 380,
+     "caughtAt15": 169,
+     "falseAlarmsPerTownWinterAt15": 2.6375,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 104,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 31,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 265,
+       "said": 0.27881743930737757,
+       "happened": 0.33584905660377357,
+       "gap": 0.057031617296396
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 115,
+       "said": 0.6778007942273943,
+       "happened": 0.6956521739130435,
+       "gap": 0.017851379685649205
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 218,
+       "said": 0.5388966287209127,
+       "happened": 0.5825688073394495,
+       "gap": 0.04367217861853678
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.06240379775367629,
+        "p05": 0.0861205430295676,
+        "p95": 0.19959786542701627,
+        "median": 0.14407671649524129
+       },
+       "equalAlertDiff": {
+        "p01": -3.0,
+        "p05": 5.0,
+        "p95": 56.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.0887213710415385,
+        "p05": 0.1043330190874505,
+        "p95": 0.18999606583160883,
+        "median": 0.1455588215705595
+       },
+       "equalAlertDiff": {
+        "p01": 5.0,
+        "p05": 12.0,
+        "p95": 46.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.017943874165721716,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.32241788006263583,
+     "gainVsEmos": 0.08143330791262615,
+     "auc": 0.9520983003757187,
+     "alertsAt15": 198,
+     "caughtAt15": 79,
+     "falseAlarmsPerTownWinterAt15": 1.9833333333333334,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 63,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 14,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 150,
+       "said": 0.2754768269167165,
+       "happened": 0.31333333333333335,
+       "gap": 0.037856506416616864
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 48,
+       "said": 0.6474023650565691,
+       "happened": 0.6666666666666666,
+       "gap": 0.019264301610097512
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 107,
+       "said": 0.497583949537664,
+       "happened": 0.5420560747663551,
+       "gap": 0.044472125228691095
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.0015110738811316196,
+        "p05": 0.02513219131217077,
+        "p95": 0.12819364128368385,
+        "median": 0.08021464531599591
+       },
+       "equalAlertDiff": {
+        "p01": -2.0,
+        "p05": 2.0,
+        "p95": 24.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.022098863861347875,
+        "p05": 0.03973890460759737,
+        "p95": 0.1259689121410183,
+        "median": 0.0811479740664906
+       },
+       "equalAlertDiff": {
+        "p01": -1.0,
+        "p05": 3.0,
+        "p95": 24.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.5332841638494255,
+   "folds": 20
+  },
+  {
+   "model": "C5-platt",
+   "design": "LOSO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02255126188503761,
+     "brierReference": 0.0354761084701303,
+     "brierSkill": 0.36432537678068555,
+     "gainVsEmos": 0.14534551295298637,
+     "auc": 0.9555377496394919,
+     "alertsAt15": 435,
+     "caughtAt15": 175,
+     "falseAlarmsPerTownWinterAt15": 3.25,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 105,
+      "emos": 73,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 32,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 296,
+       "said": 0.27655688912284876,
+       "happened": 0.2668918918918919,
+       "gap": 0.009664997230956873
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 139,
+       "said": 0.6898131990446276,
+       "happened": 0.6906474820143885,
+       "gap": 0.0008342829697609577
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 245,
+       "said": 0.5583828024626282,
+       "happened": 0.5510204081632653,
+       "gap": 0.007362394299362918
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.053066971673923824,
+        "p05": 0.07972883705024379,
+        "p95": 0.20265252273281148,
+        "median": 0.14356724451677302
+       },
+       "equalAlertDiff": {
+        "p01": -1.0,
+        "p05": 6.9500000000000455,
+        "p95": 56.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.08794702116835297,
+        "p05": 0.10439391053672066,
+        "p95": 0.18837378056537818,
+        "median": 0.14547353808339186
+       },
+       "equalAlertDiff": {
+        "p01": 5.0,
+        "p05": 12.0,
+        "p95": 49.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.018007137923404283,
+     "brierReference": 0.026482213207427097,
+     "brierSkill": 0.32002896501286104,
+     "gainVsEmos": 0.07904439286285136,
+     "auc": 0.9527821358722517,
+     "alertsAt15": 234,
+     "caughtAt15": 83,
+     "falseAlarmsPerTownWinterAt15": 2.5166666666666666,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 62,
+      "emos": 47,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 13,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 174,
+       "said": 0.2729212548471605,
+       "happened": 0.2471264367816092,
+       "gap": 0.02579481806555131
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 60,
+       "said": 0.6596923894323048,
+       "happened": 0.6666666666666666,
+       "gap": 0.0069742772343618364
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 122,
+       "said": 0.518761406378091,
+       "happened": 0.5081967213114754,
+       "gap": 0.010564685066615565
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.01520302807727702,
+        "p05": 0.012103317729036138,
+        "p95": 0.13164745843317663,
+        "median": 0.07741812295346068
+       },
+       "equalAlertDiff": {
+        "p01": -2.0,
+        "p05": 1.0,
+        "p95": 23.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.01516316618166106,
+        "p05": 0.0349226945153996,
+        "p95": 0.12228788912364642,
+        "median": 0.07877198970540311
+       },
+       "equalAlertDiff": {
+        "p01": -2.0,
+        "p05": 2.0,
+        "p95": 22.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.5341396976299554,
+   "folds": 20
+  },
+  {
+   "model": "emos-v1",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.027211611430342664,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.23463888587829396,
+     "gainVsEmos": 0.0,
+     "auc": 0.9201147452738874,
+     "alertsAt15": 482,
+     "caughtAt15": 152,
+     "falseAlarmsPerTownWinterAt15": 4.125,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 72,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 386,
+       "said": 0.2722117690665754,
+       "happened": 0.25906735751295334,
+       "gap": 0.01314441155362206
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 96,
+       "said": 0.6832257273546158,
+       "happened": 0.5416666666666666,
+       "gap": 0.1415590606879492
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 229,
+       "said": 0.5117488368651819,
+       "happened": 0.4497816593886463,
+       "gap": 0.06196717747653563
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -22.0,
+        "p05": -15.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -21.0,
+        "p05": -15.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.359674028348043
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.0196663972947822,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.2552139596508549,
+     "gainVsEmos": 0.0,
+     "auc": 0.931927107043701,
+     "alertsAt15": 235,
+     "caughtAt15": 77,
+     "falseAlarmsPerTownWinterAt15": 2.6333333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 55,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 205,
+       "said": 0.25743237406886443,
+       "happened": 0.28780487804878047,
+       "gap": 0.030372503979916032
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 30,
+       "said": 0.6778826197439912,
+       "happened": 0.6,
+       "gap": 0.07788261974399124
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 87,
+       "said": 0.4908407106037366,
+       "happened": 0.5057471264367817,
+       "gap": 0.014906415833045084
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -6.0,
+        "p05": -3.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -5.0,
+        "p05": -2.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.264922219597081
+    }
+   },
+   "trainSkillMeanOverFolds": 0.2400926437210393,
+   "folds": 4
+  },
+  {
+   "model": "rule-5C",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.03893805309734513,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": -0.09518217164763243,
+     "gainVsEmos": -0.3298210575259264,
+     "auc": 0.630666890543824,
+     "alertsAt15": 152,
+     "caughtAt15": 68,
+     "falseAlarmsPerTownWinterAt15": 1.05,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 68,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -4,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 152,
+       "said": 1.0,
+       "happened": 0.4473684210526316,
+       "gap": 0.5526315789473684
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 152,
+       "said": 1.0,
+       "happened": 0.4473684210526316,
+       "gap": 0.5526315789473684
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.4866916766921233,
+        "p05": -0.43099569402454707,
+        "p95": -0.24733007897461332,
+        "median": -0.32948552835216394
+       },
+       "equalAlertDiff": {
+        "p01": -31.0,
+        "p05": -23.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.4312509179876451,
+        "p05": -0.4006613478371386,
+        "p95": -0.2631466276090933,
+        "median": -0.3286599502160291
+       },
+       "equalAlertDiff": {
+        "p01": -35.0,
+        "p05": -26.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.031221719457013575,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": -0.18239759213297857,
+     "gainVsEmos": -0.4376115517838335,
+     "auc": 0.6979772146012555,
+     "alertsAt15": 117,
+     "caughtAt15": 49,
+     "falseAlarmsPerTownWinterAt15": 1.1333333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 49,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -6,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 117,
+       "said": 1.0,
+       "happened": 0.4188034188034188,
+       "gap": 0.5811965811965811
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 117,
+       "said": 1.0,
+       "happened": 0.4188034188034188,
+       "gap": 0.5811965811965811
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.7877531352212017,
+        "p05": -0.6662265941364026,
+        "p95": -0.2813127847098804,
+        "median": -0.4395415546605224
+       },
+       "equalAlertDiff": {
+        "p01": -21.0,
+        "p05": -16.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.6602498062522838,
+        "p05": -0.5844422660916502,
+        "p95": -0.31944258963086575,
+        "median": -0.4349808354176474
+       },
+       "equalAlertDiff": {
+        "p01": -18.0,
+        "p05": -15.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": -0.11354555435565261,
+   "folds": 4
+  },
+  {
+   "model": "climatology",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.035553950845241836,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.0,
+     "gainVsEmos": -0.23463888587829396,
+     "auc": null,
+     "alertsAt15": 0,
+     "caughtAt15": 0,
+     "falseAlarmsPerTownWinterAt15": 0.0,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 11,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -61,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.3061966246953794,
+        "p05": -0.286887698609301,
+        "p95": -0.17159492035589644,
+        "median": -0.23520510542667245
+       },
+       "equalAlertDiff": {
+        "p01": -106.0,
+        "p05": -92.0,
+        "p95": -37.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.3289574963713966,
+        "p05": -0.3031825302626104,
+        "p95": -0.15670658367331092,
+        "median": -0.2328763198318115
+       },
+       "equalAlertDiff": {
+        "p01": -116.0,
+        "p05": -98.0,
+        "p95": -36.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.026405432203808324,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.0,
+     "gainVsEmos": -0.2552139596508549,
+     "auc": null,
+     "alertsAt15": 0,
+     "caughtAt15": 0,
+     "falseAlarmsPerTownWinterAt15": 0.0,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 10,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -45,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.3531796464100704,
+        "p05": -0.32330662852817627,
+        "p95": -0.17277994061665095,
+        "median": -0.2544743268918639
+       },
+       "equalAlertDiff": {
+        "p01": -82.0,
+        "p05": -71.0,
+        "p95": -23.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.3489537453643157,
+        "p05": -0.32354075959688455,
+        "p95": -0.17045981548844433,
+        "median": -0.2539338725515168
+       },
+       "equalAlertDiff": {
+        "p01": -78.0,
+        "p05": -67.0,
+        "p95": -26.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.0,
+   "folds": 4
+  },
+  {
+   "model": "C0",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.03020340593743822,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.1504908675576817,
+     "gainVsEmos": -0.08414801832061225,
+     "auc": 0.7892651314619837,
+     "alertsAt15": 408,
+     "caughtAt15": 109,
+     "falseAlarmsPerTownWinterAt15": 3.7375,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 70,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 388,
+       "said": 0.25036946515449193,
+       "happened": 0.23711340206185566,
+       "gap": 0.013256063092636272
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 20,
+       "said": 0.6007783553149363,
+       "happened": 0.85,
+       "gap": 0.2492216446850637
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 113,
+       "said": 0.41723097078507987,
+       "happened": 0.5221238938053098,
+       "gap": 0.1048929230202299
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.16549727792081406,
+        "p05": -0.14299908176281123,
+        "p95": -0.014966668234443044,
+        "median": -0.08429096177133641
+       },
+       "equalAlertDiff": {
+        "p01": -33.0,
+        "p05": -23.0,
+        "p95": 7.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.14458029358923452,
+        "p05": -0.1266048190175514,
+        "p95": -0.039709245466719126,
+        "median": -0.08332613125306991
+       },
+       "equalAlertDiff": {
+        "p01": -35.0,
+        "p05": -25.0,
+        "p95": 5.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.02119136407071123,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.19746194998259092,
+     "gainVsEmos": -0.05775200966826399,
+     "auc": 0.9279716071501839,
+     "alertsAt15": 354,
+     "caughtAt15": 82,
+     "falseAlarmsPerTownWinterAt15": 4.533333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 49,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -6,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 339,
+       "said": 0.24690467248828546,
+       "happened": 0.20058997050147492,
+       "gap": 0.046314701986810536
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 15,
+       "said": 0.5894403383765913,
+       "happened": 0.9333333333333333,
+       "gap": 0.3438929949567421
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 93,
+       "said": 0.4093863279371904,
+       "happened": 0.4838709677419355,
+       "gap": 0.07448463980474512
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.15090320148640926,
+        "p05": -0.11770874889771318,
+        "p95": -0.018190763018762036,
+        "median": -0.05818618352933607
+       },
+       "equalAlertDiff": {
+        "p01": -21.0,
+        "p05": -16.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.10316735545408136,
+        "p05": -0.08922457715928099,
+        "p95": -0.030179450430851653,
+        "median": -0.05826957215339767
+       },
+       "equalAlertDiff": {
+        "p01": -18.0,
+        "p05": -15.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.1797577943912748,
+   "folds": 4
+  },
+  {
+   "model": "C1",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.021495600773079472,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.3954089415647539,
+     "gainVsEmos": 0.16077005568645997,
+     "auc": 0.9600138523991071,
+     "alertsAt15": 430,
+     "caughtAt15": 179,
+     "falseAlarmsPerTownWinterAt15": 3.1375,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 101,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 29,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 300,
+       "said": 0.2802564643501533,
+       "happened": 0.2866666666666667,
+       "gap": 0.0064102023165134026
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 130,
+       "said": 0.7379788613095933,
+       "happened": 0.7153846153846154,
+       "gap": 0.02259424592497794
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 254,
+       "said": 0.5641005924229097,
+       "happened": 0.5590551181102362,
+       "gap": 0.005045474312673437
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.0843840223590161,
+        "p05": 0.10535621919571511,
+        "p95": 0.21083656457207015,
+        "median": 0.15966060790504988
+       },
+       "equalAlertDiff": {
+        "p01": -4.0,
+        "p05": 4.0,
+        "p95": 53.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.1061770706840898,
+        "p05": 0.12252135932747187,
+        "p95": 0.202686636101961,
+        "median": 0.16080032417481582
+       },
+       "equalAlertDiff": {
+        "p01": 2.0,
+        "p05": 9.0,
+        "p95": 43.0
+       }
+      }
+     },
+     "maeC": 1.0863858018421122
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.016895780993146012,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.360139956705226,
+     "gainVsEmos": 0.10492599705437111,
+     "auc": 0.9575709381636868,
+     "alertsAt15": 222,
+     "caughtAt15": 84,
+     "falseAlarmsPerTownWinterAt15": 2.3,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 66,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 11,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 159,
+       "said": 0.27481039009291264,
+       "happened": 0.2578616352201258,
+       "gap": 0.016948754872786853
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 63,
+       "said": 0.7177149171217841,
+       "happened": 0.6825396825396826,
+       "gap": 0.03517523458210159
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 124,
+       "said": 0.5528562684778667,
+       "happened": 0.5483870967741935,
+       "gap": 0.004469171703673225
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.006520233899606874,
+        "p05": 0.03341327869861337,
+        "p95": 0.17104133231426338,
+        "median": 0.10164411307463236
+       },
+       "equalAlertDiff": {
+        "p01": -7.0,
+        "p05": -3.0,
+        "p95": 27.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.038486648117372985,
+        "p05": 0.058612164327397125,
+        "p95": 0.1558618264839735,
+        "median": 0.1045208330278082
+       },
+       "equalAlertDiff": {
+        "p01": -3.0,
+        "p05": 1.0,
+        "p95": 22.0
+       }
+      }
+     },
+     "maeC": 1.0493445500662335
+    }
+   },
+   "trainSkillMeanOverFolds": 0.3977766284649005,
+   "folds": 4
+  },
+  {
+   "model": "C2",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02709197704186485,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.23800375491910897,
+     "gainVsEmos": 0.0033648690408150106,
+     "auc": 0.9247933251684017,
+     "alertsAt15": 331,
+     "caughtAt15": 129,
+     "falseAlarmsPerTownWinterAt15": 2.525,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 74,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 276,
+       "said": 0.25943152102222716,
+       "happened": 0.3333333333333333,
+       "gap": 0.07390181231110615
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 55,
+       "said": 0.639485113661864,
+       "happened": 0.6727272727272727,
+       "gap": 0.03324215906540873
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 129,
+       "said": 0.4939063218338842,
+       "happened": 0.5193798449612403,
+       "gap": 0.025473523127356124
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.029701649959965645,
+        "p05": -0.021613748016924405,
+        "p95": 0.03832104883858836,
+        "median": 0.0028946556366975353
+       },
+       "equalAlertDiff": {
+        "p01": -22.0,
+        "p05": -15.0,
+        "p95": 7.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.023540516926659726,
+        "p05": -0.016156446303983312,
+        "p95": 0.026828830192837792,
+        "median": 0.0033371967281758293
+       },
+       "equalAlertDiff": {
+        "p01": -19.0,
+        "p05": -13.0,
+        "p95": 6.0
+       }
+      }
+     },
+     "maeC": 1.53440376522915
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.020175531416011094,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.23593254371722505,
+     "gainVsEmos": -0.019281415933629864,
+     "auc": 0.9357272785887198,
+     "alertsAt15": 128,
+     "caughtAt15": 58,
+     "falseAlarmsPerTownWinterAt15": 1.1666666666666667,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 56,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 1,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 112,
+       "said": 0.24699914370241124,
+       "happened": 0.4107142857142857,
+       "gap": 0.16371514201187445
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 16,
+       "said": 0.6454214263257388,
+       "happened": 0.75,
+       "gap": 0.10457857367426115
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 41,
+       "said": 0.47270350850866893,
+       "happened": 0.5609756097560976,
+       "gap": 0.08827210124742868
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.05239714825567002,
+        "p05": -0.04371868642063166,
+        "p95": 0.015220164396605224,
+        "median": -0.018744102359892698
+       },
+       "equalAlertDiff": {
+        "p01": -8.0,
+        "p05": -5.0,
+        "p95": 7.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.05550125499775083,
+        "p05": -0.04600963152121061,
+        "p95": 0.017583125791734305,
+        "median": -0.019357681566274786
+       },
+       "equalAlertDiff": {
+        "p01": -6.0,
+        "p05": -4.0,
+        "p95": 6.0
+       }
+      }
+     },
+     "maeC": 1.4709945284965305
+    }
+   },
+   "trainSkillMeanOverFolds": 0.24141224079239584,
+   "folds": 4
+  },
+  {
+   "model": "C3",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.022849929704163118,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.3573167211817443,
+     "gainVsEmos": 0.12267783530345033,
+     "auc": 0.9596447020129191,
+     "alertsAt15": 382,
+     "caughtAt15": 173,
+     "falseAlarmsPerTownWinterAt15": 2.6125,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 108,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 36,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 332,
+       "said": 0.25599265569084484,
+       "happened": 0.39457831325301207,
+       "gap": 0.13858565756216723
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 50,
+       "said": 0.6942525699047485,
+       "happened": 0.84,
+       "gap": 0.14574743009525148
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 141,
+       "said": 0.49434477356293816,
+       "happened": 0.723404255319149,
+       "gap": 0.22905948175621083
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.051523351233577284,
+        "p05": 0.07058869421620494,
+        "p95": 0.173292519776136,
+        "median": 0.12176363346799121
+       },
+       "equalAlertDiff": {
+        "p01": 0.0,
+        "p05": 9.0,
+        "p95": 62.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.062041382691667285,
+        "p05": 0.07884228754668218,
+        "p95": 0.1730219278688919,
+        "median": 0.12254134106546691
+       },
+       "equalAlertDiff": {
+        "p01": 10.0,
+        "p05": 16.0,
+        "p95": 51.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.017674290773532816,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.3306570164383168,
+     "gainVsEmos": 0.07544305678746188,
+     "auc": 0.9600034387156398,
+     "alertsAt15": 220,
+     "caughtAt15": 87,
+     "falseAlarmsPerTownWinterAt15": 2.216666666666667,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 67,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 12,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 199,
+       "said": 0.2561359388693813,
+       "happened": 0.35678391959798994,
+       "gap": 0.10064798072860864
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 21,
+       "said": 0.6242802614375296,
+       "happened": 0.7619047619047619,
+       "gap": 0.1376245004672323
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 78,
+       "said": 0.44822818587056507,
+       "happened": 0.6666666666666666,
+       "gap": 0.21843848079610156
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.005928144885766112,
+        "p05": 0.025545448413350432,
+        "p95": 0.12186132730157907,
+        "median": 0.0745024313128739
+       },
+       "equalAlertDiff": {
+        "p01": -4.009999999999991,
+        "p05": -1.0,
+        "p95": 26.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.010228221991534793,
+        "p05": 0.028689317507875865,
+        "p95": 0.13013758783643653,
+        "median": 0.07500541029928504
+       },
+       "equalAlertDiff": {
+        "p01": -2.0,
+        "p05": 2.0,
+        "p95": 23.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.3789661234433971,
+   "folds": 4
+  },
+  {
+   "model": "C4-platt",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.027666370664894694,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.22184820513140613,
+     "gainVsEmos": -0.012790680746887828,
+     "auc": 0.9217067834778658,
+     "alertsAt15": 479,
+     "caughtAt15": 147,
+     "falseAlarmsPerTownWinterAt15": 4.15,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 72,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 456,
+       "said": 0.2408962684318048,
+       "happened": 0.2807017543859649,
+       "gap": 0.039805485954160086
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 23,
+       "said": 0.5939239442691898,
+       "happened": 0.8260869565217391,
+       "gap": 0.23216301225254932
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 113,
+       "said": 0.42460153141855383,
+       "happened": 0.5132743362831859,
+       "gap": 0.08867280486463203
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.04782756825082394,
+        "p05": -0.03845398291054121,
+        "p95": 0.01803442673866569,
+        "median": -0.013444287338445875
+       },
+       "equalAlertDiff": {
+        "p01": -25.0,
+        "p05": -17.0,
+        "p95": 5.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.04629762009684648,
+        "p05": -0.03739956384300961,
+        "p95": 0.01565011566476129,
+        "median": -0.012900313813156029
+       },
+       "equalAlertDiff": {
+        "p01": -24.0,
+        "p05": -16.0,
+        "p95": 5.0
+       }
+      }
+     },
+     "maeC": 1.359674028348043
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.020615928235406405,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.21925427782117224,
+     "gainVsEmos": -0.03595968182968268,
+     "auc": 0.9438864129702101,
+     "alertsAt15": 216,
+     "caughtAt15": 71,
+     "falseAlarmsPerTownWinterAt15": 2.4166666666666665,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 50,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -5,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 210,
+       "said": 0.2247678606991831,
+       "happened": 0.319047619047619,
+       "gap": 0.09427975834843594
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 6,
+       "said": 0.5720455335582094,
+       "happened": 0.6666666666666666,
+       "gap": 0.09462113310845721
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 32,
+       "said": 0.41301731320079915,
+       "happened": 0.53125,
+       "gap": 0.11823268679920085
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.07449364757162567,
+        "p05": -0.06344870520324106,
+        "p95": -0.003443938399690132,
+        "median": -0.03550169301405635
+       },
+       "equalAlertDiff": {
+        "p01": -16.0,
+        "p05": -12.0,
+        "p95": 1.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.07880003911712895,
+        "p05": -0.06739983936070026,
+        "p95": 0.004079150603935263,
+        "median": -0.036004331552034446
+       },
+       "equalAlertDiff": {
+        "p01": -13.0,
+        "p05": -10.0,
+        "p95": -1.0
+       }
+      }
+     },
+     "maeC": 1.264922219597081
+    }
+   },
+   "trainSkillMeanOverFolds": 0.2160834441121434,
+   "folds": 4
+  },
+  {
+   "model": "C4-isotonic",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.0279398932923117,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.2141550340234304,
+     "gainVsEmos": -0.020483851854863566,
+     "auc": 0.8993438629674259,
+     "alertsAt15": 358,
+     "caughtAt15": 127,
+     "falseAlarmsPerTownWinterAt15": 2.8875,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 66,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -6,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 316,
+       "said": 0.321733287949826,
+       "happened": 0.310126582278481,
+       "gap": 0.011606705671344975
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 42,
+       "said": 0.7977212692355121,
+       "happened": 0.6904761904761905,
+       "gap": 0.10724507875932165
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 186,
+       "said": 0.5042232903083592,
+       "happened": 0.44086021505376344,
+       "gap": 0.06336307525459578
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.04317381809602411,
+        "p05": -0.03673017345156769,
+        "p95": -0.0023150347856439857,
+        "median": -0.020393367729081957
+       },
+       "equalAlertDiff": {
+        "p01": -43.0,
+        "p05": -31.0,
+        "p95": 7.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.04778845771118402,
+        "p05": -0.039576418731288004,
+        "p95": -0.0006325923287262721,
+        "median": -0.02023176439099393
+       },
+       "equalAlertDiff": {
+        "p01": -37.0,
+        "p05": -26.049999999999955,
+        "p95": 5.0
+       }
+      }
+     },
+     "maeC": 1.359674028348043
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.020840471370198635,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.21075060580932592,
+     "gainVsEmos": -0.044463353841528996,
+     "auc": 0.9337939779492359,
+     "alertsAt15": 120,
+     "caughtAt15": 53,
+     "falseAlarmsPerTownWinterAt15": 1.1166666666666667,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 51,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -4,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 109,
+       "said": 0.30499374171275356,
+       "happened": 0.42201834862385323,
+       "gap": 0.11702460691109967
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 11,
+       "said": 0.690472945345509,
+       "happened": 0.6363636363636364,
+       "gap": 0.054109308981872606
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 64,
+       "said": 0.445182926158568,
+       "happened": 0.4375,
+       "gap": 0.007682926158568026
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.07284510203338566,
+        "p05": -0.064923761928399,
+        "p95": -0.016349318802057682,
+        "median": -0.04422576607087557
+       },
+       "equalAlertDiff": {
+        "p01": -10.0,
+        "p05": -8.0,
+        "p95": -1.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.08522905607686844,
+        "p05": -0.07318630624119811,
+        "p95": -0.009464781178256583,
+        "median": -0.04404989661271201
+       },
+       "equalAlertDiff": {
+        "p01": -11.0,
+        "p05": -9.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.264922219597081
+    }
+   },
+   "trainSkillMeanOverFolds": 0.22517310444287045,
+   "folds": 4
+  },
+  {
+   "model": "C5",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.024289014154052213,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.31684064424297875,
+     "gainVsEmos": 0.0822017583646848,
+     "auc": 0.9448799211820714,
+     "alertsAt15": 297,
+     "caughtAt15": 142,
+     "falseAlarmsPerTownWinterAt15": 1.9375,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 96,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 24,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 225,
+       "said": 0.2600032111342795,
+       "happened": 0.38666666666666666,
+       "gap": 0.12666345553238717
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 72,
+       "said": 0.7241511892792742,
+       "happened": 0.7638888888888888,
+       "gap": 0.039737699609614596
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 136,
+       "said": 0.5673073089271519,
+       "happened": 0.6764705882352942,
+       "gap": 0.10916327930814229
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.021427404985294995,
+        "p05": 0.008818280722632849,
+        "p95": 0.15604876423864722,
+        "median": 0.08145310516261728
+       },
+       "equalAlertDiff": {
+        "p01": -16.0,
+        "p05": -6.0,
+        "p95": 50.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.011447994309779753,
+        "p05": 0.030593166111949253,
+        "p95": 0.1415183481488095,
+        "median": 0.08279028527753458
+       },
+       "equalAlertDiff": {
+        "p01": -7.0,
+        "p05": 1.0,
+        "p95": 39.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.016934634884586387,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.35866852116346015,
+     "gainVsEmos": 0.10345456151260524,
+     "auc": 0.9608943786768369,
+     "alertsAt15": 214,
+     "caughtAt15": 87,
+     "falseAlarmsPerTownWinterAt15": 2.1166666666666667,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 63,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 8,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 161,
+       "said": 0.26416654193766254,
+       "happened": 0.3105590062111801,
+       "gap": 0.046392464273517564
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 53,
+       "said": 0.7197804335346208,
+       "happened": 0.6981132075471698,
+       "gap": 0.021667225987451078
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 101,
+       "said": 0.5617713803999,
+       "happened": 0.594059405940594,
+       "gap": 0.03228802554069399
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.01965360237391875,
+        "p05": 0.015976910798707424,
+        "p95": 0.18313687262106676,
+        "median": 0.10086915690915779
+       },
+       "equalAlertDiff": {
+        "p01": -18.0,
+        "p05": -12.0,
+        "p95": 30.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.006981576949519836,
+        "p05": 0.035570769566446364,
+        "p95": 0.1750720779469484,
+        "median": 0.10453464781186483
+       },
+       "equalAlertDiff": {
+        "p01": -13.0,
+        "p05": -7.0,
+        "p95": 21.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.5477845286803975,
+   "folds": 4
+  },
+  {
+   "model": "C5-platt",
+   "design": "LOWO",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.023917740513707028,
+     "brierReference": 0.035553950845241836,
+     "brierSkill": 0.32728318667549927,
+     "gainVsEmos": 0.09264430079720531,
+     "auc": 0.9437570373150544,
+     "alertsAt15": 402,
+     "caughtAt15": 166,
+     "falseAlarmsPerTownWinterAt15": 2.95,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 95,
+      "emos": 72,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 23,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 320,
+       "said": 0.2637921099185862,
+       "happened": 0.33125,
+       "gap": 0.06745789008141378
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 82,
+       "said": 0.7038803363477092,
+       "happened": 0.7317073170731707,
+       "gap": 0.027826980725461525
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 175,
+       "said": 0.5314954606862164,
+       "happened": 0.5885714285714285,
+       "gap": 0.057075967885212076
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.012416903689363375,
+        "p05": 0.01870485324485552,
+        "p95": 0.16458190637283815,
+        "median": 0.09219421203833857
+       },
+       "equalAlertDiff": {
+        "p01": -16.0,
+        "p05": -7.0,
+        "p95": 49.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.023895951464552617,
+        "p05": 0.04299137218956404,
+        "p95": 0.14841389607767558,
+        "median": 0.09320907231828446
+       },
+       "equalAlertDiff": {
+        "p01": -8.0,
+        "p05": 0.0,
+        "p95": 38.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.01719876708984768,
+     "brierReference": 0.026405432203808324,
+     "brierSkill": 0.3486655716482766,
+     "gainVsEmos": 0.09345161199742169,
+     "auc": 0.9644210160232426,
+     "alertsAt15": 288,
+     "caughtAt15": 98,
+     "falseAlarmsPerTownWinterAt15": 3.1666666666666665,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 63,
+      "emos": 55,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 8,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 228,
+       "said": 0.2687901387424525,
+       "happened": 0.2543859649122807,
+       "gap": 0.014404173830171785
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 60,
+       "said": 0.7064519686306819,
+       "happened": 0.6666666666666666,
+       "gap": 0.03978530196401531
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 135,
+       "said": 0.522741990963066,
+       "happened": 0.5037037037037037,
+       "gap": 0.019038287259362296
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.041055391263231746,
+        "p05": -0.000657551910006531,
+        "p95": 0.1754465845514437,
+        "median": 0.09026605854286314
+       },
+       "equalAlertDiff": {
+        "p01": -20.0,
+        "p05": -12.0,
+        "p95": 31.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.0002466863520900086,
+        "p05": 0.02778350367889669,
+        "p95": 0.15881155415473425,
+        "median": 0.09365301726844556
+       },
+       "equalAlertDiff": {
+        "p01": -13.0,
+        "p05": -7.0,
+        "p95": 22.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.5360051170971025,
+   "folds": 4
+  },
+  {
+   "model": "emos-v1",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02789458146691411,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.2198110024163462,
+     "gainVsEmos": 0.0,
+     "auc": 0.9100908924797029,
+     "alertsAt15": 480,
+     "caughtAt15": 145,
+     "falseAlarmsPerTownWinterAt15": 4.1875,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 71,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 384,
+       "said": 0.2741954325338716,
+       "happened": 0.23958333333333334,
+       "gap": 0.03461209920053823
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 96,
+       "said": 0.6818141123949366,
+       "happened": 0.5520833333333334,
+       "gap": 0.12973077906160324
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 226,
+       "said": 0.5146307704780331,
+       "happened": 0.43805309734513276,
+       "gap": 0.07657767313290031
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -24.0,
+        "p05": -17.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -23.0,
+        "p05": -16.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.4012864555496896
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.02020255082374792,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.24034697548003747,
+     "gainVsEmos": 0.0,
+     "auc": 0.9247566034086269,
+     "alertsAt15": 231,
+     "caughtAt15": 72,
+     "falseAlarmsPerTownWinterAt15": 2.65,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 51,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 0,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 203,
+       "said": 0.26297404263062135,
+       "happened": 0.2660098522167488,
+       "gap": 0.003035809586127425
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 28,
+       "said": 0.6885863932770823,
+       "happened": 0.6428571428571429,
+       "gap": 0.04572925041993936
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 87,
+       "said": 0.48912171286355255,
+       "happened": 0.4827586206896552,
+       "gap": 0.006363092173897356
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -10.0,
+        "p05": -7.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "median": 0.0
+       },
+       "equalAlertDiff": {
+        "p01": -10.0,
+        "p05": -7.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.3032478562532466
+    }
+   },
+   "trainSkillMeanOverFolds": 0.24088392719823942,
+   "folds": 80
+  },
+  {
+   "model": "rule-5C",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.03893805309734513,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": -0.0890660126917302,
+     "gainVsEmos": -0.3088770151080764,
+     "auc": 0.630666890543824,
+     "alertsAt15": 152,
+     "caughtAt15": 68,
+     "falseAlarmsPerTownWinterAt15": 1.05,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 68,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -3,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 152,
+       "said": 1.0,
+       "happened": 0.4473684210526316,
+       "gap": 0.5526315789473684
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 152,
+       "said": 1.0,
+       "happened": 0.4473684210526316,
+       "gap": 0.5526315789473684
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.4699487292200882,
+        "p05": -0.41339627846802096,
+        "p95": -0.22188731806898285,
+        "median": -0.30867670151349136
+       },
+       "equalAlertDiff": {
+        "p01": -31.0,
+        "p05": -23.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.4098318187673825,
+        "p05": -0.37906927288496434,
+        "p95": -0.2418520287978781,
+        "median": -0.3076889077823558
+       },
+       "equalAlertDiff": {
+        "p01": -34.0,
+        "p05": -25.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.031221719457013575,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": -0.17399400814050714,
+     "gainVsEmos": -0.4143409836205446,
+     "auc": 0.6979772146012555,
+     "alertsAt15": 117,
+     "caughtAt15": 49,
+     "falseAlarmsPerTownWinterAt15": 1.1333333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 49,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 117,
+       "said": 1.0,
+       "happened": 0.4188034188034188,
+       "gap": 0.5811965811965811
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 117,
+       "said": 1.0,
+       "happened": 0.4188034188034188,
+       "gap": 0.5811965811965811
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.7762198782671657,
+        "p05": -0.6490214400891301,
+        "p95": -0.2522506988907977,
+        "median": -0.4170024287997737
+       },
+       "equalAlertDiff": {
+        "p01": -17.0,
+        "p05": -12.0,
+        "p95": 0.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.6367845237400476,
+        "p05": -0.560531384983001,
+        "p95": -0.2979139024024345,
+        "median": -0.4116351388880145
+       },
+       "equalAlertDiff": {
+        "p01": -15.0,
+        "p05": -11.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": -0.11486150570870832,
+   "folds": 80
+  },
+  {
+   "model": "climatology",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.03575362066538651,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.0,
+     "gainVsEmos": -0.2198110024163462,
+     "auc": null,
+     "alertsAt15": 0,
+     "caughtAt15": 0,
+     "falseAlarmsPerTownWinterAt15": 0.0,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 0,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -71,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.29448482277730953,
+        "p05": -0.27364495913175463,
+        "p95": -0.15451229183817955,
+        "median": -0.22015398271500697
+       },
+       "equalAlertDiff": {
+        "p01": -113.0,
+        "p05": -100.0,
+        "p95": -50.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.3143334639579372,
+        "p05": -0.28831591533126094,
+        "p95": -0.1422729071050752,
+        "median": -0.21811547047201507
+       },
+       "equalAlertDiff": {
+        "p01": -125.0,
+        "p05": -108.0,
+        "p95": -47.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.026594445321288955,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.0,
+     "gainVsEmos": -0.24034697548003747,
+     "auc": null,
+     "alertsAt15": 0,
+     "caughtAt15": 0,
+     "falseAlarmsPerTownWinterAt15": 0.0,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 0,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -51,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 0,
+       "said": null,
+       "happened": null,
+       "gap": null
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.339988273530185,
+        "p05": -0.3098527405838586,
+        "p95": -0.15984328556195884,
+        "median": -0.23932662926055862
+       },
+       "equalAlertDiff": {
+        "p01": -91.0,
+        "p05": -78.0,
+        "p95": -29.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.3352633629508358,
+        "p05": -0.3098567532762792,
+        "p95": -0.15568167010635348,
+        "median": -0.23882375182036245
+       },
+       "equalAlertDiff": {
+        "p01": -85.0,
+        "p05": -74.0,
+        "p95": -33.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.0,
+   "folds": 80
+  },
+  {
+   "model": "C0",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.030511339107101902,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.14662239685727052,
+     "gainVsEmos": -0.07318860555907569,
+     "auc": 0.7771831726685499,
+     "alertsAt15": 419,
+     "caughtAt15": 110,
+     "falseAlarmsPerTownWinterAt15": 3.8625,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 69,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 399,
+       "said": 0.24539467435548068,
+       "happened": 0.23308270676691728,
+       "gap": 0.0123119675885634
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 20,
+       "said": 0.6013327333486214,
+       "happened": 0.85,
+       "gap": 0.24866726665137862
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 110,
+       "said": 0.4159401034076502,
+       "happened": 0.509090909090909,
+       "gap": 0.09315080568325884
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.15697692626552412,
+        "p05": -0.1333505221228795,
+        "p95": -0.001735134920656998,
+        "median": -0.07332399319115565
+       },
+       "equalAlertDiff": {
+        "p01": -33.0,
+        "p05": -24.0,
+        "p95": 6.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.1325525667782489,
+        "p05": -0.11524063628008185,
+        "p95": -0.028846138737412222,
+        "median": -0.07252361290577758
+       },
+       "equalAlertDiff": {
+        "p01": -35.00999999999999,
+        "p05": -26.0,
+        "p95": 5.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.02152975394479135,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.1904416999606794,
+     "gainVsEmos": -0.04990527551935808,
+     "auc": 0.917402441097341,
+     "alertsAt15": 364,
+     "caughtAt15": 83,
+     "falseAlarmsPerTownWinterAt15": 4.683333333333334,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 49,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -2,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 350,
+       "said": 0.24304285134902312,
+       "happened": 0.2,
+       "gap": 0.04304285134902311
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 14,
+       "said": 0.5954829267934308,
+       "happened": 0.9285714285714286,
+       "gap": 0.33308850177799776
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 90,
+       "said": 0.4087447583076755,
+       "happened": 0.4777777777777778,
+       "gap": 0.06903301947010232
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.15413701957963244,
+        "p05": -0.11719398956882193,
+        "p95": -0.004957253394153183,
+        "median": -0.05074689671265275
+       },
+       "equalAlertDiff": {
+        "p01": -20.0,
+        "p05": -14.0,
+        "p95": 3.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.09629876408789989,
+        "p05": -0.08164547488358222,
+        "p95": -0.0218644940404866,
+        "median": -0.05038856782299454
+       },
+       "equalAlertDiff": {
+        "p01": -16.0,
+        "p05": -12.0,
+        "p95": 3.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.17985424902695973,
+   "folds": 80
+  },
+  {
+   "model": "C1",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02200937105341604,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.3844156020057693,
+     "gainVsEmos": 0.16460459958942308,
+     "auc": 0.9571470724769373,
+     "alertsAt15": 430,
+     "caughtAt15": 175,
+     "falseAlarmsPerTownWinterAt15": 3.1875,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 99,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 28,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 302,
+       "said": 0.2780257008226767,
+       "happened": 0.27483443708609273,
+       "gap": 0.0031912637365839602
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 128,
+       "said": 0.7365936767511264,
+       "happened": 0.71875,
+       "gap": 0.017843676751126414
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 246,
+       "said": 0.5674921869207834,
+       "happened": 0.5528455284552846,
+       "gap": 0.01464665846549884
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.08605820221625325,
+        "p05": 0.10927192854011665,
+        "p95": 0.2156007259528513,
+        "median": 0.163579802576319
+       },
+       "equalAlertDiff": {
+        "p01": -4.0,
+        "p05": 3.0,
+        "p95": 51.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.11033241963026702,
+        "p05": 0.12658504059221434,
+        "p95": 0.20582553000837012,
+        "median": 0.16462239126742478
+       },
+       "equalAlertDiff": {
+        "p01": 0.0,
+        "p05": 7.0,
+        "p95": 41.0
+       }
+      }
+     },
+     "maeC": 1.1048912889679638
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.01719933509738836,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.353273403915658,
+     "gainVsEmos": 0.11292642843562051,
+     "auc": 0.9551872830043433,
+     "alertsAt15": 219,
+     "caughtAt15": 83,
+     "falseAlarmsPerTownWinterAt15": 2.2666666666666666,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 65,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 14,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 155,
+       "said": 0.2738499402419911,
+       "happened": 0.25806451612903225,
+       "gap": 0.015785424112958857
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 64,
+       "said": 0.7053729359331649,
+       "happened": 0.671875,
+       "gap": 0.03349793593316486
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 121,
+       "said": 0.5537510259853341,
+       "happened": 0.5371900826446281,
+       "gap": 0.016560943340706014
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.008243995700652101,
+        "p05": 0.03837390527873212,
+        "p95": 0.18022310834232066,
+        "median": 0.10982592391907725
+       },
+       "equalAlertDiff": {
+        "p01": -5.0,
+        "p05": -1.0,
+        "p95": 28.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.04661481437142731,
+        "p05": 0.06655554534252986,
+        "p95": 0.16393317847304417,
+        "median": 0.11253535187148152
+       },
+       "equalAlertDiff": {
+        "p01": -2.0,
+        "p05": 2.0,
+        "p95": 24.0
+       }
+      }
+     },
+     "maeC": 1.0640686431065296
+    }
+   },
+   "trainSkillMeanOverFolds": 0.3977625761684031,
+   "folds": 80
+  },
+  {
+   "model": "C2",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02790771866356788,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.21944356559710154,
+     "gainVsEmos": -0.00036743681924467086,
+     "auc": 0.9104439928491002,
+     "alertsAt15": 324,
+     "caughtAt15": 114,
+     "falseAlarmsPerTownWinterAt15": 2.625,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 72,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 1,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 271,
+       "said": 0.2621000337605139,
+       "happened": 0.2952029520295203,
+       "gap": 0.03310291826900641
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 53,
+       "said": 0.6368850149912999,
+       "happened": 0.6415094339622641,
+       "gap": 0.004624418970964217
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 133,
+       "said": 0.48352964178253416,
+       "happened": 0.47368421052631576,
+       "gap": 0.009845431256218395
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.03315552219688584,
+        "p05": -0.025138909347948987,
+        "p95": 0.03455107017872125,
+        "median": -0.0009133282878307789
+       },
+       "equalAlertDiff": {
+        "p01": -25.0,
+        "p05": -17.0,
+        "p95": 6.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.02808624265252981,
+        "p05": -0.020259806110569857,
+        "p95": 0.023222194380055704,
+        "median": -0.00038030853621543375
+       },
+       "equalAlertDiff": {
+        "p01": -22.0,
+        "p05": -14.0,
+        "p95": 5.0
+       }
+      }
+     },
+     "maeC": 1.5834648702766014
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.020897189378932216,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.21422728970384142,
+     "gainVsEmos": -0.026119685776196055,
+     "auc": 0.9245885752580502,
+     "alertsAt15": 129,
+     "caughtAt15": 48,
+     "falseAlarmsPerTownWinterAt15": 1.35,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 46,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -5,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 114,
+       "said": 0.24437282470411584,
+       "happened": 0.32456140350877194,
+       "gap": 0.0801885788046561
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 15,
+       "said": 0.6489260024662217,
+       "happened": 0.7333333333333333,
+       "gap": 0.08440733086711161
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 38,
+       "said": 0.4776613504410361,
+       "happened": 0.5263157894736842,
+       "gap": 0.0486544390326481
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.05957627391889991,
+        "p05": -0.0515080739657782,
+        "p95": 0.010190372367314916,
+        "median": -0.025737082396219677
+       },
+       "equalAlertDiff": {
+        "p01": -16.0,
+        "p05": -12.049999999999955,
+        "p95": -1.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.06153210603342913,
+        "p05": -0.05244292120954679,
+        "p95": 0.010168699904416963,
+        "median": -0.02626054223156991
+       },
+       "equalAlertDiff": {
+        "p01": -15.0,
+        "p05": -12.0,
+        "p95": -2.0
+       }
+      }
+     },
+     "maeC": 1.5217379210678679
+    }
+   },
+   "trainSkillMeanOverFolds": 0.24239190002653627,
+   "folds": 80
+  },
+  {
+   "model": "C3",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.023674320555480913,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.33784830417467915,
+     "gainVsEmos": 0.11803730175833294,
+     "auc": 0.9541469539537365,
+     "alertsAt15": 374,
+     "caughtAt15": 163,
+     "falseAlarmsPerTownWinterAt15": 2.6375,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 106,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 35,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 326,
+       "said": 0.252282908994063,
+       "happened": 0.37423312883435583,
+       "gap": 0.1219502198402928
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 48,
+       "said": 0.678710709915037,
+       "happened": 0.8541666666666666,
+       "gap": 0.17545595675162962
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 133,
+       "said": 0.4866145656484747,
+       "happened": 0.706766917293233,
+       "gap": 0.22015235164475833
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": 0.04904144753916289,
+        "p05": 0.0674717087488899,
+        "p95": 0.16992486264245907,
+        "median": 0.11718341747948038
+       },
+       "equalAlertDiff": {
+        "p01": 1.0,
+        "p05": 9.0,
+        "p95": 59.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.059345915977151296,
+        "p05": 0.07564032262352936,
+        "p95": 0.16674796316172177,
+        "median": 0.11776394091931522
+       },
+       "equalAlertDiff": {
+        "p01": 8.0,
+        "p05": 15.0,
+        "p95": 49.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.018338894976680193,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.3104238590003666,
+     "gainVsEmos": 0.07007688352032915,
+     "auc": 0.9555799999609237,
+     "alertsAt15": 217,
+     "caughtAt15": 82,
+     "falseAlarmsPerTownWinterAt15": 2.25,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 63,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 12,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 198,
+       "said": 0.2526438818533008,
+       "happened": 0.3383838383838384,
+       "gap": 0.08573995653053762
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 19,
+       "said": 0.6106143253857227,
+       "happened": 0.7894736842105263,
+       "gap": 0.17885935882480364
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 71,
+       "said": 0.43802963877599993,
+       "happened": 0.647887323943662,
+       "gap": 0.20985768516766207
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": 0.005668155637814778,
+        "p05": 0.024225976629496805,
+        "p95": 0.11144047729815978,
+        "median": 0.069739215048593
+       },
+       "equalAlertDiff": {
+        "p01": -6.0,
+        "p05": -2.0,
+        "p95": 23.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": 0.007170626241733354,
+        "p05": 0.025292487226861456,
+        "p95": 0.12231512571992839,
+        "median": 0.0696655532325735
+       },
+       "equalAlertDiff": {
+        "p01": -3.0,
+        "p05": 1.0,
+        "p95": 22.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.3788895960881299,
+   "folds": 80
+  },
+  {
+   "model": "C4-platt",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02851034813113331,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.20258850430959274,
+     "gainVsEmos": -0.01722249810675347,
+     "auc": 0.9048845139561069,
+     "alertsAt15": 475,
+     "caughtAt15": 138,
+     "falseAlarmsPerTownWinterAt15": 4.2125,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 67,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -4,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 459,
+       "said": 0.23220002778082088,
+       "happened": 0.2701525054466231,
+       "gap": 0.03795247766580223
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 16,
+       "said": 0.5747911477934694,
+       "happened": 0.875,
+       "gap": 0.3002088522065306
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 98,
+       "said": 0.40818524122543925,
+       "happened": 0.5408163265306123,
+       "gap": 0.13263108530517304
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.05515201058949964,
+        "p05": -0.0452741490615066,
+        "p95": 0.017343055902138565,
+        "median": -0.017982755663004706
+       },
+       "equalAlertDiff": {
+        "p01": -33.0,
+        "p05": -24.0,
+        "p95": 2.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.05395321865439422,
+        "p05": -0.044173291211757046,
+        "p95": 0.013809771328907504,
+        "median": -0.017429605698483064
+       },
+       "equalAlertDiff": {
+        "p01": -31.0,
+        "p05": -22.0,
+        "p95": 1.0
+       }
+      }
+     },
+     "maeC": 1.4012864555496896
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.02130169959185119,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.19901696258357016,
+     "gainVsEmos": -0.041330012896467316,
+     "auc": 0.9316731110021316,
+     "alertsAt15": 216,
+     "caughtAt15": 66,
+     "falseAlarmsPerTownWinterAt15": 2.5,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 46,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -5,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 213,
+       "said": 0.21635802655776737,
+       "happened": 0.29577464788732394,
+       "gap": 0.07941662132955657
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 3,
+       "said": 0.5689425300354957,
+       "happened": 1.0,
+       "gap": 0.43105746996450434
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 25,
+       "said": 0.4024856075406701,
+       "happened": 0.6,
+       "gap": 0.1975143924593299
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.08189260527257938,
+        "p05": -0.07012507808174541,
+        "p95": -0.008004800565581203,
+        "median": -0.04078667040584244
+       },
+       "equalAlertDiff": {
+        "p01": -18.0,
+        "p05": -14.0,
+        "p95": 1.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.08841605921906302,
+        "p05": -0.0752870988548905,
+        "p95": 0.001763064593394667,
+        "median": -0.04129440829665006
+       },
+       "equalAlertDiff": {
+        "p01": -17.0,
+        "p05": -13.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.3032478562532466
+    }
+   },
+   "trainSkillMeanOverFolds": 0.2100080762137214,
+   "folds": 80
+  },
+  {
+   "model": "C4-isotonic",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.028401667203962595,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.20562822238983547,
+     "gainVsEmos": -0.014182780026510744,
+     "auc": 0.8621964077593189,
+     "alertsAt15": 393,
+     "caughtAt15": 129,
+     "falseAlarmsPerTownWinterAt15": 3.3,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 66,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": -5,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 329,
+       "said": 0.2712600792202832,
+       "happened": 0.2887537993920973,
+       "gap": 0.017493720171814053
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 64,
+       "said": 0.6664705515415774,
+       "happened": 0.53125,
+       "gap": 0.13522055154157742
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 160,
+       "said": 0.4999126672331321,
+       "happened": 0.4125,
+       "gap": 0.08741266723313212
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.04172272637507085,
+        "p05": -0.0337889113800314,
+        "p95": 0.009155784209042289,
+        "median": -0.014206524487382303
+       },
+       "equalAlertDiff": {
+        "p01": -35.0,
+        "p05": -26.0,
+        "p95": 1.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.04023619346707567,
+        "p05": -0.03257582474766993,
+        "p95": 0.005799453150442679,
+        "median": -0.014030006724214719
+       },
+       "equalAlertDiff": {
+        "p01": -33.0,
+        "p05": -23.0,
+        "p95": 0.0
+       }
+      }
+     },
+     "maeC": 1.4012864555496896
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.02111613925029166,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.20599437231397677,
+     "gainVsEmos": -0.0343526031660607,
+     "auc": 0.918327572833365,
+     "alertsAt15": 146,
+     "caughtAt15": 55,
+     "falseAlarmsPerTownWinterAt15": 1.5166666666666666,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 50,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": -1,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 135,
+       "said": 0.25454495952385586,
+       "happened": 0.35555555555555557,
+       "gap": 0.1010105960316997
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 11,
+       "said": 0.7005001729321307,
+       "happened": 0.6363636363636364,
+       "gap": 0.06413653656849438
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 39,
+       "said": 0.4731290368482304,
+       "happened": 0.48717948717948717,
+       "gap": 0.014050450331256792
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.07258984268685201,
+        "p05": -0.061860934078069744,
+        "p95": -0.0003954970058360697,
+        "median": -0.032994930215396887
+       },
+       "equalAlertDiff": {
+        "p01": -14.0,
+        "p05": -10.0,
+        "p95": 5.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.07408287063684789,
+        "p05": -0.06327428997325743,
+        "p95": 0.002886696566029435,
+        "median": -0.03421810274154408
+       },
+       "equalAlertDiff": {
+        "p01": -12.0,
+        "p05": -9.0,
+        "p95": 4.0
+       }
+      }
+     },
+     "maeC": 1.3032478562532466
+    }
+   },
+   "trainSkillMeanOverFolds": 0.22653352355625928,
+   "folds": 80
+  },
+  {
+   "model": "C5",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.026008098362546583,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.27257441684149986,
+     "gainVsEmos": 0.05276341442515364,
+     "auc": 0.9398778717183889,
+     "alertsAt15": 255,
+     "caughtAt15": 121,
+     "falseAlarmsPerTownWinterAt15": 1.675,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 92,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 21,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 195,
+       "said": 0.27107078503896637,
+       "happened": 0.4,
+       "gap": 0.12892921496103366
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 60,
+       "said": 0.6768069962428869,
+       "happened": 0.7166666666666667,
+       "gap": 0.0398596704237798
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 126,
+       "said": 0.5290212786924409,
+       "happened": 0.6190476190476191,
+       "gap": 0.0900263403551782
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.027840686281069955,
+        "p05": -0.00523982020058002,
+        "p95": 0.11909862467756858,
+        "median": 0.05207411240142724
+       },
+       "equalAlertDiff": {
+        "p01": -11.0,
+        "p05": -3.0,
+        "p95": 39.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": -0.006939453367634402,
+        "p05": 0.008911615374298803,
+        "p95": 0.1030872814126325,
+        "median": 0.05259181306460227
+       },
+       "equalAlertDiff": {
+        "p01": -8.0,
+        "p05": 0.0,
+        "p95": 34.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.01885180169818294,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.2911376240251192,
+     "gainVsEmos": 0.05079064854508175,
+     "auc": 0.9462544376039186,
+     "alertsAt15": 193,
+     "caughtAt15": 77,
+     "falseAlarmsPerTownWinterAt15": 1.9333333333333333,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 61,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 10,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 151,
+       "said": 0.2619443129166446,
+       "happened": 0.33112582781456956,
+       "gap": 0.06918151489792496
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 42,
+       "said": 0.6565375279195245,
+       "happened": 0.6428571428571429,
+       "gap": 0.013680385062381561
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 90,
+       "said": 0.513914106266331,
+       "happened": 0.5555555555555556,
+       "gap": 0.04164144928922453
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.0416021438625778,
+        "p05": -0.016590691403261457,
+        "p95": 0.1145717832885048,
+        "median": 0.0489713065282853
+       },
+       "equalAlertDiff": {
+        "p01": -11.009999999999991,
+        "p05": -6.0,
+        "p95": 26.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.027868149007196367,
+        "p05": -0.006074914803861684,
+        "p95": 0.11250654591318225,
+        "median": 0.051102595837978444
+       },
+       "equalAlertDiff": {
+        "p01": -9.0,
+        "p05": -3.0,
+        "p95": 20.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.5526444422406855,
+   "folds": 80
+  },
+  {
+   "model": "C5-platt",
+   "design": "LOSAW",
+   "subsets": {
+    "all": {
+     "nights": 6780,
+     "cold": 248,
+     "townWinters": 80,
+     "brier": 0.02582636540943357,
+     "brierReference": 0.03575362066538651,
+     "brierSkill": 0.2776573413042789,
+     "gainVsEmos": 0.05784633888793267,
+     "auc": 0.9390401843035774,
+     "alertsAt15": 388,
+     "caughtAt15": 146,
+     "falseAlarmsPerTownWinterAt15": 3.025,
+     "equalAlertCount": 152,
+     "caughtAtEqualAlerts": {
+      "candidate": 87,
+      "emos": 71,
+      "rule": 68
+     },
+     "equalAlertDiffVsBest": 16,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 323,
+       "said": 0.25280191110093087,
+       "happened": 0.3219814241486068,
+       "gap": 0.06917951304767594
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 65,
+       "said": 0.62366653371474,
+       "happened": 0.6461538461538462,
+       "gap": 0.022487312439106177
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 148,
+       "said": 0.4881293597347603,
+       "happened": 0.5743243243243243,
+       "gap": 0.08619496458956405
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 80,
+        "lower1pct": -0.024638114666455137,
+        "p05": 0.00016896849820879353,
+        "p95": 0.11794073405041128,
+        "median": 0.05699514150333536
+       },
+       "equalAlertDiff": {
+        "p01": -17.0,
+        "p05": -9.0,
+        "p95": 34.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 339,
+        "lower1pct": 0.0007310982593112224,
+        "p05": 0.015636956769468094,
+        "p95": 0.10503139270044819,
+        "median": 0.0575986306418448
+       },
+       "equalAlertDiff": {
+        "p01": -13.0,
+        "p05": -5.0,
+        "p95": 29.0
+       }
+      }
+     },
+     "maeC": null
+    },
+    "source": {
+     "nights": 4420,
+     "cold": 119,
+     "townWinters": 60,
+     "brier": 0.01942617560411977,
+     "brierReference": 0.026594445321288955,
+     "brierSkill": 0.26954010999548694,
+     "gainVsEmos": 0.02919313451544947,
+     "auc": 0.9508048743794193,
+     "alertsAt15": 288,
+     "caughtAt15": 86,
+     "falseAlarmsPerTownWinterAt15": 3.3666666666666667,
+     "equalAlertCount": 117,
+     "caughtAtEqualAlerts": {
+      "candidate": 56,
+      "emos": 51,
+      "rule": 49
+     },
+     "equalAlertDiffVsBest": 5,
+     "reliability": {
+      "bin15to50": {
+       "lo": 0.15,
+       "hi": 0.5,
+       "nights": 240,
+       "said": 0.2515751283894164,
+       "happened": 0.25,
+       "gap": 0.0015751283894164247
+      },
+      "bin50plus": {
+       "lo": 0.5,
+       "hi": 1.01,
+       "nights": 48,
+       "said": 0.6036216191029077,
+       "happened": 0.5416666666666666,
+       "gap": 0.06195495243624105
+      },
+      "bin30plus": {
+       "lo": 0.3,
+       "hi": 1.01,
+       "nights": 107,
+       "said": 0.4779933311370259,
+       "happened": 0.5046728971962616,
+       "gap": 0.026679566059235715
+      }
+     },
+     "bootstrap": {
+      "stationWinter": {
+       "gain": {
+        "blocks": 60,
+        "lower1pct": -0.08445451131285853,
+        "p05": -0.04908176204294559,
+        "p95": 0.09333896812254869,
+        "median": 0.02700427538656545
+       },
+       "equalAlertDiff": {
+        "p01": -18.0,
+        "p05": -12.0,
+        "p95": 20.0
+       }
+      },
+      "date": {
+       "gain": {
+        "blocks": 221,
+        "lower1pct": -0.04473398153669391,
+        "p05": -0.02138650780990548,
+        "p95": 0.08097304558143613,
+        "median": 0.02929847819417681
+       },
+       "equalAlertDiff": {
+        "p01": -16.0,
+        "p05": -10.0,
+        "p95": 16.0
+       }
+      }
+     },
+     "maeC": null
+    }
+   },
+   "trainSkillMeanOverFolds": 0.5311615381827943,
+   "folds": 80
+  }
+ ],
+ "decision": {
+  "candidates": {
+   "C1": {
+    "conditions": {
+     "1": {
+      "value": 0.11292642843562051,
+      "needs": ">= +0.03",
+      "pass": true
+     },
+     "2": {
+      "value": {
+       "stationWinter": 0.008243995700652101,
+       "date": 0.04661481437142731
+      },
+      "needs": "> 0 under both block types",
+      "pass": true
+     },
+     "3": {
+      "value": {
+       "candidate": 65,
+       "emos": 51,
+       "rule": 49
+      },
+      "alerts": 117,
+      "needs": ">= 54",
+      "pass": true
+     },
+     "4": {
+      "value": {
+       "bin15to50": {
+        "candidateGap": 0.015785424112958857,
+        "emosGap": 0.003035809586127425,
+        "pass": true
+       },
+       "bin50plus": {
+        "candidateGap": 0.03349793593316486,
+        "emosGap": 0.04572925041993936,
+        "pass": true
+       }
+      },
+      "topBin": "bin50plus",
+      "needs": "gap <= emos-v1 gap + 0.03 in both bins",
+      "pass": true
+     },
+     "5": {
+      "value": {
+       "gainLOSOsource": 0.11381043044263517,
+       "gainLOWOsource": 0.10492599705437111,
+       "wallCaughtAt15": 175,
+       "emosWallCaughtAt15": 145
+      },
+      "needs": "both gains >= 0 and wall catches >= emos-v1",
+      "pass": true
+     },
+     "6": {
+      "pass": true,
+      "checked": true
+     }
+    },
+    "passesAll": true,
+    "failed": []
+   },
+   "C2": {
+    "conditions": {
+     "1": {
+      "value": -0.026119685776196055,
+      "needs": ">= +0.03",
+      "pass": false
+     },
+     "2": {
+      "value": {
+       "stationWinter": -0.05957627391889991,
+       "date": -0.06153210603342913
+      },
+      "needs": "> 0 under both block types",
+      "pass": false
+     },
+     "3": {
+      "value": {
+       "candidate": 46,
+       "emos": 51,
+       "rule": 49
+      },
+      "alerts": 117,
+      "needs": ">= 54",
+      "pass": false
+     },
+     "4": {
+      "value": {
+       "bin15to50": {
+        "candidateGap": 0.0801885788046561,
+        "emosGap": 0.003035809586127425,
+        "pass": false
+       },
+       "bin50plus": {
+        "candidateGap": 0.08440733086711161,
+        "emosGap": 0.04572925041993936,
+        "pass": false
+       }
+      },
+      "topBin": "bin50plus",
+      "needs": "gap <= emos-v1 gap + 0.03 in both bins",
+      "pass": false
+     },
+     "5": {
+      "value": {
+       "gainLOSOsource": -0.026836169244137564,
+       "gainLOWOsource": -0.019281415933629864,
+       "wallCaughtAt15": 114,
+       "emosWallCaughtAt15": 145
+      },
+      "needs": "both gains >= 0 and wall catches >= emos-v1",
+      "pass": false
+     },
+     "6": {
+      "pass": null,
+      "checked": false,
+      "note": "not checked: an earlier condition failed"
+     }
+    },
+    "passesAll": false,
+    "failed": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "C3": {
+    "conditions": {
+     "1": {
+      "value": 0.07007688352032915,
+      "needs": ">= +0.03",
+      "pass": true
+     },
+     "2": {
+      "value": {
+       "stationWinter": 0.005668155637814778,
+       "date": 0.007170626241733354
+      },
+      "needs": "> 0 under both block types",
+      "pass": true
+     },
+     "3": {
+      "value": {
+       "candidate": 63,
+       "emos": 51,
+       "rule": 49
+      },
+      "alerts": 117,
+      "needs": ">= 54",
+      "pass": true
+     },
+     "4": {
+      "value": {
+       "bin15to50": {
+        "candidateGap": 0.08573995653053762,
+        "emosGap": 0.003035809586127425,
+        "pass": false
+       },
+       "bin50plus": {
+        "candidateGap": 0.17885935882480364,
+        "emosGap": 0.04572925041993936,
+        "pass": false
+       }
+      },
+      "topBin": "bin50plus",
+      "needs": "gap <= emos-v1 gap + 0.03 in both bins",
+      "pass": false
+     },
+     "5": {
+      "value": {
+       "gainLOSOsource": 0.07057460609764254,
+       "gainLOWOsource": 0.07544305678746188,
+       "wallCaughtAt15": 163,
+       "emosWallCaughtAt15": 145
+      },
+      "needs": "both gains >= 0 and wall catches >= emos-v1",
+      "pass": true
+     },
+     "6": {
+      "pass": null,
+      "checked": false,
+      "note": "not checked: an earlier condition failed"
+     }
+    },
+    "passesAll": false,
+    "failed": [
+     "4"
+    ]
+   },
+   "C4-platt": {
+    "conditions": {
+     "1": {
+      "value": -0.041330012896467316,
+      "needs": ">= +0.03",
+      "pass": false
+     },
+     "2": {
+      "value": {
+       "stationWinter": -0.08189260527257938,
+       "date": -0.08841605921906302
+      },
+      "needs": "> 0 under both block types",
+      "pass": false
+     },
+     "3": {
+      "value": {
+       "candidate": 46,
+       "emos": 51,
+       "rule": 49
+      },
+      "alerts": 117,
+      "needs": ">= 54",
+      "pass": false
+     },
+     "4": {
+      "value": {
+       "bin15to50": {
+        "candidateGap": 0.07941662132955657,
+        "emosGap": 0.003035809586127425,
+        "pass": false
+       },
+       "bin30plus": {
+        "candidateGap": 0.1975143924593299,
+        "emosGap": 0.006363092173897356,
+        "pass": false
+       }
+      },
+      "topBin": "bin30plus",
+      "needs": "gap <= emos-v1 gap + 0.03 in both bins",
+      "pass": false
+     },
+     "5": {
+      "value": {
+       "gainLOSOsource": -0.014616033507760418,
+       "gainLOWOsource": -0.03595968182968268,
+       "wallCaughtAt15": 138,
+       "emosWallCaughtAt15": 145
+      },
+      "needs": "both gains >= 0 and wall catches >= emos-v1",
+      "pass": false
+     },
+     "6": {
+      "pass": null,
+      "checked": false,
+      "note": "not checked: an earlier condition failed"
+     }
+    },
+    "passesAll": false,
+    "failed": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "C4-isotonic": {
+    "conditions": {
+     "1": {
+      "value": -0.0343526031660607,
+      "needs": ">= +0.03",
+      "pass": false
+     },
+     "2": {
+      "value": {
+       "stationWinter": -0.07258984268685201,
+       "date": -0.07408287063684789
+      },
+      "needs": "> 0 under both block types",
+      "pass": false
+     },
+     "3": {
+      "value": {
+       "candidate": 50,
+       "emos": 51,
+       "rule": 49
+      },
+      "alerts": 117,
+      "needs": ">= 54",
+      "pass": false
+     },
+     "4": {
+      "value": {
+       "bin15to50": {
+        "candidateGap": 0.1010105960316997,
+        "emosGap": 0.003035809586127425,
+        "pass": false
+       },
+       "bin30plus": {
+        "candidateGap": 0.014050450331256792,
+        "emosGap": 0.006363092173897356,
+        "pass": true
+       }
+      },
+      "topBin": "bin30plus",
+      "needs": "gap <= emos-v1 gap + 0.03 in both bins",
+      "pass": false
+     },
+     "5": {
+      "value": {
+       "gainLOSOsource": -0.006853263686912303,
+       "gainLOWOsource": -0.044463353841528996,
+       "wallCaughtAt15": 129,
+       "emosWallCaughtAt15": 145
+      },
+      "needs": "both gains >= 0 and wall catches >= emos-v1",
+      "pass": false
+     },
+     "6": {
+      "pass": null,
+      "checked": false,
+      "note": "not checked: an earlier condition failed"
+     }
+    },
+    "passesAll": false,
+    "failed": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "C5": {
+    "conditions": {
+     "1": {
+      "value": 0.05079064854508175,
+      "needs": ">= +0.03",
+      "pass": true
+     },
+     "2": {
+      "value": {
+       "stationWinter": -0.0416021438625778,
+       "date": -0.027868149007196367
+      },
+      "needs": "> 0 under both block types",
+      "pass": false
+     },
+     "3": {
+      "value": {
+       "candidate": 61,
+       "emos": 51,
+       "rule": 49
+      },
+      "alerts": 117,
+      "needs": ">= 54",
+      "pass": true
+     },
+     "4": {
+      "value": {
+       "bin15to50": {
+        "candidateGap": 0.06918151489792496,
+        "emosGap": 0.003035809586127425,
+        "pass": false
+       },
+       "bin50plus": {
+        "candidateGap": 0.013680385062381561,
+        "emosGap": 0.04572925041993936,
+        "pass": true
+       }
+      },
+      "topBin": "bin50plus",
+      "needs": "gap <= emos-v1 gap + 0.03 in both bins",
+      "pass": false
+     },
+     "5": {
+      "value": {
+       "gainLOSOsource": 0.08143330791262615,
+       "gainLOWOsource": 0.10345456151260524,
+       "wallCaughtAt15": 121,
+       "emosWallCaughtAt15": 145
+      },
+      "needs": "both gains >= 0 and wall catches >= emos-v1",
+      "pass": false
+     },
+     "6": {
+      "pass": null,
+      "checked": false,
+      "note": "not checked: an earlier condition failed"
+     }
+    },
+    "passesAll": false,
+    "failed": [
+     "2",
+     "4",
+     "5"
+    ]
+   },
+   "C5-platt": {
+    "conditions": {
+     "1": {
+      "value": 0.02919313451544947,
+      "needs": ">= +0.03",
+      "pass": false
+     },
+     "2": {
+      "value": {
+       "stationWinter": -0.08445451131285853,
+       "date": -0.04473398153669391
+      },
+      "needs": "> 0 under both block types",
+      "pass": false
+     },
+     "3": {
+      "value": {
+       "candidate": 56,
+       "emos": 51,
+       "rule": 49
+      },
+      "alerts": 117,
+      "needs": ">= 54",
+      "pass": true
+     },
+     "4": {
+      "value": {
+       "bin15to50": {
+        "candidateGap": 0.0015751283894164247,
+        "emosGap": 0.003035809586127425,
+        "pass": true
+       },
+       "bin50plus": {
+        "candidateGap": 0.06195495243624105,
+        "emosGap": 0.04572925041993936,
+        "pass": true
+       }
+      },
+      "topBin": "bin50plus",
+      "needs": "gap <= emos-v1 gap + 0.03 in both bins",
+      "pass": true
+     },
+     "5": {
+      "value": {
+       "gainLOSOsource": 0.07904439286285136,
+       "gainLOWOsource": 0.09345161199742169,
+       "wallCaughtAt15": 146,
+       "emosWallCaughtAt15": 145
+      },
+      "needs": "both gains >= 0 and wall catches >= emos-v1",
+      "pass": true
+     },
+     "6": {
+      "pass": null,
+      "checked": false,
+      "note": "not checked: an earlier condition failed"
+     }
+    },
+    "passesAll": false,
+    "failed": [
+     "1",
+     "2"
+    ]
+   },
+   "C6": {
+    "status": "not run"
+   }
+  },
+  "passing": [
+   "C1"
+  ],
+  "chosen": "C1",
+  "clause": "one candidate passes all six conditions",
+  "exportChecks": {
+   "C1": {
+    "folder": "services/forecast/training/experiments/export",
+    "maxAbsDiff": {
+     "frostProb": 5.551115123125783e-16,
+     "tminC": 3.552713678800501e-15,
+     "sdC": 2.220446049250313e-16,
+     "frostProbViaModelEmosPy": 5.551115123125783e-16
+    },
+    "nightsChecked": 6780,
+    "tolerance": 1e-06,
+    "msPerArea": 0.003662541974335909,
+    "areasTimed": 1000,
+    "fileLoadMs": 0.09012495866045356,
+    "limitMsPerArea": 50.0,
+    "fileBytes": 3766,
+    "standardLibraryOnly": true,
+    "parameters": 22,
+    "pass": true
+   }
+  }
+ },
+ "c6Gate": {
+  "rule": "C6 runs only if C1 is not worse than emos-v1 on LOWO",
+  "c1GainLOWO": {
+   "all": 0.16077005568645997,
+   "source": 0.10492599705437111
+  }
+ },
+ "diagnostics": {
+  "warmForecastColdNights": {
+   "definition": "cold nights (official minimum <= 4.0 C) on LOSAW, today's source; 'forecast ran warm' = raw forecast minimum at least 3.0 C above the official minimum",
+   "coldNights": 119,
+   "warmRunColdNights": 43,
+   "byModel": {
+    "emos-v1": {
+     "warmRun": {
+      "meanChance": 0.09492106692874457,
+      "caughtAt15": 12
+     },
+     "otherCold": {
+      "meanChance": 0.3567499469544915,
+      "caughtAt15": 60
+     }
+    },
+    "C0": {
+     "warmRun": {
+      "meanChance": 0.11299596172262465,
+      "caughtAt15": 13
+     },
+     "otherCold": {
+      "meanChance": 0.34185391526058984,
+      "caughtAt15": 70
+     }
+    },
+    "C1": {
+     "warmRun": {
+      "meanChance": 0.24341123016278646,
+      "caughtAt15": 19
+     },
+     "otherCold": {
+      "meanChance": 0.4615236194855068,
+      "caughtAt15": 64
+     }
+    },
+    "C2": {
+     "warmRun": {
+      "meanChance": 0.060734641946282635,
+      "caughtAt15": 6
+     },
+     "otherCold": {
+      "meanChance": 0.2498959941275405,
+      "caughtAt15": 42
+     }
+    },
+    "C3": {
+     "warmRun": {
+      "meanChance": 0.17839375731335042,
+      "caughtAt15": 20
+     },
+     "otherCold": {
+      "meanChance": 0.318995142994911,
+      "caughtAt15": 62
+     }
+    },
+    "C4-platt": {
+     "warmRun": {
+      "meanChance": 0.09361599774190643,
+      "caughtAt15": 9
+     },
+     "otherCold": {
+      "meanChance": 0.22771357980270365,
+      "caughtAt15": 57
+     }
+    },
+    "C4-isotonic": {
+     "warmRun": {
+      "meanChance": 0.07518298489726973,
+      "caughtAt15": 5
+     },
+     "otherCold": {
+      "meanChance": 0.25670153529015255,
+      "caughtAt15": 50
+     }
+    },
+    "C5": {
+     "warmRun": {
+      "meanChance": 0.1878191250898755,
+      "caughtAt15": 18
+     },
+     "otherCold": {
+      "meanChance": 0.34609673503621335,
+      "caughtAt15": 59
+     }
+    },
+    "C5-platt": {
+     "warmRun": {
+      "meanChance": 0.2095512597837162,
+      "caughtAt15": 20
+     },
+     "otherCold": {
+      "meanChance": 0.35891431543373054,
+      "caughtAt15": 66
+     }
+    },
+    "rule-5C": {
+     "warmRun": {
+      "caughtAt15": 2
+     },
+     "otherCold": {
+      "caughtAt15": 47
+     }
+    }
+   }
+  },
+  "c1Coefficients": {
+   "note": "C1 fitted on all nights, standardised slopes (degrees C per standard deviation)",
+   "mean": {
+    "tmin_fc": 1.4313095721563975,
+    "dew20": 0.4525966942013116,
+    "rh20": -0.17375553984078307,
+    "cloud_night": 0.32164535721631826,
+    "wind_night": 0.2888877791623543,
+    "tmax_day": 0.403113288666772,
+    "doy_sin": 0.08525516727944002,
+    "doy_cos": -0.1432894488112567,
+    "lat": -0.1782278803323114,
+    "lon": -0.011284659937463012,
+    "elev": 0.26211306109464844,
+    "src_gfs": -0.3702035751325532,
+    "t20": 0.23161807266139828,
+    "prev_obs": 0.8200974706524538,
+    "prev_err": -0.7809708978593058,
+    "prev_missing": 0.22375882709299644
+   },
+   "logSpread": {
+    "cloud_night": 0.07454054319704265,
+    "wind_night": 0.030641613358372774,
+    "src_gfs": 0.031599284200032246,
+    "dpd20": 0.01942499483011833
+   }
+  },
+  "c1WithoutPreviousMorning": {
+   "note": "post-decision diagnostic; LOSAW, today's source; not used by the rule",
+   "c1WithReading": {
+    "brierSkill": 0.3532734043533988,
+    "caughtAtEqualAlerts": 65,
+    "caughtAt15": 83,
+    "alertsAt15": 219
+   },
+   "c1AllReadingsMissing": {
+    "brierSkill": 0.24695314386369072,
+    "caughtAtEqualAlerts": 54,
+    "caughtAt15": 62,
+    "alertsAt15": 160
+   },
+   "emos-v1": {
+    "brierSkill": 0.24034697570289465,
+    "caughtAtEqualAlerts": 51,
+    "caughtAt15": 72,
+    "alertsAt15": 231
+   },
+   "equalAlertCount": 117,
+   "nightsActuallyMissing": {
+    "nights": 92,
+    "cold": 2
+   }
+  }
+ },
+ "december2026": {
+  "chosen": "C1",
+  "evenings": 320,
+  "coldMornings": 3,
+  "amberLine": 0.15,
+  "C1": {
+   "caught": 1,
+   "alerts": 6,
+   "falseAlarms": 5,
+   "missed": 2,
+   "brier": 0.00982
+  },
+  "emos-v1": {
+   "caught": 1,
+   "alerts": 5,
+   "falseAlarms": 4,
+   "missed": 2,
+   "brier": 0.00882
+  },
+  "rule5C": {
+   "caught": 0,
+   "alerts": 2
+  },
+  "emosMatchesStoredRetro": true,
+  "previousMorningMissing": 0,
+  "coldMorningDetail": [
+   {
+    "station": "42071",
+    "name": "Amritsar",
+    "date": "2026-12-14",
+    "observedTminC": 2.0,
+    "cold": true,
+    "forecastTminC": 6.7,
+    "emos": 0.165,
+    "c1": 0.217,
+    "c1TminC": 4.912,
+    "emosTminC": 5.39,
+    "prevMissing": 0,
+    "prevObs": 5.4,
+    "prevErr": 2.0
+   },
+   {
+    "station": "42099",
+    "name": "Ludhiana",
+    "date": "2026-12-16",
+    "observedTminC": 3.6,
+    "cold": true,
+    "forecastTminC": 7.3,
+    "emos": 0.091,
+    "c1": 0.039,
+    "c1TminC": 6.302,
+    "emosTminC": 6.098,
+    "prevMissing": 0,
+    "prevObs": 6.6,
+    "prevErr": 0.8
+   },
+   {
+    "station": "42170",
+    "name": "Churu",
+    "date": "2026-12-13",
+    "observedTminC": 4.0,
+    "cold": true,
+    "forecastTminC": 7.8,
+    "emos": 0.013,
+    "c1": 0.002,
+    "c1TminC": 7.332,
+    "emosTminC": 7.13,
+    "prevMissing": 0,
+    "prevObs": 9.5,
+    "prevErr": 1.1
+   }
+  ],
+  "note": "scored once, after the decision; same 320 evenings and SYNOP minima as model/retro/2026-12.json; C1 = export/c1_coefficients.json (fitted on the four training winters only)"
+ }
+}
