@@ -44,7 +44,16 @@ Parameters:
     NoEcho: true
     Description: Comma-separated volunteer codes, given at deploy time (scripts/deploy_stack.sh reads FROST_VOLUNTEER_CODES); never in the repo.
 
+  LocalDevOrigins:
+    Type: String
+    Default: "off"
+    AllowedValues: ["off", "on"]
+    Description: >-
+      "on" lets a web app served from http://localhost:5173 or :5187 call this API (developing against the real stack).
+      Off by default: the live API answers only the Amplify site. scripts/run_local.sh needs neither (it has its own API).
+
 Conditions:
+  LocalDev: !Equals [!Ref LocalDevOrigins, "on"]
   ArmSchedules: !Equals [!Ref SchedulesEnabled, "true"]
   ArmFieldRetrain: !Equals [!Ref FieldRetrainEnabled, "true"]
   PushOn: !Equals [!Ref PushAlerts, "on"]
@@ -96,10 +105,10 @@ Resources:
         ThrottlingRateLimit: 5
         ThrottlingBurstLimit: 5  # with rate 5, leaves the pipeline its 3 of the account's 10 executions
       CorsConfiguration:
-        AllowOrigins:
-          - !Sub https://main.${AmplifyApp.DefaultDomain}
-          - http://localhost:5173
-          - http://localhost:5187
+        AllowOrigins: !If
+          - LocalDev
+          - [!Sub "https://main.${AmplifyApp.DefaultDomain}", http://localhost:5173, http://localhost:5187]
+          - [!Sub "https://main.${AmplifyApp.DefaultDomain}"]
         AllowMethods: [GET, POST, OPTIONS]
         AllowHeaders: [content-type]
         MaxAge: 600
@@ -538,6 +547,27 @@ Resources:
       Name: frost-alert
       Description: Frost Alert web app, static season data and voice clips.
       Platform: WEB
+      # Security headers on every file the site serves. The page runs only its own scripts; styles may be inline
+      # (the loading screen and React style props) and come from Google Fonts; data goes only to this Region's
+      # API Gateway and S3 (signed voice links); nothing may frame the site. Region is pinned (AGENTS.md section 3).
+      CustomHeaders: |
+        customHeaders:
+          - pattern: '**'
+            headers:
+              - key: Content-Security-Policy
+                value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: https://s3.ap-southeast-2.amazonaws.com https://*.s3.ap-southeast-2.amazonaws.com; connect-src 'self' https://*.execute-api.ap-southeast-2.amazonaws.com https://s3.ap-southeast-2.amazonaws.com https://*.s3.ap-southeast-2.amazonaws.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+              - key: Strict-Transport-Security
+                value: max-age=31536000; includeSubDomains
+              - key: X-Content-Type-Options
+                value: nosniff
+              - key: X-Frame-Options
+                value: DENY
+              - key: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - key: Permissions-Policy
+                value: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+              - key: Cross-Origin-Opener-Policy
+                value: same-origin
 
   AmplifyMainBranch:
     Type: AWS::Amplify::Branch
