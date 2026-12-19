@@ -220,3 +220,35 @@ describe('the service worker', () => {
     expect(w.fetcher).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('the Android app link and the screen transitions', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('offers the APK only when the build was given its address', async () => {
+    const { GetApp } = await import('../components/GetApp')
+    const none = render(<GetApp />)
+    expect(none.container.textContent).toBe('')
+    none.unmount()
+    vi.stubEnv('VITE_APK_URL', 'https://example.org/frost-alert.apk')
+    render(<GetApp />)
+    expect(screen.getByRole('link', { name: /Get the Android app/ }).getAttribute('href')).toBe('https://example.org/frost-alert.apk')
+  })
+
+  it('each screen has its own farming transition, hidden from screen readers and never in the way of a tap', async () => {
+    const { FarmTransition, kindFor } = await import('../components/FarmTransition')
+    expect([kindFor('/'), kindFor('/setup'), kindFor('/score'), kindFor('/night/2026-01-10'), kindFor('/about')]).toEqual(['sickle', 'plough', 'sheaf', 'sheaf', 'sprout'])
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <FarmTransition />
+      </MemoryRouter>,
+    )
+    const layer = screen.getByTestId('farm-transition')
+    expect(layer.getAttribute('aria-hidden')).toBe('true')
+    expect(layer.className).toContain('pointer-events-none')
+    const panel = layer.firstElementChild as HTMLElement
+    expect(panel.dataset.kind).toBe('sickle')
+    fireEvent.animationEnd(panel)
+    fireEvent(panel, new Event('webkitAnimationEnd', { bubbles: true })) // the name React listens for in jsdom
+    expect(screen.queryByTestId('farm-transition')).toBeNull() // gone once it has played
+  })
+})

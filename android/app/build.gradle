@@ -1,0 +1,52 @@
+// The Android shell: a Trusted Web Activity that opens the Frost Alert web app full screen in the phone's own
+// Chrome. There is no app code here: the screens, the offline card and the dusk push are the web app's
+// (web/app, public/sw.js). Changing the web host means changing `twaHost` here AND assetStatements in strings.xml.
+plugins {
+    id 'com.android.application'
+}
+
+def twaHost = (project.findProperty('twaHost') ?: 'main.dub4s7atuds5q.amplifyapp.com').toString()
+def keystore = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'org.frostalert.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.frostalert.app'
+        minSdk 23
+        targetSdk 34
+        versionCode((project.findProperty('versionCode') ?: '1').toString().toInteger())
+        versionName((project.findProperty('versionName') ?: '0.1.0').toString())
+        manifestPlaceholders = [hostName: twaHost, defaultUrl: "https://${twaHost}/"]
+    }
+
+    signingConfigs {
+        release {
+            if (keystore) {
+                storeFile file(keystore)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // With no keystore (no repository secrets yet) the build is signed with a throwaway key: fine to try on
+            // a phone, but it shows the address bar and cannot be updated in place. See android/README.md.
+            signingConfig keystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

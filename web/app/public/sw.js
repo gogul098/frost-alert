@@ -9,7 +9,7 @@
  * The push carries no content. This worker fetches tonight's card from our own API and shows it.
  * To switch all of this off later, ship a sw.js that unregisters itself; old copies are dropped on activate.
  */
-const VERSION = 'v1'
+const VERSION = 'v2'
 const SHELL = `frost-shell-${VERSION}`
 const DATA = `frost-data-${VERSION}`
 const AUDIO = `frost-audio-${VERSION}`
@@ -18,6 +18,7 @@ const META_URL = '/frost-meta'
 const NETWORK_WAIT_MS = 4000
 const PUSH_FETCH_MS = 8000
 const KEEP = { [DATA]: 40, [AUDIO]: 20 }
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 const API_READS = /\/v1\/(tonight|live|farmers\/[^/]+)$/
 
 self.addEventListener('install', () => self.skipWaiting())
@@ -91,6 +92,16 @@ async function audio(event, url) {
   return ranged(event.request, response)
 }
 
+/** Web fonts: the saved copy first (they never change under one address), the network otherwise. */
+async function fontFirst(event) {
+  const cache = await caches.open(SHELL)
+  const saved = await cache.match(event.request)
+  if (saved) return saved
+  const response = await fetch(event.request)
+  if (response.ok || response.type === 'opaque') event.waitUntil(cache.put(event.request, response.clone()).catch(() => {}))
+  return response
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request
   if (request.method !== 'GET') return
@@ -99,6 +110,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.endsWith('.mp3')) return event.respondWith(audio(event, url).catch(() => fetch(request)))
   if (url.origin === self.location.origin) return event.respondWith(networkFirst(event, SHELL))
   if (API_READS.test(url.pathname)) return event.respondWith(networkFirst(event, DATA))
+  if (FONT_HOSTS.includes(url.hostname)) return event.respondWith(fontFirst(event).catch(() => fetch(request)))
 })
 
 // ------------------------------------------------------------------ the dusk push
