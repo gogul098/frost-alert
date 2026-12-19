@@ -22,4 +22,5 @@ AWS scripts read the stack's outputs through `source scripts/env.sh`; Region `ap
 | `add_report.py` | A volunteer's chat answer typed in by a teammate (`source: relayed`) |
 | `field_model.py status\|run\|promote\|rollback\|off` | The field-frost model's versions in `s3://$BUCKET/field/`: what is in use, run a month by hand (same code as the monthly schedule), put a stored version in use, go back one, or switch it off. Only the pointer changes; stored versions and records stay |
 | `field_retrain.py --from --to --test-month` | A dry look: exports the training rows and the fit/test result to local files. Changes nothing in AWS |
+| `cost.sh [YYYY-MM-DD]` | What the AWS project was billed since a day (default 17 Dec 2026), by service, in total and per day, from Cost Explorer, before credits. The only source for a running-cost figure. Reads billing data only; each run costs $0.01 |
 | `pregenerate_messages.py` | Bedrock wording pass, then re-export (SHOULD 2) |
