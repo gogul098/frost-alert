@@ -130,7 +130,7 @@ Run commands from the repo root unless a path says otherwise. If a rule and a re
 
 - Small logical commits: one change and its tests and docs together. Imperative subject, 72 characters or fewer
   ("Cap sign-ups per address"), a body saying what changed and why when it is not obvious.
-- Commits carry a team member's name and account: Sasivisvan C or Gogulakrishnan. Commit only work you directed and
+- Commits carry a team member's name and account. Commit only work you directed and
   read. Reason: each of us answers for what is under our name.
 - AI help is recorded in the README's "How it was built" section and in `CONTRIBUTIONS.md`, not in commit trailers.
   Keep both true when an AI tool writes something new. Reason: the team decided to record it there, in one place.

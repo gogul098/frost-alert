@@ -195,7 +195,7 @@ uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python numpy scipy pa
 - **Timeline.** The event opened on Thu 17 Dec 2026 at 08:00 IST. Our first commit is Thu 17 Dec, 14:10 IST. Live calls began on 18 Dec. On the evening of 18 Dec we moved the stack from one team member's AWS project to another's (the same template, redeployed). That evening's scheduled 16:30 run had already succeeded in the first project; the call shown for 18 Dec was made again by hand at 17:25 IST in the new one and is labelled so. Scheduled runs in the new project start on 19 Dec.
 - **Before the event.** We researched ideas and ran feasibility tests: throwaway scripts on public weather data (Open-Meteo forecasts, Meteostat station readings) that measured how accurate overnight temperature forecasts are in North India and tried a standard statistical correction (EMOS). None of that code is in this repository, and none of it was copied or adapted. Everything here (the model-fitting code, the fitted model, the app and the AWS stack) was written after the event opened; the model was fitted again from public data by the new code. The plan in our first commit records this rule ([docs/PLAN.md](docs/PLAN.md#5-scope-rules)).
 - **AI tools.** Claude Code, with Claude models, wrote most of the code, tests and documentation, under the team's direction.
-- **AI tools, 18–20 Dec.** Claude, in the Claude app, reviewed the repository at Gogulakrishnan's direction and wrote the field-frost model, the card with no signal, the dusk push, the cost script, the Android shell and the new look, the home page, the security review and hardening ([SECURITY.md](SECURITY.md)), and their tests; it also drew the design mockups in [docs/design/app](docs/design/app). He committed that work under his name. The commit history carries only our two names; this section is where the AI help is recorded.
+- **AI tools, 18–20 Dec.** Claude, in the Claude app, reviewed the repository at the team's direction and wrote the field-frost model, the card with no signal, the dusk push, the cost script, the Android shell and the new look, the home page, the security review and hardening ([SECURITY.md](SECURITY.md)), and their tests; it also drew the design mockups in [docs/design/app](docs/design/app). The team committed that work under its members' names; this section, not the commit history, is where the AI help is recorded.
 - **AI tools, the demo video.** The animation and its English voiceover (a synthetic voice) were made with Claude in the Claude app; the app screens in it are captures of this app.
 
 ## Tried by real people
@@ -224,7 +224,7 @@ scripts/, contracts/, docs/    build and deploy, sample payloads, the claims reg
 
 | | |
 | --- | --- |
-| [CONTRIBUTIONS.md](CONTRIBUTIONS.md) | Who did what, and what the AI did |
+| [CONTRIBUTIONS.md](CONTRIBUTIONS.md) | What the team did, and what the AI did |
 | [docs/WRITEUP.md](docs/WRITEUP.md) | The short writeup: the problem, the build, where AWS fits |
 | [submission/](submission/) | Every answer to the submission form, one file per question |
 | [docs/VIDEO.md](docs/VIDEO.md) | The demo video: chapters, every line said, the sources |
@@ -241,7 +241,7 @@ scripts/, contracts/, docs/    build and deploy, sample payloads, the claims reg
 
 ## Team
 
-Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center), 17–20 December 2026, by team **Token Maxxers**: Sasivisvan C and Gogulakrishnan. [CONTRIBUTIONS.md](CONTRIBUTIONS.md) says who did what, and what the AI did.
+Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center), 17–20 December 2026, by team **Token Maxxers**. [CONTRIBUTIONS.md](CONTRIBUTIONS.md) says what the team did, and what the AI did.
 
 ## Licence
 

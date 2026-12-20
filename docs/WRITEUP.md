@@ -82,5 +82,5 @@ https://www.youtube.com/watch?v=Z2is14Vl9NU
 
 Claude Code, with Claude models, wrote most of the code, tests and documentation, under the team's direction. Claude,
 in the Claude app, reviewed the repository and wrote several features, the security hardening and their tests (committed
-under Gogulakrishnan's name, who directed that work), drew the design mockups, and made the demo video's animation and synthetic English
+under team members' names), drew the design mockups, and made the demo video's animation and synthetic English
 voiceover. The README's "How it was built" section has the detail and the timeline.
