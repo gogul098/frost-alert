@@ -130,11 +130,14 @@ Run commands from the repo root unless a path says otherwise. If a rule and a re
 
 - Small logical commits: one change and its tests and docs together. Imperative subject, 72 characters or fewer
   ("Cap sign-ups per address"), a body saying what changed and why when it is not obvious.
-- Author commits under your own name and account. Do not commit work you did not do or did not read.
-- Keep the AI co-author trailer that your tool adds. Do not strip it, and do not add one for work that had no AI help.
-  Reason: authorship must be accurate.
+- Commits carry a team member's name and account: Sasivisvan C or Gogulakrishnan. Commit only work you directed and
+  read. Reason: each of us answers for what is under our name.
+- AI help is recorded in the README's "How it was built" section and in `CONTRIBUTIONS.md`, not in commit trailers.
+  Keep both true when an AI tool writes something new. Reason: the team decided to record it there, in one place.
 - Never rewrite published history: no force-push, no rebase of pushed commits, no amended pushed commits, no
   back-dated commits. Fix mistakes with a new commit. Reason: the history is the record of when and by whom work was done.
+  The one exception was made on 20 Dec 2026, by the team's decision: every commit was put under a team member's name and
+  the AI co-author trailers were removed; dates, contents and messages were otherwise kept. Do not do it again.
 - Never commit secrets, `.env`, `.aws-profile`, `samconfig.toml`, credentials, personal data, or generated data and
   builds (see section 2). `.context` and `CLAUDE.md` are private and stay out of git.
 - Do not push, deploy, or change repository settings unless the task says to.

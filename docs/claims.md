@@ -110,3 +110,15 @@ Commands run from the repo root after `source scripts/env.sh` (AWS rows) or with
 - That the API never errors under load: 30 requests in the same instant on cold functions got 1 to 2 × 503 (Fri 18 Dec 02:42 and 02:47 IST); API Gateway's throttle is approximate and the account allows 10 Lambda executions. Say "throttled at 5 a second, the app retries quietly".
 - "Real-time" or "every hour": one scheduled run at 16:30 IST and one morning close at 07:30 IST.
 - That Bedrock, Amazon Location or Web Push are used, unless switched on and on screen by Sat 22:00.
+
+## The demo video
+
+The video (https://www.youtube.com/watch?v=Z2is14Vl9NU, [docs/VIDEO.md](VIDEO.md)) says these figures aloud or on
+screen. The model's figures in it use the rows above (M11 for Amritsar on 10 Jan 2026).
+
+| Row | Sentence as said | Value | Source |
+| --- | --- | --- | --- |
+| V1 | "In January 2023, frost hit Punjab's potato belt from the 16th." | ground frost between 16 and 21 Jan 2023 | Down To Earth, [Ground frost causes damage to potato, vegetable crops in North India](https://www.downtoearth.org.in/agriculture/ground-frost-causes-damage-to-potato-vegetable-crops-in-north-india-87298) |
+| V2 | "The university's caution came on the 19th." | Punjab Agricultural University cautioned farmers on Thu 19 Jan 2023 | PTI via LatestLY, [PAU cautions farmers about ground frost conditions](https://www.latestly.com/agency-news/latest-news-punjab-pau-cautions-farmers-about-ground-frost-conditions-4734206.html) |
+| V3 | "Farmers reported losing up to 80% of late-sown crops." | damage as high as 80% in late varieties sown in late November or early December | Down To Earth (V1) |
+| V4 | "At 4:30 in the afternoon, his phone shows tonight's chance of frost." | the 16:30 IST schedule `frost-nightly-1630-ist` | [template.yaml](../template.yaml) |
