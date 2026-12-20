@@ -1,5 +1,9 @@
 # Build plan
 
+> The build specification, kept as written on 17 and 18 Dec. Code comments cite it as "BUILD_PLAN n.n". The strategy
+> notes it names (`WINNING_STRATEGY.md`, `strategy/`) were working files and were never part of this repository. What
+> was built is in the [README](../../README.md).
+
 Written Thu 17 Dec 2026, 23:08 IST, for the coding agents and the lead who integrates and deploys.
 Submission is sent by Sun 20 Dec, 22:00 IST (deadline midnight).
 

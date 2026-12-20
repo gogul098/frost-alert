@@ -1,10 +1,10 @@
 # Frost Alert: complete plan
 
-> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
 
 **Goal:** win a Winter Hacks prize and put all four of us in the running for the Amazon fast-track interviews. Build the most impressive version we can, in tiers, so a working demo always exists.
 
-> Where this file and [WINNING_STRATEGY.md](WINNING_STRATEGY.md) disagree on scope, features or the demo script, WINNING_STRATEGY.md wins.
+> Where this file and [WINNING_STRATEGY.md](README.md) disagree on scope, features or the demo script, WINNING_STRATEGY.md wins.
 
 ## 1. How we win
 

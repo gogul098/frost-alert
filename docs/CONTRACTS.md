@@ -1,6 +1,6 @@
 # Contracts
 
-Final set, matching `WINNING_STRATEGY.md` (round 2) and `BUILD_PLAN.md` section 3. One SAM stack: the browser
+Final set, matching [`BUILD_PLAN.md`](plan/BUILD_PLAN.md) section 3. One SAM stack: the browser
 reads static files from the web host and talks to one public HTTP API; the four packages talk to each other
 through Python functions; Step Functions passes JSON between pipeline steps. Sample bodies are in
 [`contracts/`](../contracts/); they are also the test fixtures and what the fakes return.
@@ -64,7 +64,7 @@ The Map runs at most 3 areas at once.
 
 ## Package interfaces
 
-Signatures are in `BUILD_PLAN.md` section 3.5. Their return values are these samples:
+Signatures are in [`BUILD_PLAN.md`](plan/BUILD_PLAN.md) section 3.5. Their return values are these samples:
 
 | Package | Returns |
 | --- | --- |
@@ -100,7 +100,7 @@ Demo settings chosen at the Fri 10:00 evidence gate live in [demo.json](../contr
 - `reports.by-date.response.json` keeps its per-area counts and gains `totals`, area positions and `points`.
 - `ask.response.json`: `guardrail` replaced by `numbersChecked` and `engine` (Guardrails are cut).
 
-## Round 3 (Fri 18 Dec, `docs/strategy/BUILDER_DELTAS.md` section 0)
+## Round 3 (Fri 18 Dec)
 
 | # | Shape | Change |
 | --- | --- | --- |

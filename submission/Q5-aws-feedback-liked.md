@@ -1,7 +1,5 @@
 # Q5. What you liked about the AWS services
 
-<!-- Draft from what the repository records. Put it in your own words before sending. -->
-
 - **EventBridge Scheduler's time zones.** Our Region is ap-southeast-2 but our farmers live on India time. A schedule
   written as 16:30 `Asia/Kolkata` just runs at 16:30 in India.
 - **Step Functions' Map.** A cap on how many areas run at once, retries with backoff, and one failed area that never

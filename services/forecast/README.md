@@ -5,7 +5,6 @@ Weather fetch, the EMOS frost model, the nightly orchestration and the demo repl
 - **Stack:** none of its own. The `forecast` package and the model files run inside the one `frost-alert` stack ([template.yaml](../../template.yaml)); Lambda `frost-forecast-steps` runs `plan`, `closeNight`, `scoreCell` and `fetchTruth`
 - **AWS:** EventBridge Scheduler (16:30 run, 07:30 close, 09:30 and 11:00 station reading, Asia/Kolkata), Step Functions `frost-nightly` (Map over areas, at most 3 at once), S3 (model files), DynamoDB `frost-risk`, `frost-reports`, `frost-areas`
 - **Endpoints:** none of its own; the public API in [`web/api`](../../web/api) serves its data (see [CONTRACTS](../../docs/CONTRACTS.md))
-- **Tasks:** [WORK_SPLIT · Person 2](../../docs/WORK_SPLIT.md#person-2-forecast-service--frost-model)
 
 Layout:
 

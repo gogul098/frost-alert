@@ -1,6 +1,6 @@
 # Work split
 
-> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
 
 Each person owns one service end to end (code, SAM stack, tests, README) plus one team-wide job. Replace "Person N" with names in the first sync.
 

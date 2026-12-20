@@ -552,7 +552,7 @@ def band_line_evidence(pred: pd.DataFrame) -> dict:
 
 
 def amber_line_decision(sec: dict) -> dict:
-    """The written rule (docs/WINNING_STRATEGY.md section 7), applied in order 10%, 15%, 20%:
+    """The written rule (MODEL_CARD.md, "Band lines and the written rule"), applied in order 10%, 15%, 20%:
     adopt a line if, on today's forecast source, false alarms stay at or under 4 per town per
     winter (unseen stations AND unseen winters) and amber nights turn cold at least 1 time in 8
     on unseen winters (today's source). Else try the next line; 20% is the fallback."""

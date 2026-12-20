@@ -17,8 +17,8 @@ Run after fetch_truth.py and fit_emos.py:
     training winters.
   - yes/no-report variant: reported as well.
   Nothing is fitted or tuned on December 2026.
-- Output: the C9 shape (docs/strategy/BUILDER_DELTAS.md section 0), plus extra fields. The
-  self-correction rule (docs/WINNING_STRATEGY.md section 7) is evaluated in code: A, B or C.
+- Output: the C9 shape (docs/CONTRACTS.md, round 3), plus extra fields. The self-correction
+  rule (MODEL_CARD.md, "Learning from morning readings") is evaluated in code: A, B or C.
 """
 from __future__ import annotations
 
@@ -106,7 +106,7 @@ def metars() -> dict[str, list]:
 
 
 def decide(base: dict, corr: dict) -> dict:
-    """Self-correction rule A/B/C (docs/WINNING_STRATEGY.md section 7)."""
+    """Self-correction rule A/B/C (MODEL_CARD.md, "Learning from morning readings")."""
     extra = corr["caught"] - base["caught"]
     extra_fa = corr["falseAlarms"] - base["falseAlarms"]
     err_gain = (1 - corr["maeColdC"] / base["maeColdC"]) if base["maeColdC"] else 0.0

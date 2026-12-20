@@ -1,6 +1,6 @@
 # Architecture
 
-> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
 
 Four independent services, each its own AWS SAM stack with its own owner, all deployed into **one shared AWS project**. The other three teammates are invited as team members in AWS Settings, so each person deploys their own stack. Services talk only through HTTPS function URLs signed with IAM, never by reading another service's database. The same stacks can be moved to separate accounts later without code changes.
 

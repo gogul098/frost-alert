@@ -1,6 +1,6 @@
 # Tech stack
 
-> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
 
 Pick the simplest thing that works by Sunday. Everything here runs on the AWS Free Tier credits of a new account ($200).
 

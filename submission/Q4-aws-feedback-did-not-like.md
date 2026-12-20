@@ -1,7 +1,5 @@
 # Q4. What you did not like about the AWS services
 
-<!-- Draft from what the repository records. Put it in your own words before sending. -->
-
 - **CloudFormation could not use our `aws login` session.** We had to make an S3 bucket for SAM's packages and a
   CloudFormation service role by hand before the first deploy (README, "Run it yourself"). A clear message saying which
   credential type was refused would have saved time.

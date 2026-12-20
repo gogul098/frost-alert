@@ -1,6 +1,6 @@
 # Common build steps
 
-> Early plan, kept as written for the record. What was built differs in places: see the [README](../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
+> Early plan, kept as written for the record. What was built differs in places: see the [README](../../README.md) and [BUILD_PLAN](BUILD_PLAN.md).
 
 The AWS groundwork every service needs, whatever it does. Follow it top to bottom once per person. Region for everything: **ap-southeast-2** (the shared project's selected Region). The account is on the **free plan**: Lambda, DynamoDB, S3, EventBridge Scheduler, Step Functions, Bedrock, Polly, Location Service, Amplify, SNS, SES and SSM are allowed; **Transcribe is not**.
 

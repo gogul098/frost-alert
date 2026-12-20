@@ -139,7 +139,7 @@
     }
   },
   "share": {
-    "_note": "Only live alerts can be shared. The test line comes first, worded as in docs/TEAM_TASKS.md.",
+    "_note": "Only live alerts can be shared. The test line comes first.",
     "testLine": {
       "hi": "साफ़ बात: यह छात्रों का परीक्षण है, सरकारी सलाह नहीं।"
     },
