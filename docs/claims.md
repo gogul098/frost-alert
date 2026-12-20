@@ -61,6 +61,22 @@ Do not say: that the satellite observed, confirmed or ruled out frost; that any 
 line; and never quote the looser-quality ordering (red 5 of 76, amber 9 of 256, green 15 of 4,716) as a
 result: 26 of its 29 hits are at one station.
 
+### Published work (other people's results; say them only as theirs)
+
+Read on 18 Dec 2026; the reading notes are `services/forecast/FROST_LITERATURE.md` and `services/forecast/RESEARCH.md`.
+Shown on the app's How it works page ("What published work says") and in the README.
+
+| # | Sentence as it may be said | Where it was read | Source |
+|---|---|---|---|
+| L1 | "The method is a standard one: forecasters call it EMOS." | `RESEARCH.md`, related work 1 (method read from the abstract record) | Gneiting, Raftery, Westveld, Goldman (2005), *Monthly Weather Review* 133, 1098-1118 |
+| L2 | "In South Korea, an evening forecast scored against frost seen at staffed stations caught 84% of frost mornings, and 63% of its alerts were false." | `FROST_LITERATURE.md`, paper 1 (full text), held-out season March-April 2020 | Noh and others (2021), *Atmosphere* 12(7), 846 |
+| L3 | "Australia's weather bureau reads 2.2 °C at the station's height as ground close to 0 °C." | `FROST_LITERATURE.md`, definition sources | Bureau of Meteorology, "About frost" |
+| L4 | "At Hisar, the agricultural university's observatory recorded frost at grass level on about 27 days a winter between 1982 and 2002." | `FROST_LITERATURE.md`, paper 14 (full text, a scan): mean 26.9 days, winters 1982-83 to 2001-02 | Satyawan, Ram Niwas, Khichar (2008), *Annals of Arid Zone* 47(2), 117-120 |
+| L5 | "Punjab Agricultural University advises light irrigation to protect crops from frost, and the weather office advises covering young plants." | `services/advisory/advisory/advice_table.csv`, columns `source_name` and `source_quote` | PAU advisory reported by The Tribune (15 Dec 2024); IMD press release, 5 Jan 2026 |
+
+Do not say: that any of these validates the 4 °C line or confirms our calls; that our results match or beat a
+paper's (the places, the labels and how often frost happens all differ).
+
 ### Never say
 
 - That it **beats the 5 °C rule at catching cold nights**. At equal alerts it catches about the same (M9).
@@ -97,7 +113,7 @@ Commands run from the repo root after `source scripts/env.sh` (AWS rows) or with
 | P14 | "Every morning it checks itself against the station's own 08:30 report" | From Lambda, one `fetchTruth` read 20 stations (19 areas) from OGIMET in 55 s, none missing; all 19 equal the training data's SYNOP minimum for 16 Dec (test items removed afterwards) | `aws lambda invoke --function-name frost-forecast-steps --payload '{"op":"fetchTruth"}' ...` (prints `written`, `missing`, `remaining`) | `frost-risk` `observed*` fields |
 | P15 | "Our own tests never show up on the record page." (Do not say every answer is a real farmer's: anyone on the public link can answer, and those answers are labelled visitor) | e2e signs up an `f_e2e_` farmer; its reports are left out of `totals`, area rows, `recentReports` and the by-date map, and on AWS the check deletes its farmer, reports and alerts when it ends, pass or fail; `scripts/demo_reset.sh` sweeps any left by a killed run. Swept Fri 18 Dec 02:40 IST (4 old test farmers, 3 reports, 8 alerts); `/v1/live` then showed 0 answers and no recent reports | `scripts/demo_reset.sh --dry-run` (prints `e2e check data found: 0 farmers ...`); `curl -s "$API_URL/v1/live" \| python -c "import json,sys; d=json.load(sys.stdin); print(d['totals'], len(d['recentReports']))"` | `frost-farmers`, `frost-reports`; `forecast/store.py` (`_public`) |
 | P16 | "A stranger on the public link cannot change a call, a station reading or a closed night; anything they add is labelled visitor." | From the API nobody can start a live run or replay a live night, write a station reading, set `source` to `volunteer` without a code (code checks: 20 an hour per address) or `relayed` at all, or answer a live night after two mornings. Place names shown are only the repo's curated ones. Sign-ups 20/hour per address and 1,000/day; replays one at a time, 6/hour per address, 150/day (docs/CONTRACTS.md "Abuse limits"). Tests added Fri 18 Dec 08:20–09:51 IST | `.venv/bin/pytest -q web/api/tests/test_abuse.py services/forecast/tests/test_public_names.py` | `web/api/frostapi/routes_*.py`, `forecast/sources.py` |
-| P17 | Not said anywhere yet. Say "Running it costs about $X a day." only after running the command and writing the figures here | (not read) total, per day and the top services, with the period | `scripts/cost.sh` → `cost.total`, `cost.perDay`, `cost.service` | AWS Cost Explorer, unblended cost before credits |
+| P17 | "For 17 to 19 Dec, AWS billed the project the app runs in $0.47 before credits; $0.28 of that is for services this app uses (Amazon Polly $0.27, DynamoDB $0.01)." Do not say "it costs $X a day to run": the stack moved into this project on the evening of 18 Dec, the period is three days, and Polly's share is mostly the voice clips made once | Read Sun 20 Dec 15:44 IST: `cost.period 2026-12-17 to 2026-12-20 (end day not included), 3 days`; `cost.total 0.47`; `cost.perDay 0.16`; by service: Amazon Polly 0.27, Amazon Elastic Compute Cloud - Compute 0.14, Amazon Virtual Private Cloud 0.03, EC2 - Other 0.02, Amazon DynamoDB 0.01. EC2 and VPC (0.19) are not in the `frost-alert` stack | `scripts/cost.sh` → `cost.total`, `cost.perDay`, `cost.service` | AWS Cost Explorer, unblended cost before credits |
 
 **Moved AWS project, Fri 18 Dec 17:10–17:30 IST.** The stack now runs in a second team project (same template, same Region). Measured rows above marked 02:20 or earlier were read in the first project; re-measure P1, P3, P4, P8 and P14 in the new one before recording. For the night of 18 Dec: the first project's scheduled run succeeded at 16:30:21 IST (its schedules are now off); the call on the live record was made by hand at 17:25 IST in the new project (63 areas, none failed, `trigger: manual`). The first scheduled run in the new project is Sat 19 Dec 16:30 IST, so "it has run on schedule since Friday" may be said only with this note, or from Saturday.
 

@@ -83,6 +83,8 @@ export function AboutPage() {
 
       </div>
 
+      <PublishedWork />
+
       <Section title="Data and credits">
         <p className="text-sm text-ink-2">
           Forecasts: Open-Meteo (CC BY 4.0). Station readings: the official SYNOP night minimum (via OGIMET), with Meteostat (CC BY-NC 4.0) as a
@@ -90,6 +92,59 @@ export function AboutPage() {
         </p>
       </Section>
     </div>
+  )
+}
+
+// What published work says, each with the source we read (docs/claims.md, rows L1 to L5; the reading notes are
+// services/forecast/FROST_LITERATURE.md and RESEARCH.md). These are other people's results, never ours.
+const PUBLISHED: { head: string; body: string; source: string; url: string }[] = [
+  {
+    head: 'The method is a standard one.',
+    body: 'We correct a weather forecast with past station readings and give a chance, not a yes or no. Forecasters call this EMOS.',
+    source: 'Gneiting and others, Monthly Weather Review, 2005',
+    url: 'https://sites.stat.washington.edu/raftery/Research/PDF/gneiting2005.pdf',
+  },
+  {
+    head: 'Frost forecasts with real frost records look like ours.',
+    body: 'In South Korea, an evening forecast scored against frost seen at staffed stations caught 84% of frost mornings, and 63% of its alerts were false.',
+    source: 'Noh and others, Atmosphere, 2021',
+    url: 'https://www.mdpi.com/2073-4433/12/7/846',
+  },
+  {
+    head: 'A line above 0 °C at the station is normal.',
+    body: 'Australia’s weather bureau reads 2.2 °C at the station’s height as ground close to 0 °C. On a clear, still night the ground runs colder than the air above it.',
+    source: 'Bureau of Meteorology, “About frost”',
+    url: 'https://www.bom.gov.au/climate/map/frost/what-is-frost.shtml',
+  },
+  {
+    head: 'Frost is common in this region.',
+    body: 'At Hisar, the agricultural university’s observatory recorded frost at grass level on about 27 days a winter between 1982 and 2002.',
+    source: 'Satyawan, Ram Niwas and Khichar, Annals of Arid Zone, 2008',
+    url: 'https://epubs.icar.org.in/index.php/AAZ/article/download/64849/27197/163178',
+  },
+  {
+    head: 'The action is the farm university’s advice.',
+    body: 'Punjab Agricultural University advises light irrigation to protect crops from frost, and the weather office advises covering young plants. Every row of our advice table names its source.',
+    source: 'PAU advisory, reported by The Tribune, 15 Dec 2024',
+    url: 'https://www.tribuneindia.com/news/punjab/pau-advises-farmers-to-protect-crops-from-frost',
+  },
+]
+
+/** The research the idea stands on: five short lines, each with its source. Kept at the foot of the page. */
+function PublishedWork() {
+  return (
+    <Section title="What published work says" kicker="Other people’s results, with the source we read. None of it proves our own calls: those are checked on Past days.">
+      <ul className="grid gap-x-8 gap-y-4 lg:grid-cols-2" data-testid="published-work">
+        {PUBLISHED.map((p) => (
+          <li key={p.url} className="text-sm text-ink-2">
+            <b className="text-base text-ink">{p.head}</b> {p.body}{' '}
+            <a className="link whitespace-normal" href={p.url} target="_blank" rel="noreferrer">
+              {p.source}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }
 
