@@ -2,7 +2,7 @@
 
 Winter Hacks 2026 (WeMakeDevs × AWS Builder Center), team **Token Maxxers**.
 Code: https://github.com/gogul098/frost-alert · Live app, no login: https://main.dub4s7atuds5q.amplifyapp.com ·
-Demo video: https://www.youtube.com/watch?v=X5FtZefcv4E
+Demo video: https://www.youtube.com/watch?v=Z2is14Vl9NU
 
 ## The problem
 
@@ -63,6 +63,20 @@ attack, what stops it, and the test that checks it.
 It measures air at station height, not frost on the leaf. One call covers a square of about 25 km. It misses cold
 nights, and red runs high. Nobody has used it through a season, there is no result about real farmers yet, and the
 Hindi lines have not been read by a native speaker. The README's "Limits" section has the figures.
+
+## The demo video
+
+https://www.youtube.com/watch?v=Z2is14Vl9NU
+
+- **0:00 The evening the warning came too late.** Harpreet, a made-up farmer, loses his potato leaves to frost
+  because the advisory reaches him the next morning. The facts on screen come from real reports of past frost losses.
+- **0:52 The same evening, with Frost Alert.** The real app, tapped through on a phone (a labelled replay): the home
+  page, the evening of 10 January 2026 in Amritsar (87%, red), the Hindi card switched to English, and the next
+  morning's station reading (3.2 °C, caught) beside the call, where he answers "Did frost hit your field?". <!-- M11 -->
+- **1:41 How it runs on AWS.** One flowchart of the three flows: every evening, a farmer opens the app, and next
+  morning. The camera zooms into each step in turn, lights each service as it is named, and shows a card with the
+  service, its resource name from the template and what it does, then zooms back out to the whole chart.
+- **2:43 What it can and can't do.**
 
 ## AI tools
 
