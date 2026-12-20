@@ -99,7 +99,7 @@ describe('score page cards read their figures from the files', () => {
     }
   })
 
-  it('on a laptop (≥ 1024 px) the wall renders in the wide 2 × 2 layout, with the worst-winter button', async () => {
+  it('on a laptop (≥ 1024 px) the wall is the wide drawing, one winter per row with the latest on top', async () => {
     vi.stubGlobal(
       'matchMedia',
       vi.fn((q: string) => ({ matches: q.includes('min-width: 1024px'), media: q, addEventListener() {}, removeEventListener() {} })),
@@ -115,6 +115,9 @@ describe('score page cards read their figures from the files', () => {
     await screen.findByRole('button', { name: 'Show the worst winter' })
     const svg = container.querySelector('svg[data-layout]')
     expect(svg?.getAttribute('data-layout')).toBe('wide')
+    const heads = [...svg!.querySelectorAll('text')].map((t) => t.textContent ?? '').filter((t) => /^Winter \d{4}/.test(t))
+    expect(heads.length).toBeGreaterThan(0)
+    expect(heads).toEqual([...heads].sort().reverse())
   })
 
   it('on a phone the wall keeps the single-column layout', async () => {

@@ -46,30 +46,40 @@ export interface WallLayout {
   span: number
   wide: boolean
   mini: boolean
+  /** One winter per row on a laptop. Marks stay the plain ones the key describes (no stars). */
+  single: boolean
   groups: GroupBox[]
   months: { label: string; offset: number }[]
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-export function computeWallLayout(wall: Wall, opts: { width: number; wide?: boolean; worstFirst?: boolean; mini?: boolean }): WallLayout {
+/**
+ * `wide` is the laptop drawing (full town names, larger type). It is two winters side by side unless `cols: 1`, which
+ * gives each winter the full width, one below the other. `newestFirst` puts the latest winter at the top.
+ */
+export function computeWallLayout(
+  wall: Wall,
+  opts: { width: number; wide?: boolean; worstFirst?: boolean; mini?: boolean; cols?: 1 | 2; newestFirst?: boolean },
+): WallLayout {
   const mini = Boolean(opts.mini)
   const wide = Boolean(opts.wide) || mini
-  const groups = groupWall(wall, Boolean(opts.worstFirst))
+  const groups = groupWall(wall, Boolean(opts.worstFirst), Boolean(opts.newestFirst))
   const span = Math.max(1, wallSpan(wall))
-  const cols = wide ? 2 : 1
+  const cols = wide ? (mini ? 2 : (opts.cols ?? 2)) : 1
+  const single = wide && cols === 1
   const gapX = mini ? 24 : wide ? 56 : 0
   const colW = (opts.width - gapX * (cols - 1)) / cols
   const labelW = mini ? 0 : wide ? 128 : Math.round(Math.min(96, Math.max(70, colW * 0.2)))
   const cellW = (colW - labelW) / span
-  const rowH = mini ? Math.max(3, Math.round(cellW * 1.1)) : wide ? Math.max(8, Math.round(cellW * 1.3)) : 9
+  const rowH = mini ? Math.max(3, Math.round(cellW * 1.1)) : wide ? Math.min(16, Math.max(8, Math.round(cellW * 1.3))) : 9
   const rowGap = mini ? 1.5 : wide ? 3 : 2
   const headerH = mini ? 24 : wide ? 44 : 50
-  const groupGap = mini ? 18 : wide ? 40 : 22
+  const groupGap = mini ? 18 : single ? 64 : wide ? 40 : 22
   const placed: GroupBox[] = []
   const colY = Array.from({ length: cols }, () => 0)
   groups.forEach((g, i) => {
-    const col = wide ? i % cols : 0
+    const col = i % cols
     const x = col * (colW + gapX)
     const y = colY[col]
     const rows = g.strips.map((s, r) => ({
@@ -89,7 +99,7 @@ export function computeWallLayout(wall: Wall, opts: { width: number; wide?: bool
   datesBetween(start, addDays(start, span - 1)).forEach((d, i) => {
     if (d.endsWith('-01') && i <= span - 4) months.push({ label: MONTHS[Number(d.slice(5, 7)) - 1], offset: i })
   })
-  return { width: opts.width, height: Math.max(...colY) - groupGap, cellW, rowH, labelW, headerH, span, wide, mini, groups: placed, months }
+  return { width: opts.width, height: Math.max(...colY) - groupGap, cellW, rowH, labelW, headerH, span, wide, mini, single, groups: placed, months }
 }
 
 export function findRow(layout: WallLayout, town: string, winter: string): RowBox | null {
@@ -134,7 +144,7 @@ function RowMarks({ row, L, mark, current }: { row: RowBox; L: WallLayout; mark?
   const { strip } = row
   const cw = L.cellW
   const h = L.rowH
-  const big = cw >= 6
+  const big = cw >= 6 && !L.single
   const x0 = row.barsX + row.offset * cw
   const els: ReactNode[] = [<rect key="bg" x={x0} y={row.y} width={strip.codes.length * cw} height={h} fill={C.quiet} />]
   for (let i = 0; i < strip.codes.length; i++) {

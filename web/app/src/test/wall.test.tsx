@@ -71,6 +71,22 @@ describe('wall layout', () => {
     expect(wallSpan(w)).toBe(L.span)
   })
 
+  it('with one column, each winter takes the full width, one below the other, latest first', () => {
+    const w = modelWall()
+    const L = computeWallLayout(w, { width: 1100, wide: true, cols: 1, newestFirst: true })
+    const winters = L.groups.map((g) => g.group.winter)
+    expect(winters).toEqual([...winters].sort().reverse())
+    L.groups.forEach((g, i) => {
+      expect(g.x).toBe(0)
+      expect(g.w).toBe(1100)
+      if (i > 0) expect(g.y).toBeGreaterThanOrEqual(L.groups[i - 1].y + L.groups[i - 1].h)
+    })
+    // The film's wall keeps two winters side by side, in date order.
+    const two = computeWallLayout(w, { width: 1100, wide: true })
+    expect(new Set(two.groups.map((g) => g.x)).size).toBe(2)
+    expect(two.groups.map((g) => g.group.winter)).toEqual([...winters].sort())
+  })
+
   it('finds the box of one evening for the pull-back zoom', () => {
     const w = clone<Wall>(wallSample)
     const L = computeWallLayout(w, { width: 1200, wide: true })

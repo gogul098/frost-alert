@@ -118,8 +118,9 @@ export interface WinterGroup {
 }
 
 /** Strips grouped by winter, oldest first, or the worst winter moved to the top. Towns keep the file's order. */
-export function groupWall(wall: Wall, worstFirst: boolean): WinterGroup[] {
+export function groupWall(wall: Wall, worstFirst: boolean, newestFirst = false): WinterGroup[] {
   const winters = [...new Set(wall.strips.map((s) => s.winter))].sort()
+  if (newestFirst) winters.reverse()
   const groups = winters.map((w) => ({
     winter: w,
     totals: wall.byWinter.find((b) => b.winter === w) ?? null,

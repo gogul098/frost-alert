@@ -223,6 +223,9 @@ colour and the station's reading on ink. Its numbers come from the season file, 
   demo-farmer banner has the outline and a standard button.
 - **A page at rest carries no animation.** `.page-in` and the panel are put on only while a section change plays
   and taken off afterwards; a whole-page screenshot restarts any animation it finds and would catch the page faded.
+- **The wall on Past days is one winter per row**, each the full width, the latest winter on top; the reader scrolls
+  down through the years. Marks are the plain ones the key names (solid, dark tick, hollow). The full-screen wall
+  (`#/wall`) keeps all four winters on one screen, two by two, for recording.
 - **Published work** sits at the foot of How it works, above the credits: one card, five short lines in two columns
   (one on a phone), each a bold claim, one sentence and a link to the source. Other people's results only; every
   line has a row in `docs/claims.md` (L1 to L5).

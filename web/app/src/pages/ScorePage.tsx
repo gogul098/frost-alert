@@ -75,7 +75,7 @@ function WallSection({
   const [worstFirst, setWorstFirst] = useState(false)
   const [hover, setHover] = useState<WallStrip | null>(null)
   const { ref, width } = useWidth<HTMLDivElement>(356)
-  const layout = useMemo(() => computeWallLayout(wall, { width, worstFirst, wide }), [wall, width, worstFirst, wide])
+  const layout = useMemo(() => computeWallLayout(wall, { width, worstFirst, wide, cols: 1, newestFirst: true }), [wall, width, worstFirst, wide])
   const worst = wall.byWinter.find((b) => b.winter === wall.worstWinter)
   return (
     <section aria-labelledby="wall-h" className="space-y-4">
@@ -98,7 +98,7 @@ function WallSection({
             aria-pressed={worstFirst}
             className={`btn min-h-11 px-4 text-sm ${worstFirst ? 'bg-ink text-white' : 'bg-surface text-ink'}`}
           >
-            {worstFirst ? 'Show in date order' : 'Show the worst winter'}
+            {worstFirst ? 'Show the latest winter first' : 'Show the worst winter'}
           </button>
           <Link to="/wall" className="btn min-h-11 bg-surface px-4 text-sm text-ink">
             Full screen
@@ -118,7 +118,7 @@ function WallSection({
       ) : null}
       <div>
         <p className="mb-3 min-h-9 text-sm text-ink-2" aria-live="polite">
-          {hover ? stripSummary(hover) : `Every row is one town through one winter, one bar per evening. ${wide ? 'Click' : 'Tap'} a row to open it.`}
+          {hover ? stripSummary(hover) : `One winter at a time, the latest first. Every row is one town, one bar per evening. ${wide ? 'Click' : 'Tap'} a row to open it.`}
         </p>
         <div ref={ref}>
           <WallSvg
