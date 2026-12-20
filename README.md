@@ -246,13 +246,3 @@ Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × A
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
-
-## Before we submit
-
-- [x] The demo video link at the top: https://www.youtube.com/watch?v=Z2is14Vl9NU (check it opens in a signed-out browser).
-- [ ] Deploy `main` (`scripts/deploy_all.sh`, not 16:15 to 16:45 IST), then `scripts/e2e.sh aws` passes.
-- [ ] If the organisers answer our question about the feasibility scripts run before the event, add their answer under "Before the event".
-- [ ] If we used any AI tool not named under "AI tools", name it.
-- [ ] If a native speaker has read the Hindi lines, update the last Limits bullet.
-- [ ] If the model was re-fitted, re-run `report.py` and check every number here against `docs/claims.md`.
-- [ ] Repo public at https://github.com/gogul098/frost-alert (it moved there from Sasivisvan/frost-alert); images and links checked in a signed-out browser.
